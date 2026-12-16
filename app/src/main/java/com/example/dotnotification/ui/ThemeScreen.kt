@@ -1,0 +1,582 @@
+package com.example.dotnotification.ui
+
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.Switch
+import androidx.compose.material3.HorizontalDivider
+import com.example.dotnotification.data.Festivals
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
+import com.example.dotnotification.data.SkyMode
+import com.example.dotnotification.data.Sky
+import com.example.dotnotification.data.LiveWeather
+import androidx.compose.ui.platform.LocalContext
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import android.Manifest
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Pick how the app looks: one theme, or one for light mode and one for dark mode following the
+ * system. Each card is a small live picture of the app in that theme, using your own light
+ * colours. Nothing changes until Apply, except the sky, the theme maker's save and haptics.
+ */
+@Composable
+fun ThemeScreen(
+    current: SkinChoice,
+    lights: List<Color>,
+    onApply: (SkinChoice) -> Unit,
+    onBack: () -> Unit,
+    onSaveCustom: (CustomSkin) -> Unit = {},
+    skyMode: SkyMode = SkyMode.Off,
+    sky: Sky? = null,
+    weatherAt: Long = 0L,
+    onSkyMode: (SkyMode) -> Unit = {},
+    skyPick: Sky = Sky.Sunny,
+    onSkyPick: (Sky) -> Unit = {},
+    festivals: Boolean = true,
+    onFestivals: (Boolean) -> Unit = {},
+    onTryFestival: (Sky?) -> Unit = {},
+    haptics: Boolean = true,
+    onHaptics: (Boolean) -> Unit = {},
+) {
+    val s = LocalSkin.current
+    val ctx = LocalContext.current
+    val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+    // A festival being tried out only lasts while this screen is open.
+    DisposableEffect(Unit) { onDispose { onTryFestival(null) } }
+    var auto by rememberSaveable { mutableStateOf(current.auto) }
+    var oneId by rememberSaveable { mutableStateOf(current.id) }
+    var lightId by rememberSaveable { mutableStateOf(current.lightId) }
+    var darkId by rememberSaveable { mutableStateOf(current.darkId) }
+    /** With dark mode followed: 0 picks the light-mode theme, 1 the dark-mode theme. */
+    var slot by rememberSaveable { mutableIntStateOf(if (systemDark) 1 else 0) }
+    var making by rememberSaveable { mutableStateOf(false) }
+    val dots = (lights + listOf(Color(0xFF2FFF7D), Color(0xFFFF139F), Color(0xFF6E6BFF))).take(3)
+
+    val choice = SkinChoice(oneId, auto, lightId, darkId, current.custom)
+    val changed = choice.copy(custom = null) != current.copy(custom = null)
+    val pickedId = if (auto) (if (slot == 0) lightId else darkId) else oneId
+    /** Material You is shown in the mode it will be used in. */
+    val previewDark = if (auto) slot == 1 else systemDark
+    fun skinFor(id: String) = Skins.resolve(ctx, id, previewDark, current.custom)
+    fun pick(id: String) {
+        if (!auto) oneId = id else if (slot == 0) lightId = id else darkId = id
+    }
+
+    if (making) {
+        BackHandler { making = false }
+        ThemeMaker(
+            start = current.custom ?: CustomSkin.from(s, ACCENTS),
+            dots = dots,
+            onSave = {
+                onSaveCustom(it)
+                pick(Skins.CUSTOM)
+                making = false
+            },
+            onCancel = { making = false },
+        )
+        return
+    }
+
+    Box(Modifier.fillMaxSize().background(s.bg)) {
+    // Today's sky (or a festival being tried) behind this screen too.
+    if (sky != null) SkyEffects(sky, s.dark)
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp, top = 8.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            HIconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = s.text)
+            }
+            Text(
+                s.headingText("Theme"),
+                fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 26.sp, color = s.text,
+                modifier = Modifier.weight(1f),
+            )
+            PrimaryButton(if (changed) "Apply" else "Done") { if (changed) onApply(choice) else onBack() }
+        }
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
+            Text(
+                "Choose how Dot Notification looks. Your light colours stay the same in every theme.",
+                color = s.muted, fontSize = 14.sp, lineHeight = 20.sp,
+                modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
+            )
+            SkySection(skyMode, sky, weatherAt, onSkyMode, skyPick, onSkyPick, festivals, onFestivals, onTryFestival)
+
+            Spacer(Modifier.height(16.dp))
+            DarkModePart(
+                auto = auto,
+                onAuto = {
+                    auto = it
+                    if (it) {
+                        // Start from the theme in use, in the slot it suits.
+                        if (skinFor(oneId).dark) darkId = oneId else lightId = oneId
+                        slot = if (systemDark) 1 else 0
+                    } else {
+                        oneId = if (systemDark) darkId else lightId
+                    }
+                },
+                slot = slot,
+                onSlot = { slot = it },
+                lightName = skinFor(lightId).name,
+                darkName = Skins.resolve(ctx, darkId, true, current.custom).name,
+            )
+
+            Text(
+                s.labelText(if (auto) (if (slot == 0) "Themes for light mode" else "Themes for dark mode") else "Themes"),
+                style = labelStyle(),
+                modifier = Modifier.padding(top = 22.dp, bottom = 12.dp, start = 4.dp),
+            )
+            // Made on the phone: Material You (Android 12+) and the theme maker's theme.
+            val own = buildList {
+                if (Skins.hasMaterialYou) add(skinFor(Skins.YOU))
+                current.custom?.let { add(it.toSkin()) }
+            }
+            (own + Skins.all).chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 18.dp)) {
+                    pair.forEach { skin ->
+                        ThemeCard(skin, dots, selected = skin.id == pickedId, modifier = Modifier.weight(1f)) {
+                            pick(skin.id)
+                        }
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+
+            // Theme maker
+            Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(s.headingText("Make your own"), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
+                Text(
+                    "Choose dark or light, an accent colour, a background tint, corners, the app list and the " +
+                        "heading font. It joins the list above as Your theme.",
+                    color = s.muted, fontSize = 13.sp, lineHeight = 18.sp,
+                )
+                PrimaryButton(if (current.custom == null) "Make your theme" else "Edit your theme") { making = true }
+            }
+
+            // Haptics
+            Spacer(Modifier.height(16.dp))
+            Row(
+                Modifier.fillMaxWidth().skinSurface().clickable { onHaptics(!haptics) }.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("Haptics", color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                    Text(
+                        "A light tap when you flip a switch, pick an option or change tabs. Follows your phone's " +
+                            "touch feedback setting too.",
+                        color = s.muted, fontSize = 12.sp, lineHeight = 17.sp,
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                HSwitch(checked = haptics, onCheckedChange = {
+                    onHaptics(it)
+                    // Felt straight away when turned on.
+                    if (it) (ctx as? android.app.Activity)?.window?.decorView?.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK)
+                })
+            }
+            Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars).height(24.dp))
+        }
+    }
+    }
+}
+
+/** Follow the system's dark mode, with a theme for each: the two slots choose which one the list picks. */
+@Composable
+private fun DarkModePart(
+    auto: Boolean,
+    onAuto: (Boolean) -> Unit,
+    slot: Int,
+    onSlot: (Int) -> Unit,
+    lightName: String,
+    darkName: String,
+) {
+    val s = LocalSkin.current
+    Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.clickable { onAuto(!auto) }, verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(s.headingText("Follow dark mode"), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
+                Text(
+                    "Use one theme while your phone is in light mode and another in dark mode. Switches by " +
+                        "itself, including at sunset if your phone's dark mode is scheduled.",
+                    color = s.muted, fontSize = 13.sp, lineHeight = 18.sp,
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            HSwitch(checked = auto, onCheckedChange = onAuto)
+        }
+        if (auto) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                listOf("☀️  Light mode" to lightName, "🌙  Dark mode" to darkName).forEachIndexed { i, (label, name) ->
+                    val on = slot == i
+                    val shape = RoundedCornerShape(if (s.radius < 6.dp) s.radius else 14.dp)
+                    Column(
+                        Modifier.weight(1f).clip(shape)
+                            .background(if (on) s.accent.copy(alpha = if (s.dark) 0.18f else 0.14f) else Color.Transparent)
+                            .border(if (on) 2.dp else 1.dp, if (on) s.accent else s.border, shape)
+                            .clickable(role = Role.RadioButton) { onSlot(i) }
+                            .padding(12.dp),
+                    ) {
+                        Text(label, color = s.muted, fontSize = 12.sp)
+                        Text(name, color = s.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    }
+                }
+            }
+            Text(
+                "Tap Light mode or Dark mode, then pick its theme below.",
+                color = s.muted, fontSize = 12.sp,
+            )
+        }
+    }
+}
+
+/**
+ * Off, Seasons (on the phone, no internet), Live weather (opt-in: asks for approximate
+ * location and uses the internet) or Pick one (the same sky all the time). Applies at once,
+ * separately from the theme.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun SkySection(
+    mode: SkyMode,
+    sky: Sky?,
+    weatherAt: Long,
+    onMode: (SkyMode) -> Unit,
+    pickSky: Sky,
+    onPickSky: (Sky) -> Unit,
+    festivals: Boolean,
+    onFestivals: (Boolean) -> Unit,
+    onTry: (Sky?) -> Unit,
+) {
+    val s = LocalSkin.current
+    val ctx = LocalContext.current
+    var denied by remember { mutableStateOf(false) }
+    val askLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        denied = !granted
+        onMode(if (granted) SkyMode.Weather else SkyMode.Seasons)
+    }
+    val shape = if (s.radius < 6.dp) RoundedCornerShape(s.radius) else RoundedCornerShape(50)
+    Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(s.headingText("Sky effects"), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
+        Text(
+            "Rain, snow, sunshine, auroras and more, drawn softly behind the app in your theme.",
+            color = s.muted, fontSize = 13.sp, lineHeight = 18.sp,
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SkyMode.entries.forEach { m ->
+                val on = m == mode
+                Box(
+                    Modifier.height(38.dp).clip(shape)
+                        .background(if (on) s.accent else Color.Transparent)
+                        .border(1.dp, if (on) s.accent else s.border, shape)
+                        .clickable(role = Role.RadioButton) {
+                            denied = false
+                            if (m == SkyMode.Weather && !LiveWeather.hasLocationPermission(ctx)) {
+                                askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                            } else {
+                                onMode(m)
+                            }
+                        }
+                        .padding(horizontal = 14.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(s.labelText(m.label), color = if (on) s.onAccent else s.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFamily = s.label)
+                }
+            }
+        }
+        if (mode == SkyMode.Pick) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Sky.entries.filter { !it.festival }.forEach { k ->
+                    val on = k == pickSky
+                    Box(
+                        Modifier.height(36.dp).clip(shape)
+                            .background(if (on) s.accent.copy(alpha = if (s.dark) 0.25f else 0.18f) else Color.Transparent)
+                            .border(if (on) 2.dp else 1.dp, if (on) s.accent else s.border, shape)
+                            .clickable(role = Role.RadioButton) { onPickSky(k) }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("${SKY_EMOJI[k] ?: ""} ${k.label}", color = s.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+        val status = when {
+            sky?.festival == true -> "Now: ${sky.label}. Festival skies take over on festival days."
+            denied -> "Location wasn't allowed, so the season is shown instead. You can allow it in Android settings any time."
+            mode == SkyMode.Off -> "No weather or season effect. The background stays plain" +
+                (if (festivals) ", apart from festival days." else ".")
+            mode == SkyMode.Pick -> "Showing ${pickSky.label} all the time" + (if (festivals) ", apart from festival days." else ".")
+            mode == SkyMode.Seasons -> "Now: ${sky?.label ?: "—"}. Follows the season and time of day, worked out on your phone: " +
+                "the monsoon in South Asia, auroras on winter nights and shooting stars on meteor shower nights. No internet needed."
+            weatherAt == 0L -> "Now: ${sky?.label ?: "—"} (the season) until the first forecast arrives."
+            else -> "Now: ${sky?.label ?: "—"}, updated ${ago(weatherAt)}. Refreshes about every 45 minutes while the app is open."
+        }
+        Text(status, color = s.text, fontSize = 13.sp, lineHeight = 18.sp)
+        if (mode == SkyMode.Weather) {
+            Text(
+                "Uses the internet and your approximate area (rounded to about 10 km), sent only to Open-Meteo " +
+                    "to get the forecast. Nothing about your notifications or apps is ever sent. Weather data by Open-Meteo.com.",
+                color = s.muted, fontSize = 12.sp, lineHeight = 17.sp,
+            )
+        }
+        FestivalPart(sky, festivals, onFestivals, onTry)
+    }
+}
+
+private val SKY_EMOJI = mapOf(
+    Sky.Sunny to "☀️", Sky.Cloudy to "☁️", Sky.Rain to "🌧️", Sky.Thunder to "⛈️", Sky.Snow to "❄️",
+    Sky.Fog to "🌫️", Sky.Spring to "🌸", Sky.Autumn to "🍂", Sky.Night to "🌙", Sky.Aurora to "🌌",
+    Sky.Monsoon to "☔", Sky.Meteors to "🌠",
+)
+
+/**
+ * Festival skies: on their days Diwali, Holi, Navratri, Eid and Christmas take over the sky.
+ * The dates are worked out on the phone. Each festival can be tried out here for a moment.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun FestivalPart(sky: Sky?, on: Boolean, onFestivals: (Boolean) -> Unit, onTry: (Sky?) -> Unit) {
+    val s = LocalSkin.current
+    var trying by remember { mutableStateOf<Sky?>(null) }
+    val next = remember { Festivals.next() }
+    HorizontalDivider(color = s.border)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text("Festival skies", color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            Text(
+                "Diwali, Holi, Navratri, Eid and Christmas light up the sky on their days. Dates are worked " +
+                    "out on your phone, every year.",
+                color = s.muted, fontSize = 12.sp, lineHeight = 17.sp,
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        HSwitch(checked = on, onCheckedChange = onFestivals)
+    }
+    if (on && next != null) {
+        val (fest, date) = next
+        val today = sky == fest && trying == null
+        val fmt = java.text.SimpleDateFormat("d MMMM", java.util.Locale.getDefault())
+        Text(
+            if (today) "Happy ${fest.label}! 🎉" else "Next: ${fest.label}, ${fmt.format(date.time)}",
+            color = s.text, fontSize = 13.sp,
+        )
+    }
+    Text(s.labelText("Try one now"), style = labelStyle())
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val shape = if (s.radius < 6.dp) RoundedCornerShape(s.radius) else RoundedCornerShape(50)
+        Sky.entries.filter { it.festival }.forEach { f ->
+            val sel = trying == f
+            Box(
+                Modifier.height(36.dp).clip(shape)
+                    .background(if (sel) s.accent else Color.Transparent)
+                    .border(1.dp, if (sel) s.accent else s.border, shape)
+                    .clickable(role = Role.Button) {
+                        trying = if (sel) null else f
+                        onTry(trying)
+                    }
+                    .padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    "${FESTIVAL_EMOJI[f] ?: ""} ${f.label}", color = if (sel) s.onAccent else s.text,
+                    fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
+    }
+    if (trying != null) {
+        Text("Showing ${trying!!.label} while this screen is open. Tap it again to stop.", color = s.muted, fontSize = 12.sp)
+    }
+}
+
+private val FESTIVAL_EMOJI = mapOf(
+    Sky.Diwali to "🪔", Sky.Holi to "🎨", Sky.Navratri to "🌼", Sky.Eid to "🌙", Sky.Christmas to "🎄",
+)
+
+private fun ago(at: Long): String {
+    val min = ((System.currentTimeMillis() - at) / 60_000L).coerceAtLeast(0)
+    return when {
+        min < 1 -> "just now"
+        min < 60 -> "$min min ago"
+        else -> "${min / 60} h ago"
+    }
+}
+
+@Composable
+private fun ThemeCard(skin: Skin, dots: List<Color>, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val host = LocalSkin.current
+    val outer = RoundedCornerShape(18.dp)
+    Column(
+        modifier
+            .semantics {
+                contentDescription = "${skin.name}, ${skin.tagline}"
+                this.selected = selected
+            }
+            .clickable(role = Role.RadioButton, onClick = onClick),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(
+            Modifier.fillMaxWidth().height(210.dp)
+                .border(if (selected) 3.dp else 1.dp, if (selected) host.text else host.border, outer)
+                .padding(if (selected) 5.dp else 0.dp)
+                .clip(RoundedCornerShape(if (selected) 13.dp else 18.dp)),
+        ) {
+            // Draw the preview in the card's own theme.
+            SkinTheme(skin) { MiniApp(dots) }
+            if (selected) {
+                Box(
+                    Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).clip(CircleShape).background(skin.accent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Default.Check, contentDescription = null, tint = skin.onAccent, modifier = Modifier.size(15.dp))
+                }
+            }
+        }
+        Column(Modifier.padding(horizontal = 2.dp)) {
+            Text(skin.name, color = host.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(skin.tagline, color = host.muted, fontSize = 12.sp)
+        }
+    }
+}
+
+/** The Apps screen in miniature: heading, the dot stage, three glowing apps and the tabs. */
+@Composable
+internal fun MiniApp(dots: List<Color>) {
+    val s = LocalSkin.current
+    SkinBackground(lights = dots) {
+        Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Bar(s.muted, 44.dp, 4.dp)
+            Bar(s.text, 84.dp, 9.dp)
+            // Stage with the dot
+            Box(
+                Modifier.fillMaxWidth().height(34.dp).clip(RoundedCornerShape((s.radius / 3)))
+                    .background(s.stage)
+                    .then(if (s.stageGrid) Modifier.dotGrid(Color(0xFF2A2A2A), 6.dp) else Modifier),
+            ) {
+                Canvas(Modifier.fillMaxSize()) {
+                    val c = androidx.compose.ui.geometry.Offset(size.width * 0.68f, size.height * 0.4f)
+                    drawCircle(Brush.radialGradient(listOf(dots[0].copy(alpha = 0.6f), Color.Transparent), c, 12.dp.toPx()), 12.dp.toPx(), c)
+                    drawCircle(dots[0], 3.5.dp.toPx(), c)
+                    drawCircle(Color(0xFF1A1A1C), 4.dp.toPx(), androidx.compose.ui.geometry.Offset(size.width / 2, size.height * 0.4f))
+                }
+            }
+            if (s.rows == RowStyle.Tile) {
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    dots.take(2).forEach { Box(Modifier.weight(1f).height(38.dp).clip(RoundedCornerShape(9.dp)).background(it)) }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Box(Modifier.weight(1f).height(38.dp).clip(RoundedCornerShape(9.dp)).background(dots[2]))
+                    Box(Modifier.weight(1f).height(38.dp).clip(RoundedCornerShape(9.dp)).background(s.surface))
+                }
+            } else {
+                dots.forEach { MiniRow(it) }
+            }
+            Spacer(Modifier.weight(1f))
+            // Tabs
+            Row(
+                Modifier.fillMaxWidth().height(16.dp).clip(RoundedCornerShape(if (s.radius < 6.dp) s.radius else 8.dp))
+                    .background(if (s.underlineTabs) Color.Transparent else s.surface),
+            ) {
+                Box(Modifier.weight(1f).fillMaxSize().background(if (s.underlineTabs) Color.Transparent else s.accent)) {
+                    if (s.underlineTabs) Box(Modifier.align(Alignment.BottomStart).width(26.dp).height(2.dp).background(s.accent))
+                }
+                Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun MiniRow(dot: Color) {
+    val s = LocalSkin.current
+    val content: @Composable RowScope.() -> Unit = {
+        Box(Modifier.size(12.dp).clip(RoundedCornerShape(if (s.radius < 6.dp) s.radius else 4.dp)).background(s.muted.copy(alpha = 0.6f)))
+        Spacer(Modifier.width(6.dp))
+        Bar(s.muted, 38.dp, 4.dp)
+        Spacer(Modifier.weight(1f))
+        Box(
+            Modifier.size(8.dp).clip(CircleShape).background(dot)
+                .then(if (!s.glow) Modifier.border(1.dp, s.text, CircleShape) else Modifier),
+        )
+    }
+    when (s.rows) {
+        RowStyle.Line, RowStyle.Plain -> Row(
+            Modifier.fillMaxWidth().height(24.dp).then(
+                if (s.rows == RowStyle.Line) Modifier.border(0.dp, Color.Transparent) else Modifier,
+            ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) { content() }
+        else -> Row(
+            Modifier.fillMaxWidth().height(24.dp).miniSurface(s).padding(horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) { content() }
+    }
+    if (s.rows == RowStyle.Line) Box(Modifier.fillMaxWidth().height(1.dp).background(s.border))
+}
+
+/** A smaller version of the theme's raised surface, scaled for the preview. */
+@Composable
+private fun Modifier.miniSurface(s: Skin): Modifier {
+    val shape = RoundedCornerShape(s.radius / 2)
+    return when (s.surfaceStyle) {
+        SurfaceStyle.Brutal -> this.background(s.surface).border(1.5.dp, s.border)
+        SurfaceStyle.Clay -> this.background(s.surface, shape).border(1.dp, Color.White, shape)
+        else -> this.background(s.surface, shape).border(1.dp, s.border, shape)
+    }
+}
+
+@Composable
+private fun Bar(color: Color, width: Dp, height: Dp) {
+    Box(Modifier.width(width).height(height).clip(RoundedCornerShape(2.dp)).background(color))
+}

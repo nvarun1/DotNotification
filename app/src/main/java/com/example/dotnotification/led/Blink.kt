@@ -1,0 +1,47 @@
+package com.example.dotnotification.led
+
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+
+/**
+ * How an app's light blinks, so apps can be told apart without seeing the colour.
+ * Every pattern lasts one [CYCLE_MS] beat; with several apps glowing, each gets one beat in turn.
+ */
+enum class Blink(val id: String, val label: String, val about: String) {
+    Pulse("pulse", "Pulse", "Fades softly in and out"),
+    Steady("steady", "Steady", "Stays lit, like a classic LED"),
+    Double("double", "Double blink", "Two quick flashes, then a pause"),
+    Heartbeat("heartbeat", "Heartbeat", "A lub-dub beat, then a rest");
+
+    /**
+     * Brightness 0..1 at [phase] (0..1) through one beat. Every pattern is dim at the start and
+     * end of its beat, so colours change hands in the dark. A steady light only dips when it
+     * has to hand over to another colour ([handOver]).
+     */
+    fun level(phase: Float, handOver: Boolean): Float = when (this) {
+        Pulse -> 0.15f + 0.85f * (0.5f - 0.5f * cos(2 * PI * phase).toFloat())
+        Steady -> if (!handOver) 1f else {
+            val edge = (minOf(phase, 1f - phase) / 0.12f).coerceIn(0f, 1f)
+            0.15f + 0.85f * edge * edge * (3 - 2 * edge)
+        }
+        Double -> maxOf(bump(phase, 0.12f, 0.16f), bump(phase, 0.36f, 0.16f))
+        Heartbeat -> maxOf(bump(phase, 0.14f, 0.18f), 0.7f * bump(phase, 0.36f, 0.2f))
+    }
+
+    companion object {
+        /** One beat: the same length as the classic pulse (1.1 s up, 1.1 s down). */
+        const val CYCLE_MS = 2200L
+
+        fun byId(id: String?) = entries.firstOrNull { it.id == id } ?: Pulse
+
+        /** A smooth flash of [width] centred at [centre]: 0 outside, 1 at the centre. */
+        private fun bump(p: Float, centre: Float, width: Float): Float {
+            val d = abs(p - centre) / (width / 2f)
+            return if (d >= 1f) 0f else (0.5f + 0.5f * cos(PI * d).toFloat())
+        }
+    }
+}
+
+/** One app's light: its colour and how it blinks. */
+data class Light(val color: Int, val blink: Blink = Blink.Pulse)

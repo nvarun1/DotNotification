@@ -1,0 +1,4 @@
+<resources>
+    <!-- Dark window behind the app in dark mode, so nothing flashes white after the splash. -->
+    <style name="Theme.App" parent="android:Theme.Material.NoActionBar" />
+</resources>
