@@ -1,3 +1,16 @@
+/*
+ * Dot Notification
+ * CameraHole.kt: Works out the phone's camera hole and the shape of the top of the screen.
+ *
+ * Author:    Nikhil Kumar Varun
+ * GitHub:    https://github.com/nvarun1
+ * LinkedIn:  https://www.linkedin.com/in/nikhil-kumar-varun/
+ * Created:   2026
+ *
+ * Copyright (c) 2026 Nikhil Kumar Varun. All rights reserved.
+ * Made with love in India.
+ */
+
 package com.example.dotnotification.ui
 
 import android.app.Activity

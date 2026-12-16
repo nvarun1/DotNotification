@@ -1,3 +1,16 @@
+/*
+ * Dot Notification
+ * Blink.kt: The ways a light can blink, and one light's colour and blink.
+ *
+ * Author:    Nikhil Kumar Varun
+ * GitHub:    https://github.com/nvarun1
+ * LinkedIn:  https://www.linkedin.com/in/nikhil-kumar-varun/
+ * Created:   2026
+ *
+ * Copyright (c) 2026 Nikhil Kumar Varun. All rights reserved.
+ * Made with love in India.
+ */
+
 package com.example.dotnotification.led
 
 import com.example.dotnotification.R
