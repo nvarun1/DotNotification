@@ -577,7 +577,7 @@ private fun LanguagePart() {
         ) { tag ->
             if (tag == chosen) return@Choices
             chosen = tag
-            // Android 13+ reopens the app's screens in the new language by itself; older versions need a nudge.
+            // Android 13+ swaps the text in place (MainActivity handles the change itself); older versions reopen the screen.
             if (com.example.dotnotification.data.AppLanguage.set(ctx, tag)) (ctx as? android.app.Activity)?.recreate()
         }
     }

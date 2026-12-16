@@ -90,7 +90,7 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val colors by vm.colors.collectAsStateWithLifecycle()
     val heardAt by TestLight.heardAt.collectAsStateWithLifecycle()
-    val brand = remember { BrandHelp.forThisPhone(ctx) }
+    val brand = remember(androidx.compose.ui.platform.LocalConfiguration.current.locales) { BrandHelp.forThisPhone(ctx) }
 
     // Things Android doesn't announce (the listener connecting, settings changed elsewhere):
     // look again whenever the screen comes back, and every second while it's open.

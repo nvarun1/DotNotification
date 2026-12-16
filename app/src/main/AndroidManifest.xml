@@ -34,6 +34,7 @@
         <receiver android:name=".led.QuietEndReceiver" android:exported="false" />
 
         <activity
+            android:configChanges="locale|layoutDirection"
             android:name=".ui.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.App.Starting">
