@@ -80,7 +80,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
-            android:taskAffinity="com.example.dotnotification.led"
+            android:taskAffinity="com.nikhilvarun.dotnotification.led"
             android:theme="@style/Theme.Led" />
 
         <service

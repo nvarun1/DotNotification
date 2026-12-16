@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.dotnotification"
+    namespace = "com.nikhilvarun.dotnotification"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.dotnotification"
+        applicationId = "com.nikhilvarun.dotnotification"
         minSdk = 26
         targetSdk = 37
         versionCode = 2
