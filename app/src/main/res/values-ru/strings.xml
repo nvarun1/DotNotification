@@ -463,10 +463,10 @@
     <string name="indian_languages">Языки Индии</string>
     <string name="other_languages">Другие языки</string>
     <plurals name="lights_ready">
-        <item quantity="one">Готов %1$d свет</item>
-        <item quantity="few">Готово %1$d света</item>
-        <item quantity="many">Готово %1$d светов</item>
-        <item quantity="other">Готово %1$d света</item>
+        <item quantity="one">Готов %1$d огонёк</item>
+        <item quantity="few">Готово %1$d огонька</item>
+        <item quantity="many">Готово %1$d огоньков</item>
+        <item quantity="other">Готово %1$d огонька</item>
     </plurals>
     <plurals name="apps_count">
         <item quantity="one">%1$d приложение</item>

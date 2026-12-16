@@ -587,7 +587,7 @@ private fun LanguagePart() {
                 Text(stringResource(R.string.app_language), color = s.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     if (current == null) stringResource(R.string.language_phone)
-                    else current.nativeName + (if (current.tag == "en") "" else " · " + com.example.dotnotification.data.AppLanguage.nameIn(current.tag, ctx)),
+                    else current.nativeName + (com.example.dotnotification.data.AppLanguage.detail(current, ctx)?.let { " · $it" } ?: ""),
                     color = s.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                 )
             }
@@ -645,7 +645,7 @@ private fun LanguageGroup(title: Int, langs: List<com.example.dotnotification.da
         modifier = Modifier.padding(top = 14.dp, bottom = 4.dp).semantics { heading() },
     )
     langs.forEach { o ->
-        LanguageRow(o.nativeName, com.example.dotnotification.data.AppLanguage.nameIn(o.tag, ctx), chosen == o.tag) { onPick(o.tag) }
+        LanguageRow(o.nativeName, com.example.dotnotification.data.AppLanguage.detail(o, ctx), chosen == o.tag) { onPick(o.tag) }
     }
 }
 

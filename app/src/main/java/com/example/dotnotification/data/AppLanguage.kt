@@ -42,6 +42,10 @@ object AppLanguage {
         return Locale.forLanguageTag(tag).getDisplayLanguage(shown).replaceFirstChar { it.titlecase(shown) }
     }
 
+    /** [option]'s name in the language shown now, or null when that would just repeat its own name (e.g. "മലയാളം · മലയാളം"). */
+    fun detail(option: Option, ctx: Context): String? =
+        nameIn(option.tag, ctx).takeUnless { it.equals(option.nativeName, ignoreCase = true) }
+
     private const val PREFS = "app_language"
     private const val KEY = "tag"
 
