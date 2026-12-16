@@ -1,5 +1,9 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
@@ -557,28 +561,99 @@ private fun share(ctx: Context) {
 }
 
 /**
- * The app's language: the phone's own, or one the app is translated into. Android 13 and later
- * also offer this in Settings → Apps → Dot Notification → Language.
+ * The app's language: one row showing the current choice, which opens a list of every language
+ * the app is in. Android 13 and later also offer this in Settings → Apps → Dot Notification → Language.
  */
 @Composable
 private fun LanguagePart() {
     val s = LocalSkin.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var chosen by remember { mutableStateOf(com.example.dotnotification.data.AppLanguage.current(ctx)) }
-    androidx.compose.foundation.layout.Column(
-        Modifier.padding(vertical = 12.dp),
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
-    ) {
+    var picking by remember { mutableStateOf(false) }
+    // Read here so the row redraws when the language changes in place.
+    androidx.compose.ui.platform.LocalConfiguration.current
+    val current = com.example.dotnotification.data.AppLanguage.options.firstOrNull { it.tag == chosen }
+    androidx.compose.foundation.layout.Column(Modifier.padding(top = 12.dp)) {
         Text(stringResource(R.string.language_about), color = s.muted, fontSize = 13.sp, lineHeight = 18.sp)
-        Choices(
-            listOf("" to stringResource(R.string.language_phone)) +
-                com.example.dotnotification.data.AppLanguage.options.map { it.tag to it.nativeName },
-            chosen,
-        ) { tag ->
-            if (tag == chosen) return@Choices
+        Row(
+            Modifier.fillMaxWidth().clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }
+                .padding(vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.app_language), color = s.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    if (current == null) stringResource(R.string.language_phone)
+                    else current.nativeName + (if (current.tag == "en") "" else " · " + com.example.dotnotification.data.AppLanguage.nameIn(current.tag, ctx)),
+                    color = s.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                )
+            }
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = s.muted)
+        }
+    }
+    if (picking) {
+        LanguageDialog(chosen, onDismiss = { picking = false }) { tag ->
+            picking = false
+            if (tag == chosen) return@LanguageDialog
             chosen = tag
             // Android 13+ swaps the text in place (MainActivity handles the change itself); older versions reopen the screen.
             if (com.example.dotnotification.data.AppLanguage.set(ctx, tag)) (ctx as? android.app.Activity)?.recreate()
         }
+    }
+}
+
+/** One scrolling list: the phone's language and English first, then the Indian languages, then the others, each under a heading. */
+@Composable
+private fun LanguageDialog(chosen: String, onDismiss: () -> Unit, onPick: (String) -> Unit) {
+    val s = LocalSkin.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val all = com.example.dotnotification.data.AppLanguage.options
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = s.dialog,
+        title = { Text(s.headingText(stringResource(R.string.choose_language)), color = s.text) },
+        text = {
+            Column(
+                Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())
+                    .selectableGroup(),
+            ) {
+                LanguageRow(stringResource(R.string.language_phone), stringResource(R.string.language_phone_about), chosen == "") { onPick("") }
+                LanguageRow("English", null, chosen == "en") { onPick("en") }
+                LanguageGroup(R.string.indian_languages, all.filter { it.indian }, chosen, onPick)
+                LanguageGroup(R.string.other_languages, all.filter { !it.indian && it.tag != "en" }, chosen, onPick)
+            }
+        },
+        confirmButton = {},
+        dismissButton = { HTextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = s.text) } },
+    )
+}
+
+@Composable
+private fun LanguageGroup(title: Int, langs: List<com.example.dotnotification.data.AppLanguage.Option>, chosen: String, onPick: (String) -> Unit) {
+    val s = LocalSkin.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    Text(
+        s.labelText(stringResource(title)), style = labelStyle(),
+        modifier = Modifier.padding(top = 14.dp, bottom = 4.dp).semantics { heading() },
+    )
+    langs.forEach { o ->
+        LanguageRow(o.nativeName, com.example.dotnotification.data.AppLanguage.nameIn(o.tag, ctx), chosen == o.tag) { onPick(o.tag) }
+    }
+}
+
+@Composable
+private fun LanguageRow(name: String, detail: String?, selected: Boolean, onClick: () -> Unit) {
+    val s = LocalSkin.current
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(name, color = s.text, fontSize = 17.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+            if (detail != null) Text(detail, color = s.muted, fontSize = 13.sp)
+        }
+        if (selected) Icon(Icons.Default.Check, contentDescription = null, tint = s.accent)
     }
 }

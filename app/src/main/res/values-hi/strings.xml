@@ -281,7 +281,7 @@
     <string name="app_tagline">उन फ़ोन के लिए सूचना लाइट जिनमें यह नहीं है। हर ऐप अपने रंग में जलता है, ताकि अनलॉक करने से पहले ही आप जान लें कि किसका है।</string>
     <string name="creator_role">Dot Notification के डिज़ाइनर और डेवलपर</string>
     <string name="language">भाषा</string>
-    <string name="language_about">Dot Notification आपके फ़ोन की भाषा में चलता है, जब तक आप यहाँ कोई और न चुनें। हिंदी नई है: अगर कुछ अटपटा लगे, तो \"सुझाव भेजें\" से हमें बताएँ।</string>
+    <string name="language_about">Dot Notification आपके फ़ोन की भाषा में चलता है, जब तक आप यहाँ कोई और न चुनें। भारतीय भाषाएँ नई हैं: अगर कुछ अटपटा लगे, तो "सुझाव भेजें" से हमें बताएँ।</string>
     <string name="language_phone">फ़ोन की भाषा</string>
     <string name="your_privacy">आपकी गोपनीयता</string>
     <string name="read_policy">पूरी गोपनीयता नीति पढ़ें</string>
@@ -493,10 +493,17 @@
     <string name="whats_new_about">इस संस्करण में क्या बदला, देखें</string>
     <string name="whats_new_version">संस्करण %1$s</string>
     <string name="got_it">समझ गया</string>
-    <string name="new_hindi">अब हिंदी में</string>
-    <string name="new_hindi_about">अब हर स्क्रीन हिंदी में भी है। Dot Notification आपके फ़ोन की भाषा में चलता है, या ऐप के बारे में › भाषा में से कोई भाषा चुनें।</string>
+    <string name="new_hindi">अब 8 भारतीय भाषाओं में</string>
+    <string name="new_hindi_about">अब हर स्क्रीन हिंदी, बांग्ला, मराठी, तेलुगु, तमिल, गुजराती, कन्नड़ और मलयालम में भी है। Dot Notification आपके फ़ोन की भाषा में चलता है, या ऐप के बारे में › भाषा में से कोई भाषा चुनें।</string>
+    <string name="new_world">स्पैनिश, फ़्रेंच और रूसी में भी</string>
+    <string name="new_world_about">ये ऐप के बारे में › भाषा में, भारतीय भाषाओं के नीचे अपने अलग समूह में मिलेंगी।</string>
     <string name="new_a11y">TalkBack और बड़े अक्षरों के साथ आसान</string>
     <string name="new_a11y_about">स्विच, टैब और विकल्प अब बताते हैं कि वे क्या हैं और चालू हैं या नहीं, सेक्शन के शीर्षक हेडिंग की तरह काम करते हैं, और बड़े अक्षरों पर बटन कटने की जगह बड़े हो जाते हैं।</string>
     <string name="new_whats_new">यह स्क्रीन</string>
     <string name="new_whats_new_about">अपडेट के बाद, एक झलक कि क्या बदला। इसे कभी भी ऐप के बारे में से फिर खोलें।</string>
+    <string name="app_language">ऐप की भाषा</string>
+    <string name="choose_language">भाषा चुनें</string>
+    <string name="language_phone_about">आपके फ़ोन में सेट भाषा इस्तेमाल करता है</string>
+    <string name="indian_languages">भारतीय भाषाएँ</string>
+    <string name="other_languages">अन्य भाषाएँ</string>
 </resources>

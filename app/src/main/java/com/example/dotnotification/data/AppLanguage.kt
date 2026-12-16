@@ -17,14 +17,30 @@ import java.util.Locale
  */
 object AppLanguage {
 
-    /** A language the app is translated into: its id, and its name in that language. */
-    data class Option(val tag: String, val nativeName: String)
+    /** A language the app is translated into: its id, its name in that language, and whether it is an Indian language. */
+    data class Option(val tag: String, val nativeName: String, val indian: Boolean = true)
 
     /** Keep in step with res/xml/locales_config.xml. */
     val options = listOf(
-        Option("en", "English"),
+        Option("en", "English", indian = false),
         Option("hi", "हिन्दी"),
+        Option("bn", "বাংলা"),
+        Option("mr", "मराठी"),
+        Option("te", "తెలుగు"),
+        Option("ta", "தமிழ்"),
+        Option("gu", "ગુજરાતી"),
+        Option("kn", "ಕನ್ನಡ"),
+        Option("ml", "മലയാളം"),
+        Option("es", "Español", indian = false),
+        Option("fr", "Français", indian = false),
+        Option("ru", "Русский", indian = false),
     )
+
+    /** The name of [tag]'s language in the language the app is showing now, e.g. "Tamil" or "तमिल". */
+    fun nameIn(tag: String, ctx: Context): String {
+        val shown = ctx.resources.configuration.locales[0]
+        return Locale.forLanguageTag(tag).getDisplayLanguage(shown).replaceFirstChar { it.titlecase(shown) }
+    }
 
     private const val PREFS = "app_language"
     private const val KEY = "tag"

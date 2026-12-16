@@ -50,6 +50,7 @@ object WhatsNew {
 
     val ITEMS = listOf(
         Item("🇮🇳", R.string.new_hindi, R.string.new_hindi_about),
+        Item("🌍", R.string.new_world, R.string.new_world_about),
         Item("♿", R.string.new_a11y, R.string.new_a11y_about),
         Item("✨", R.string.new_whats_new, R.string.new_whats_new_about),
     )
