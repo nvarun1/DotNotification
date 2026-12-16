@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -138,10 +140,10 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             HIconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = s.text)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = s.text)
             }
             Text(
-                s.headingText("Is everything working?"), color = s.text, fontFamily = s.heading,
+                s.headingText(stringResource(R.string.is_working)), color = s.text, fontFamily = s.heading,
                 fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 24.sp,
             )
         }
@@ -160,19 +162,18 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
                 Column {
                     Text(
                         when {
-                            testFailed -> "The test light didn't arrive"
-                            problems == 0 -> "Everything looks good"
-                            problems == 1 -> "1 thing needs attention"
-                            else -> "$problems things need attention"
+                            testFailed -> stringResource(R.string.check_test_failed)
+                            problems == 0 -> stringResource(R.string.check_all_good)
+                            else -> plural(R.plurals.check_problems, problems, problems)
                         },
                         color = s.text, fontWeight = FontWeight.Bold, fontSize = 18.sp,
                     )
                     Text(
                         when {
-                            testFailed -> "See the steps below to keep the app running."
-                            problems > 0 -> "Fix it below, then send a test light."
-                            testPassed -> "The test light came through."
-                            else -> "Send a test light below to be sure."
+                            testFailed -> stringResource(R.string.check_sub_failed)
+                            problems > 0 -> stringResource(R.string.check_sub_fix)
+                            testPassed -> stringResource(R.string.check_sub_passed)
+                            else -> stringResource(R.string.check_sub_send)
                         },
                         color = s.muted, fontSize = 13.sp,
                     )
@@ -180,81 +181,77 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
             }
 
             // Checks
-            Label("Checks")
+            Label(stringResource(R.string.checks))
             Column(Modifier.fillMaxWidth().skinSurface().padding(horizontal = 16.dp, vertical = 6.dp)) {
                 CheckRow(
-                    "Notification access",
+                    stringResource(R.string.setup_access),
                     when {
-                        !permissions.notificationAccess -> "Needed to know when a notification arrives."
-                        !connected -> "Turned on, but Android has paused it. Turn it off and on again."
-                        else -> "On and listening."
+                        !permissions.notificationAccess -> stringResource(R.string.setup_access_why)
+                        !connected -> stringResource(R.string.check_access_paused)
+                        else -> stringResource(R.string.check_access_ok)
                     },
                     if (accessOk) Status.Ok else Status.Problem,
-                    if (permissions.notificationAccess) "Open" else "Turn on",
+                    if (permissions.notificationAccess) stringResource(R.string.open) else stringResource(R.string.turn_on),
                 ) { Permissions.openNotificationAccess(ctx) }
                 RowDivider()
                 CheckRow(
-                    "Display over other apps",
-                    if (permissions.overlay) "Can draw the light on screen." else "Needed to draw the light on screen.",
-                    if (permissions.overlay) Status.Ok else Status.Problem, "Allow",
+                    stringResource(R.string.setup_overlay),
+                    if (permissions.overlay) stringResource(R.string.check_overlay_ok) else stringResource(R.string.setup_overlay_why),
+                    if (permissions.overlay) Status.Ok else Status.Problem, stringResource(R.string.allow),
                 ) { Permissions.openOverlay(ctx) }
                 RowDivider()
                 CheckRow(
-                    "Unrestricted battery",
-                    if (permissions.batteryUnrestricted) "Android won't stop the app to save battery."
-                    else "Android may stop the app in the background to save battery.",
-                    if (permissions.batteryUnrestricted) Status.Ok else Status.Problem, "Allow",
+                    stringResource(R.string.setup_battery),
+                    if (permissions.batteryUnrestricted) stringResource(R.string.check_battery_ok)
+                    else stringResource(R.string.check_battery_bad),
+                    if (permissions.batteryUnrestricted) Status.Ok else Status.Problem, stringResource(R.string.allow),
                 ) { Permissions.openBattery(ctx) }
                 RowDivider()
                 CheckRow(
-                    "Light switched on",
-                    if (settings.master) "The main switch at the top is on." else "The main switch at the top is off.",
-                    if (settings.master) Status.Ok else Status.Problem, "Turn on",
+                    stringResource(R.string.check_master),
+                    if (settings.master) stringResource(R.string.check_master_on) else stringResource(R.string.check_master_off),
+                    if (settings.master) Status.Ok else Status.Problem, stringResource(R.string.turn_on),
                 ) { vm.update(settings.copy(master = true)) }
                 RowDivider()
                 CheckRow(
-                    "Apps with a light",
-                    if (colors.isEmpty()) "No app has a colour yet. Pick some on the Apps tab."
-                    else "${colors.size} ${if (colors.size == 1) "app glows" else "apps glow"} when they notify.",
+                    stringResource(R.string.check_apps),
+                    if (colors.isEmpty()) stringResource(R.string.check_apps_none)
+                    else plural(R.plurals.check_apps_glow, colors.size, colors.size),
                     if (colors.isEmpty()) Status.Problem else Status.Ok, null,
                 ) {}
                 RowDivider()
                 CheckRow(
-                    "Last notification received",
-                    if (lastHeard == 0L) "None yet since this check was added." else "${agoText(now - lastHeard)}. The app is listening in the background.",
+                    stringResource(R.string.check_last),
+                    if (lastHeard == 0L) stringResource(R.string.check_last_none) else stringResource(R.string.check_last_ago, agoText(now - lastHeard)),
                     Status.Info, null,
                 ) {}
             }
 
             // Test light
-            Label("Test light")
+            Label(stringResource(R.string.test_light))
             Column(
                 Modifier.fillMaxWidth().skinSurface().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    "Dot Notification sends itself a notification. If the light glows, the whole chain works: " +
-                        "Android delivers notifications, the app is running, and it can draw.",
+                    stringResource(R.string.test_light_about),
                     color = s.muted, fontSize = 13.sp, lineHeight = 19.sp,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PrimaryButton("Send a test light") { test(screenOff = false) }
-                    OutlineButton("Test screen-off light") { test(screenOff = true) }
+                    PrimaryButton(stringResource(R.string.test_send)) { test(screenOff = false) }
+                    OutlineButton(stringResource(R.string.test_screen_off)) { test(screenOff = true) }
                 }
                 val result = when {
-                    blocked -> "Dot Notification isn't allowed to post notifications, so it can't send itself a test. " +
-                        "Allow notifications for the app, then try again." to Status.Problem
+                    blocked -> stringResource(R.string.test_blocked) to Status.Problem
                     r == null -> null
-                    testPassed && r.screenOff -> "It arrived. If the screen woke up with the light, the screen-off light works." to Status.Ok
+                    testPassed && r.screenOff -> stringResource(R.string.test_ok_screen_off) to Status.Ok
                     testPassed -> (
-                        if (settings.showWhileUsing) "It arrived, and the light should be glowing at the top of your screen now."
-                        else "It arrived. The light doesn't show while you use the phone, because that's turned off on the Light tab."
+                        if (settings.showWhileUsing) stringResource(R.string.test_ok)
+                        else stringResource(R.string.test_ok_hidden)
                         ) to Status.Ok
-                    testFailed -> "The test didn't reach Dot Notification. Turn notification access off and on again, " +
-                        "then follow the steps for your phone below." to Status.Problem
-                    r.screenOff && waitedMs < 0 -> "Lock your phone now. In ${(-waitedMs + 999) / 1000} seconds the screen " +
-                        "should wake with the light. Unlock to come back here." to Status.Info
-                    else -> "Waiting for the test notification…" to Status.Info
+                    testFailed -> stringResource(R.string.test_failed) to Status.Problem
+                    r.screenOff && waitedMs < 0 -> plural(R.plurals.test_lock_now, ((-waitedMs + 999) / 1000).toInt(), ((-waitedMs + 999) / 1000).toInt()) to Status.Info
+                    else -> stringResource(R.string.test_waiting) to Status.Info
                 }
                 if (result != null) {
                     Row(verticalAlignment = Alignment.Top) {
@@ -264,7 +261,7 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
                     }
                 }
                 if (blocked) {
-                    OutlineButton("Notification settings") {
+                    OutlineButton(stringResource(R.string.notification_settings)) {
                         val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
                         } else {
@@ -277,12 +274,10 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
 
             // Steps for this phone's maker
             if (brand != null) {
-                Label("For your ${brand.name} phone")
+                Label(stringResource(R.string.for_your_phone, brand.name))
                 Column(Modifier.fillMaxWidth().skinSurface().padding(horizontal = 16.dp, vertical = 6.dp)) {
                     Text(
-                        (if (brand.software.isNotEmpty()) "${brand.software} " else "Your phone ") +
-                            "can stop apps in the background to save battery, and then the light quietly stops. " +
-                            "Android can't check these settings for us, so tick each step once it's done.",
+                        (if (brand.software.isNotEmpty()) stringResource(R.string.brand_intro, brand.software) else stringResource(R.string.brand_intro_generic)),
                         color = s.muted, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(vertical = 10.dp),
                     )
                     brand.steps.forEachIndexed { i, step ->
@@ -294,7 +289,7 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
                     }
                     RowDivider()
                     Text(
-                        "More help for ${brand.name} phones ›",
+                        stringResource(R.string.more_help, brand.name),
                         color = s.accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                         modifier = Modifier.fillMaxWidth().clickable(role = Role.Button) {
                             BrandHelp.open(ctx, listOf(Intent(Intent.ACTION_VIEW, Uri.parse("https://dontkillmyapp.com/" + brand.guide))))
@@ -304,11 +299,9 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
             }
 
             // Good to know
-            Label("Good to know")
+            Label(stringResource(R.string.good_to_know))
             Text(
-                "• The light stops when you unlock the phone, tap the black screen, press power, or clear the notification.\n" +
-                    "• Quiet hours keep the screen dark on purpose; the light comes back when they end.\n" +
-                    "• After a phone update, check this page again: updates sometimes reset these settings.",
+                stringResource(R.string.good_to_know_text),
                 color = s.muted, fontSize = 13.sp, lineHeight = 20.sp,
                 modifier = Modifier.fillMaxWidth().skinSurface().padding(16.dp),
             )
@@ -328,6 +321,9 @@ private fun RowDivider() = HorizontalDivider(color = LocalSkin.current.border)
 
 @Composable
 private fun StatusBadge(status: Status) {
+    val statusText = stringResource(
+        when (status) { Status.Ok -> R.string.status_ok; Status.Problem -> R.string.status_problem; Status.Info -> R.string.status_info },
+    )
     val s = LocalSkin.current
     val (bg, fg, mark) = when (status) {
         Status.Ok -> Triple(s.accent, s.onAccent, "✓")
@@ -337,7 +333,7 @@ private fun StatusBadge(status: Status) {
     Box(
         Modifier.size(24.dp).clip(CircleShape).background(bg)
             .then(if (status == Status.Info) Modifier.border(1.dp, s.border, CircleShape) else Modifier)
-            .semantics { contentDescription = status.name },
+            .semantics { contentDescription = statusText },
         contentAlignment = Alignment.Center,
     ) {
         if (status == Status.Ok) Icon(Icons.Default.Check, null, tint = fg, modifier = Modifier.size(15.dp))
@@ -364,6 +360,8 @@ private fun CheckRow(title: String, detail: String, status: Status, action: Stri
 
 @Composable
 private fun StepRow(n: Int, step: BrandStep, done: Boolean, onOpen: () -> Unit, onDone: (Boolean) -> Unit) {
+    val doneText = stringResource(R.string.done)
+    val notDoneText = stringResource(R.string.not_done)
     val s = LocalSkin.current
     Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.Top) {
         // The tick box: tap to mark the step done.
@@ -372,7 +370,7 @@ private fun StepRow(n: Int, step: BrandStep, done: Boolean, onOpen: () -> Unit, 
                 .background(if (done) s.accent else Color.Transparent)
                 .border(1.5.dp, if (done) s.accent else s.muted, RoundedCornerShape(8.dp))
                 .clickable(role = Role.Checkbox) { onDone(!done) }
-                .semantics { contentDescription = if (done) "Done" else "Not done" },
+                .semantics { contentDescription = if (done) doneText else notDoneText },
             contentAlignment = Alignment.Center,
         ) {
             if (done) Icon(Icons.Default.Check, null, tint = s.onAccent, modifier = Modifier.size(17.dp))
@@ -382,7 +380,7 @@ private fun StepRow(n: Int, step: BrandStep, done: Boolean, onOpen: () -> Unit, 
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(step.title, color = if (done) s.muted else s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             Text(step.how, color = s.muted, fontSize = 13.sp, lineHeight = 18.sp)
-            if (step.pages.isNotEmpty()) OutlineButton("Open settings", onOpen)
+            if (step.pages.isNotEmpty()) OutlineButton(stringResource(R.string.open_settings), onOpen)
         }
     }
 }
@@ -400,12 +398,13 @@ private fun OutlineButton(text: String, onClick: () -> Unit) {
     }
 }
 
+@Composable
 private fun agoText(ms: Long): String {
-    val min = ms / 60_000L
+    val min = (ms / 60_000L).toInt()
     return when {
-        min < 1 -> "Just now"
-        min < 60 -> "$min min ago"
-        min < 24 * 60 -> "${min / 60} h ago"
-        else -> "${min / (24 * 60)} days ago"
+        min < 1 -> stringResource(R.string.just_now_cap)
+        min < 60 -> stringResource(R.string.min_ago, min)
+        min < 24 * 60 -> stringResource(R.string.hours_ago, min / 60)
+        else -> plural(R.plurals.days_ago, min / (24 * 60), min / (24 * 60))
     }
 }

@@ -1,5 +1,6 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -74,11 +75,12 @@ object AboutInfo {
 }
 
 /** The privacy promises, shown on the welcome tour and in About. Keep them true to the code. */
-val PrivacyPromises = listOf(
-    "Never reads your messages" to "It only sees which app a notification came from. Never the title, the text or who sent it.",
-    "Your notifications never leave your phone" to "Which apps notify you, your colours and your settings stay on this phone and are removed when you uninstall.",
-    "Internet only for live weather, if you turn it on" to "Off unless you choose Live weather in Theme. Then only your approximate area (about 10 km) is sent to Open-Meteo for the forecast.",
-    "No ads, no tracking, no account" to "There is nothing to sign up for and nothing is collected about you.",
+@Composable
+fun privacyPromises() = listOf(
+    stringResource(R.string.promise_messages) to stringResource(R.string.promise_messages_about),
+    stringResource(R.string.promise_local) to stringResource(R.string.promise_local_about),
+    stringResource(R.string.promise_internet) to stringResource(R.string.promise_internet_about),
+    stringResource(R.string.promise_ads) to stringResource(R.string.promise_ads_about),
 )
 
 /** About the app: who made it, privacy, permissions, help and legal notes. */
@@ -110,21 +112,21 @@ fun AboutScreen(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { restoreFrom = null },
             containerColor = s.dialog,
-            title = { Text(s.headingText("Restore this backup?"), color = s.text) },
+            title = { Text(s.headingText(stringResource(R.string.restore_confirm_title)), color = s.text) },
             text = {
                 Text(
-                    "Your current app colours and settings will be replaced by the ones in the file.",
+                    stringResource(R.string.restore_confirm_body),
                     color = s.muted, fontSize = 14.sp,
                 )
             },
             confirmButton = {
-                PrimaryButton("Restore") {
+                PrimaryButton(stringResource(R.string.restore)) {
                     restoreFrom = null
                     onRestore(uri) { backupNote = it }
                 }
             },
             dismissButton = {
-                HTextButton(onClick = { restoreFrom = null }) { Text("Cancel", color = s.text) }
+                HTextButton(onClick = { restoreFrom = null }) { Text(stringResource(R.string.cancel), color = s.text) }
             },
         )
     }
@@ -135,10 +137,10 @@ fun AboutScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             HIconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = s.text)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = s.text)
             }
             Text(
-                s.headingText("About"),
+                s.headingText(stringResource(R.string.about)),
                 fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle,
                 fontSize = 26.sp, color = s.text,
             )
@@ -154,14 +156,13 @@ fun AboutScreen(
                 PingDot(colors = lights.map { Color(it) }, size = 170.dp, onLight = !s.dark)
                 Spacer(Modifier.height(0.dp))
                 Text(
-                    s.headingText("Dot Notification"),
+                    s.headingText(stringResource(R.string.app_name)),
                     fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle,
                     fontSize = 24.sp, color = s.text,
                 )
-                Text(s.labelText("Version $version"), style = labelStyle(), modifier = Modifier.padding(top = 4.dp))
+                Text(s.labelText(stringResource(R.string.version, version)), style = labelStyle(), modifier = Modifier.padding(top = 4.dp))
                 Text(
-                    "A notification light for phones that don't have one. " +
-                        "Each app glows in its own colour, so you know who it is before you unlock.",
+                    stringResource(R.string.app_tagline),
                     color = s.muted, fontSize = 14.sp, lineHeight = 20.sp,
                     modifier = Modifier.padding(top = 12.dp),
                 )
@@ -170,63 +171,64 @@ fun AboutScreen(
             // 2. Made by
             if (AboutInfo.CREATOR.isNotBlank()) {
                 Section(title = { MadeWithLoveTitle() }) {
-                    CreatorRow(AboutInfo.CREATOR, "Designed and built Dot Notification")
+                    CreatorRow(AboutInfo.CREATOR, stringResource(R.string.creator_role))
                 }
             }
 
             // 3. Privacy
-            Section("Your privacy") {
-                PrivacyPromises.forEach { (title, detail) ->
+            Section(stringResource(R.string.language)) { LanguagePart() }
+            Section(stringResource(R.string.your_privacy)) {
+                privacyPromises().forEach { (title, detail) ->
                     Promise(title, detail)
                     Divider()
                 }
-                Expandable("Read the full privacy policy") { PolicyText() }
+                Expandable(stringResource(R.string.read_policy)) { PolicyText() }
             }
 
             // 4. Permissions
-            Section("Permissions") {
+            Section(stringResource(R.string.permissions)) {
                 PermissionLine(
-                    "Notification access",
-                    "To know when an app posts a notification, so its light can glow.",
+                    stringResource(R.string.setup_access),
+                    stringResource(R.string.perm_access_why),
                     permissions.notificationAccess,
                 ) { Permissions.openNotificationAccess(ctx) }
                 Divider()
                 PermissionLine(
-                    "Display over other apps",
-                    "To draw the small dot on top of whatever is on screen.",
+                    stringResource(R.string.setup_overlay),
+                    stringResource(R.string.perm_overlay_why),
                     permissions.overlay,
                 ) { Permissions.openOverlay(ctx) }
                 Divider()
                 PermissionLine(
-                    "Unrestricted battery",
-                    "So Android doesn't stop the app in the background and miss a notification.",
+                    stringResource(R.string.setup_battery),
+                    stringResource(R.string.perm_battery_why),
                     permissions.batteryUnrestricted,
                 ) { Permissions.openBattery(ctx) }
                 Divider()
                 PermissionLine(
-                    "Approximate location",
-                    "Only for Live weather in Theme, if you turn it on. Never needed for the light.",
+                    stringResource(R.string.perm_location),
+                    stringResource(R.string.perm_location_why),
                     permissions.location,
                 ) { Permissions.openAppDetails(ctx) }
             }
 
             // Support
-            Section("Backup and restore") {
+            Section(stringResource(R.string.backup_restore)) {
                 ActionRow(
-                    "Back up to a file",
-                    "Your app colours, blink patterns, light settings, quiet hours and theme",
+                    stringResource(R.string.backup_file),
+                    stringResource(R.string.backup_file_about),
                 ) { saveTo.launch(com.example.dotnotification.data.Backup.fileName()) }
                 Divider()
                 ActionRow(
-                    "Back up and share",
-                    "Send it to yourself on WhatsApp, Gmail or Drive, or straight to your new phone",
+                    stringResource(R.string.backup_share),
+                    stringResource(R.string.backup_share_about),
                 ) {
                     onShareBackup { intent, error ->
                         if (intent != null) ctx.startActivity(intent) else backupNote = error
                     }
                 }
                 Divider()
-                ActionRow("Restore from a file", "For a new phone or after reinstalling") {
+                ActionRow(stringResource(R.string.restore_file), stringResource(R.string.restore_file_about)) {
                     openFrom.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
                 }
                 backupNote?.let {
@@ -235,39 +237,31 @@ fun AboutScreen(
                 }
             }
 
-            Section("Support the developer") { SupportRow() }
+            Section(stringResource(R.string.support_dev)) { SupportRow() }
 
             // 5. Help
-            Section("Help and support") {
+            Section(stringResource(R.string.help_support)) {
                 if (AboutInfo.CONTACT_EMAIL.isNotBlank()) {
-                    ActionRow("Send feedback", "Report a problem or suggest an idea") { sendFeedback(ctx, version) }
+                    ActionRow(stringResource(R.string.send_feedback), stringResource(R.string.send_feedback_about)) { sendFeedback(ctx, version) }
                     Divider()
                 }
-                ActionRow("Share Dot Notification", "Tell a friend whose phone has no notification light") { share(ctx) }
+                ActionRow(stringResource(R.string.share_app), stringResource(R.string.share_app_about)) { share(ctx) }
                 Divider()
-                ActionRow("Replay the welcome tour", "See the introduction screens again") { confirmReplay = true }
+                ActionRow(stringResource(R.string.replay_tour), stringResource(R.string.replay_tour_about)) { confirmReplay = true }
             }
 
             // 6. Legal
-            Section("Legal") {
-                Expandable("Open-source licences") {
+            Section(stringResource(R.string.legal)) {
+                Expandable(stringResource(R.string.licences)) {
                     Text(
-                        "Dot Notification is built with these open-source libraries, each under the Apache License 2.0:\n\n" +
-                            "• Android Jetpack (AndroidX Core, Activity, Lifecycle, SplashScreen)\n" +
-                            "• Jetpack Compose and Material 3\n" +
-                            "• Kotlin and Kotlin Coroutines\n\n" +
-                            "Apache License 2.0: www.apache.org/licenses/LICENSE-2.0\n\n" +
-                            "Live weather data by Open-Meteo.com, licensed under CC BY 4.0 " +
-                            "(creativecommons.org/licenses/by/4.0).",
+                        stringResource(R.string.licences_text),
                         color = s.muted, fontSize = 13.sp, lineHeight = 19.sp,
                     )
                 }
                 Divider()
-                Expandable("Disclaimer") {
+                Expandable(stringResource(R.string.disclaimer)) {
                     Text(
-                        "Dot Notification is provided as is, without warranty. Burn-in protection moves the dot to spread " +
-                            "wear across the screen; it reduces the risk of a permanent mark but cannot remove it entirely. " +
-                            "Some phone makers stop background apps aggressively, which can delay or prevent the light.",
+                        stringResource(R.string.disclaimer_text),
                         color = s.muted, fontSize = 13.sp, lineHeight = 19.sp,
                     )
                 }
@@ -280,15 +274,15 @@ fun AboutScreen(
             ) {
                 Text(
                     buildAnnotatedString {
-                        append(s.labelText("Made with "))
+                        append(s.labelText(stringResource(R.string.made_with)))
                         withStyle(SpanStyle(color = Color(0xFFE53935))) { append("\u2764\uFE0F") }
-                        append(s.labelText(" in India "))
+                        append(s.labelText(stringResource(R.string.in_india)))
                         append("\uD83C\uDDEE\uD83C\uDDF3") // 🇮🇳 Indian flag
                     },
                     style = labelStyle(),
                 )
                 Text(
-                    if (AboutInfo.CREATOR.isNotBlank()) "© 2026 ${AboutInfo.CREATOR}" else "Dot Notification · $version",
+                    if (AboutInfo.CREATOR.isNotBlank()) "© 2026 ${AboutInfo.CREATOR}" else stringResource(R.string.app_name) + " · $version",
                     style = labelStyle(),
                 )
             }
@@ -300,10 +294,10 @@ fun AboutScreen(
         AlertDialog(
             onDismissRequest = { confirmReplay = false },
             containerColor = s.dialog,
-            title = { Text("Replay the welcome tour?", color = s.text) },
-            text = { Text("Your colours and settings stay as they are.", color = s.muted) },
-            confirmButton = { PrimaryButton("Replay") { confirmReplay = false; onReplayWelcome() } },
-            dismissButton = { HTextButton(onClick = { confirmReplay = false }) { Text("Cancel", color = s.text) } },
+            title = { Text(stringResource(R.string.replay_confirm_title), color = s.text) },
+            text = { Text(stringResource(R.string.replay_confirm_body), color = s.muted) },
+            confirmButton = { PrimaryButton(stringResource(R.string.replay)) { confirmReplay = false; onReplayWelcome() } },
+            dismissButton = { HTextButton(onClick = { confirmReplay = false }) { Text(stringResource(R.string.cancel), color = s.text) } },
         )
     }
 }
@@ -327,9 +321,9 @@ private fun MadeWithLoveTitle() {
     val style = labelStyle()
     Text(
         buildAnnotatedString {
-            append(s.labelText("Made with "))
+            append(s.labelText(stringResource(R.string.made_with)))
             withStyle(SpanStyle(color = Color(0xFFE53935))) { append("\u2764\uFE0F") }
-            append(s.labelText(" by"))
+            append(s.labelText(stringResource(R.string.made_by)))
         },
         style = style,
     )
@@ -356,7 +350,7 @@ private fun CreatorRow(name: String, detail: String) {
     Row(Modifier.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Image(
             painter = painterResource(R.drawable.creator_photo),
-            contentDescription = "Photo of $name",
+            contentDescription = stringResource(R.string.photo_of, name),
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(80.dp)
@@ -438,7 +432,7 @@ private fun PermissionLine(title: String, why: String, granted: Boolean, onOpen:
         }
         Spacer(Modifier.width(12.dp))
         Text(
-            s.labelText(if (granted) "Allowed" else "Not allowed"),
+            s.labelText(if (granted) stringResource(R.string.allowed) else stringResource(R.string.not_allowed)),
             style = labelStyle().copy(color = if (granted) s.text else s.muted),
         )
     }
@@ -462,14 +456,13 @@ private fun SupportRow() {
         ) { Text("🎮", fontSize = 22.sp) }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text("Buy me a PS5", color = s.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.ps5), color = s.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Text(
-                "Dot Notification is free, with no ads, and always will be. If it helps you never miss a " +
-                    "message, you can chip in towards my PS5 fund. Every bit makes me smile. 😄",
+                stringResource(R.string.ps5_about),
                 color = s.muted, fontSize = 13.sp, lineHeight = 18.sp,
             )
             if (url.isBlank()) {
-                Text("Coming soon", color = s.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 2.dp))
+                Text(stringResource(R.string.coming_soon), color = s.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 2.dp))
             }
         }
         if (url.isNotBlank()) {
@@ -505,7 +498,7 @@ private fun Expandable(title: String, content: @Composable () -> Unit) {
             Text(title, color = s.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Icon(
                 if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = if (open) "Collapse" else "Expand",
+                contentDescription = if (open) stringResource(R.string.collapse) else stringResource(R.string.expand),
                 tint = s.muted,
             )
         }
@@ -516,49 +509,10 @@ private fun Expandable(title: String, content: @Composable () -> Unit) {
 @Composable
 private fun PolicyText() {
     val s = LocalSkin.current
-    val by = AboutInfo.CREATOR.ifBlank { "the developer" }
+    val by = AboutInfo.CREATOR.ifBlank { stringResource(R.string.the_developer) }
     Text(
-        "Privacy policy · last updated ${AboutInfo.POLICY_DATE}\n\n" +
-            "Dot Notification is made by $by. This policy explains what the app accesses and why.\n\n" +
-            "What the app accesses\n" +
-            "• Notifications: with your permission, the app is told when a notification is posted or removed. " +
-            "It uses only the name of the app that posted it, to decide which colour to glow. It does not read, " +
-            "store or show the title, text, images or sender of any notification.\n" +
-            "• Installed apps: the app lists the apps on your phone so you can choose a colour for each. " +
-            "The list stays on your phone.\n" +
-            "• Display over other apps: used only to draw the light on screen.\n" +
-            "• Proximity sensor (if Pocket and face-down is on): only to tell whether something covers the screen " +
-            "while the screen-off light is waiting. Nothing is recorded.\n" +
-            "• Battery level: read on the phone to show the charging and low-battery lights.\n" +
-            "• Posting notifications (optional): only to send a test light when you tap Send a test light. " +
-            "The test says only that it is a test, and is removed after two minutes.\n" +
-            "• Approximate location (optional): only if you choose Live weather under Theme › Sky effects. " +
-            "The app asks for approximate location, never precise.\n\n" +
-            "What the app stores\n" +
-            "Your chosen colours, theme and light settings, saved on your phone. Notification details are kept in " +
-            "memory only while a light is showing, and are never written to storage. The app saves only the time " +
-            "the last notification arrived (nothing about it), so the check screen can tell it's still running. " +
-            "A backup file is made only when you tap Back up to a file, and is saved where you choose. It holds your " +
-            "colours and settings, never anything about your notifications.\n\n" +
-            "What the app shares\n" +
-            "By default, nothing. The app contains no advertising or analytics, and never sends anything about " +
-            "your notifications, your apps or your settings.\n\n" +
-            "Live weather (optional, off by default)\n" +
-            "If you choose Live weather, the app uses the internet for that alone. About every 45 minutes while " +
-            "the app is open, it rounds your approximate position to about 10 km and sends only that to " +
-            "Open-Meteo (open-meteo.com) to get the current weather. As with any internet request, Open-Meteo " +
-            "also sees your IP address. The answer (for example \"rain\") and the time it was fetched are kept on " +
-            "your phone. Open-Meteo's own terms and privacy policy apply to that request. Choose Seasons or Off " +
-            "and no further requests are made.\n\n" +
-            "Your choices\n" +
-            "You can turn off notification access, or location, at any time in Android's settings, and switch " +
-            "Live weather off under Theme. Uninstalling the app " +
-            "removes everything it stored.\n\n" +
-            "Children\n" +
-            "The app collects no personal information from anyone, including children.\n\n" +
-            "Changes\n" +
-            "If this policy changes, the new version will be shown here with a new date." +
-            (if (AboutInfo.CONTACT_EMAIL.isNotBlank()) "\n\nContact\n${AboutInfo.CONTACT_EMAIL}" else ""),
+        stringResource(R.string.policy, AboutInfo.POLICY_DATE, by) +
+            (if (AboutInfo.CONTACT_EMAIL.isNotBlank()) "\n\n" + stringResource(R.string.policy_contact) + "\n" + AboutInfo.CONTACT_EMAIL else ""),
         color = s.muted, fontSize = 13.sp, lineHeight = 19.sp,
     )
 }
@@ -576,8 +530,8 @@ private fun appVersion(ctx: Context): String = try {
 private fun sendFeedback(ctx: Context, version: String) {
     val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
         putExtra(Intent.EXTRA_EMAIL, arrayOf(AboutInfo.CONTACT_EMAIL))
-        putExtra(Intent.EXTRA_SUBJECT, "Dot Notification feedback")
-        putExtra(Intent.EXTRA_TEXT, "\n\n—\nApp version $version · Android ${Build.VERSION.RELEASE} · ${Build.MANUFACTURER} ${Build.MODEL}")
+        putExtra(Intent.EXTRA_SUBJECT, ctx.getString(R.string.feedback_subject))
+        putExtra(Intent.EXTRA_TEXT, "\n\n—\n" + ctx.getString(R.string.version, version) + " · Android ${Build.VERSION.RELEASE} · ${Build.MANUFACTURER} ${Build.MODEL}")
     }
     try { ctx.startActivity(intent) } catch (_: ActivityNotFoundException) { }
 }
@@ -591,8 +545,35 @@ private fun share(ctx: Context) {
         type = "text/plain"
         putExtra(
             Intent.EXTRA_TEXT,
-            "Dot Notification brings back the notification light: a small glowing dot in each app's own colour.",
+            ctx.getString(R.string.share_text),
         )
     }
-    ctx.startActivity(Intent.createChooser(send, "Share Dot Notification"))
+    ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.share_app)))
+}
+
+/**
+ * The app's language: the phone's own, or one the app is translated into. Android 13 and later
+ * also offer this in Settings → Apps → Dot Notification → Language.
+ */
+@Composable
+private fun LanguagePart() {
+    val s = LocalSkin.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var chosen by remember { mutableStateOf(com.example.dotnotification.data.AppLanguage.current(ctx)) }
+    androidx.compose.foundation.layout.Column(
+        Modifier.padding(vertical = 12.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
+    ) {
+        Text(stringResource(R.string.language_about), color = s.muted, fontSize = 13.sp, lineHeight = 18.sp)
+        Choices(
+            listOf("" to stringResource(R.string.language_phone)) +
+                com.example.dotnotification.data.AppLanguage.options.map { it.tag to it.nativeName },
+            chosen,
+        ) { tag ->
+            if (tag == chosen) return@Choices
+            chosen = tag
+            // Android 13+ reopens the app's screens in the new language by itself; older versions need a nudge.
+            if (com.example.dotnotification.data.AppLanguage.set(ctx, tag)) (ctx as? android.app.Activity)?.recreate()
+        }
+    }
 }

@@ -1,6 +1,8 @@
 package com.example.dotnotification.data
 
+import com.example.dotnotification.R
 import android.Manifest
+import androidx.annotation.StringRes
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
@@ -23,32 +25,32 @@ import kotlin.coroutines.resume
 import kotlin.math.roundToInt
 
 /** What the background shows. Festivals ([festival]) take over the sky on their days. */
-enum class Sky(val label: String, val festival: Boolean = false) {
-    Sunny("Sunny"),
-    Cloudy("Cloudy"),
-    Rain("Rainy"),
-    Thunder("Thunderstorm"),
-    Snow("Snow"),
-    Fog("Fog"),
-    Spring("Spring"),
-    Autumn("Autumn"),
-    Night("Clear night"),
-    Aurora("Aurora"),
-    Monsoon("Monsoon"),
-    Meteors("Shooting stars"),
-    Diwali("Diwali", true),
-    Holi("Holi", true),
-    Navratri("Navratri", true),
-    Eid("Eid", true),
-    Christmas("Christmas", true),
+enum class Sky(@StringRes val label: Int, val festival: Boolean = false) {
+    Sunny(R.string.sky_sunny),
+    Cloudy(R.string.sky_cloudy),
+    Rain(R.string.sky_rain),
+    Thunder(R.string.sky_thunder),
+    Snow(R.string.sky_snow),
+    Fog(R.string.sky_fog),
+    Spring(R.string.sky_spring),
+    Autumn(R.string.sky_autumn),
+    Night(R.string.sky_night),
+    Aurora(R.string.sky_aurora),
+    Monsoon(R.string.sky_monsoon),
+    Meteors(R.string.sky_meteors),
+    Diwali(R.string.sky_diwali, true),
+    Holi(R.string.sky_holi, true),
+    Navratri(R.string.sky_navratri, true),
+    Eid(R.string.sky_eid, true),
+    Christmas(R.string.sky_christmas, true),
 }
 
 /** Where the effect comes from. Live weather is opt-in: it is the only thing that uses the internet. */
-enum class SkyMode(val id: String, val label: String) {
-    Off("off", "Off"),
-    Seasons("seasons", "Seasons"),
-    Weather("weather", "Live weather"),
-    Pick("pick", "Pick one");
+enum class SkyMode(val id: String, @StringRes val label: Int) {
+    Off("off", R.string.skymode_off),
+    Seasons("seasons", R.string.skymode_seasons),
+    Weather("weather", R.string.skymode_weather),
+    Pick("pick", R.string.skymode_pick);
 
     companion object {
         fun byId(id: String?) = entries.firstOrNull { it.id == id } ?: Seasons

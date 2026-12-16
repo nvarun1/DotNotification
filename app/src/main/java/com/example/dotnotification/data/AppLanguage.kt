@@ -1,0 +1,64 @@
+package com.example.dotnotification.data
+
+import android.app.LocaleManager
+import android.content.Context
+import android.content.res.Configuration
+import android.os.Build
+import android.os.LocaleList
+import java.util.Locale
+
+/**
+ * The app's own language, separate from the phone's. Empty means "follow the phone".
+ *
+ * On Android 13 and later this is Android's per-app language: the system stores it, applies it
+ * everywhere in the app (the screen-off light and the Quick Settings tile too) and shows it in
+ * Settings → Apps → Dot Notification → Language. Before Android 13 the app stores it and applies
+ * it to its own screens through [wrap].
+ */
+object AppLanguage {
+
+    /** A language the app is translated into: its id, and its name in that language. */
+    data class Option(val tag: String, val nativeName: String)
+
+    /** Keep in step with res/xml/locales_config.xml. */
+    val options = listOf(
+        Option("en", "English"),
+        Option("hi", "हिन्दी"),
+    )
+
+    private const val PREFS = "app_language"
+    private const val KEY = "tag"
+
+    /** The chosen language, or "" to follow the phone. */
+    fun current(ctx: Context): String = if (Build.VERSION.SDK_INT >= 33) {
+        ctx.getSystemService(LocaleManager::class.java)?.applicationLocales?.takeIf { !it.isEmpty }
+            ?.get(0)?.language.orEmpty()
+    } else {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "").orEmpty()
+    }
+
+    /**
+     * Choose a language ("" to follow the phone). Android 13+ restarts the app's screens in it by
+     * itself; before that, the caller recreates the screen (returns true when it must).
+     */
+    fun set(ctx: Context, tag: String): Boolean {
+        if (Build.VERSION.SDK_INT >= 33) {
+            ctx.getSystemService(LocaleManager::class.java)?.applicationLocales =
+                if (tag.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
+            return false
+        }
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, tag).apply()
+        return true
+    }
+
+    /** Before Android 13: [base] in the chosen language. Android 13+ needs nothing. */
+    fun wrap(base: Context): Context {
+        if (Build.VERSION.SDK_INT >= 33) return base
+        val tag = base.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "").orEmpty()
+        if (tag.isEmpty()) return base
+        val locale = Locale.forLanguageTag(tag)
+        Locale.setDefault(locale)
+        val config = Configuration(base.resources.configuration).apply { setLocale(locale) }
+        return base.createConfigurationContext(config)
+    }
+}

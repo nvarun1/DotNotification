@@ -20,6 +20,11 @@ import com.example.dotnotification.led.LedController
 import com.example.dotnotification.led.LedNotificationListener
 
 class MainActivity : ComponentActivity() {
+
+    /** The app's own language before Android 13 (see AppLanguage). */
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.example.dotnotification.data.AppLanguage.wrap(newBase))
+    }
     private val vm: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {

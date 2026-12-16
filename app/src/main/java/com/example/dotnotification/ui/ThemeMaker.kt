@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -76,14 +78,14 @@ fun ThemeMaker(start: CustomSkin, dots: List<Color>, onSave: (CustomSkin) -> Uni
             verticalAlignment = Alignment.CenterVertically,
         ) {
             HIconButton(onClick = onCancel) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Cancel", tint = s.text)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cancel), tint = s.text)
             }
             Text(
-                s.headingText("Your theme"),
+                s.headingText(stringResource(R.string.theme_custom_name)),
                 fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 26.sp, color = s.text,
                 modifier = Modifier.weight(1f),
             )
-            PrimaryButton("Save") { onSave(d) }
+            PrimaryButton(stringResource(R.string.save)) { onSave(d) }
         }
         // Live preview, in the theme being made.
         Box(
@@ -97,10 +99,10 @@ fun ThemeMaker(start: CustomSkin, dots: List<Color>, onSave: (CustomSkin) -> Uni
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             Spacer(Modifier.height(4.dp))
-            Part("Base") {
-                Choices(listOf(true to "Dark", false to "Light"), d.dark) { set(d.copy(dark = it)) }
+            Part(stringResource(R.string.maker_base)) {
+                Choices(listOf(true to stringResource(R.string.dark), false to stringResource(R.string.light)), d.dark) { set(d.copy(dark = it)) }
             }
-            Part("Accent colour", "Buttons, switches, the selected tab and highlights.") {
+            Part(stringResource(R.string.maker_accent), stringResource(R.string.maker_accent_about)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     ACCENTS.forEach { c ->
                         Swatch(Color(c), selected = !customAccent && d.accent == c) {
@@ -108,34 +110,34 @@ fun ThemeMaker(start: CustomSkin, dots: List<Color>, onSave: (CustomSkin) -> Uni
                             set(d.copy(accent = c))
                         }
                     }
-                    Swatch(null, selected = customAccent, label = "Custom colour") { customAccent = true }
+                    Swatch(null, selected = customAccent, label = stringResource(R.string.custom_colour)) { customAccent = true }
                 }
                 if (customAccent) {
                     Spacer(Modifier.height(10.dp))
                     CustomColorPicker(d.accent) { d = d.copy(accent = it) }
                 }
             }
-            Part("Background tint", "A hint of colour in the background and cards. Text stays easy to read.") {
+            Part(stringResource(R.string.maker_tint), stringResource(R.string.maker_tint_about)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     TINTS.forEach { c ->
                         Swatch(
                             if (c == CustomSkin.NO_TINT) Color(if (d.dark) 0xFF2A2C31 else 0xFFE6E6E9) else Color(c),
                             selected = d.tint == c,
-                            label = if (c == CustomSkin.NO_TINT) "No tint" else null,
+                            label = if (c == CustomSkin.NO_TINT) stringResource(R.string.maker_no_tint) else null,
                             crossed = c == CustomSkin.NO_TINT,
                         ) { set(d.copy(tint = c)) }
                     }
                 }
             }
-            Part("Corners") {
-                Choices(listOf(2 to "Sharp", 10 to "Soft", 18 to "Round", 26 to "Extra round"), closest(d.radius)) { set(d.copy(radius = it)) }
+            Part(stringResource(R.string.maker_corners)) {
+                Choices(listOf(2 to stringResource(R.string.corner_sharp), 10 to stringResource(R.string.corner_soft), 18 to stringResource(R.string.corner_round), 26 to stringResource(R.string.corner_extra)), closest(d.radius)) { set(d.copy(radius = it)) }
             }
-            Part("App list") {
-                Choices(listOf("card" to "Cards", "line" to "Lines", "plain" to "Plain"), d.rows) { set(d.copy(rows = it)) }
+            Part(stringResource(R.string.maker_list)) {
+                Choices(listOf("card" to stringResource(R.string.list_cards), "line" to stringResource(R.string.list_lines), "plain" to stringResource(R.string.list_plain)), d.rows) { set(d.copy(rows = it)) }
             }
-            Part("Headings") {
+            Part(stringResource(R.string.maker_headings)) {
                 Choices(
-                    listOf("default" to "Modern", "serif" to "Serif", "mono" to "Mono", "condensed" to "Condensed"),
+                    listOf("default" to stringResource(R.string.font_modern), "serif" to stringResource(R.string.font_serif), "mono" to stringResource(R.string.font_mono), "condensed" to stringResource(R.string.font_condensed)),
                     d.font,
                 ) { set(d.copy(font = it)) }
             }

@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.gestures.draggable
@@ -263,9 +265,9 @@ private fun Header(lit: Int, master: Boolean, onMaster: (Boolean) -> Unit, onThe
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(s.labelText("Dot Notification"), style = labelStyle())
+            Text(s.labelText(stringResource(R.string.app_name)), style = labelStyle())
             Text(
-                s.headingText(if (lit == 1) "1 light ready" else "$lit lights ready"),
+                s.headingText(plural(R.plurals.lights_ready, lit, lit)),
                 fontFamily = s.heading,
                 fontWeight = s.headingWeight,
                 fontStyle = s.headingStyle,
@@ -276,7 +278,7 @@ private fun Header(lit: Int, master: Boolean, onMaster: (Boolean) -> Unit, onThe
             )
         }
         HIconButton(onClick = onAbout) {
-            Icon(Icons.Outlined.Info, contentDescription = "About", tint = s.muted)
+            Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.about), tint = s.muted)
         }
         HIconButton(onClick = onTheme) { ThemeIcon() }
         HSwitch(checked = master, onCheckedChange = onMaster)
@@ -306,7 +308,7 @@ private fun ThemeIcon() {
 @Composable
 private fun Tabs(position: () -> Float, onSelect: (Int) -> Unit) {
     val s = LocalSkin.current
-    val labels = listOf("Apps", "Light")
+    val labels = listOf(stringResource(R.string.tab_apps), stringResource(R.string.tab_light))
     // 0 = Apps, 1 = Light, and anything in between while a swipe is under way.
     val pos = position().coerceIn(0f, (labels.size - 1).toFloat())
     /** How selected tab [i] looks right now: 1 fully, 0 not at all. */
@@ -399,14 +401,14 @@ private fun SetupCard(p: PermissionState) {
             .skyLedge(s.radius).skinSurface(selected = true).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(s.headingText("Finish setup"), fontFamily = s.heading, fontWeight = s.headingWeight, fontSize = 18.sp, color = s.text)
-        SetupRow("Notification access", "Needed to know when a notification arrives.", p.notificationAccess) {
+        Text(s.headingText(stringResource(R.string.setup_title)), fontFamily = s.heading, fontWeight = s.headingWeight, fontSize = 18.sp, color = s.text)
+        SetupRow(stringResource(R.string.setup_access), stringResource(R.string.setup_access_why), p.notificationAccess) {
             Permissions.openNotificationAccess(ctx)
         }
-        SetupRow("Display over other apps", "Needed to draw the light on your screen.", p.overlay) {
+        SetupRow(stringResource(R.string.setup_overlay), stringResource(R.string.setup_overlay_why), p.overlay) {
             Permissions.openOverlay(ctx)
         }
-        SetupRow("Unrestricted battery", "Stops Android from killing the app in the background.", p.batteryUnrestricted) {
+        SetupRow(stringResource(R.string.setup_battery), stringResource(R.string.setup_battery_why), p.batteryUnrestricted) {
             Permissions.openBattery(ctx)
         }
     }
@@ -433,11 +435,11 @@ private fun ListeningWarning(onFix: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("The light has stopped listening", color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-            Text("Your phone paused Dot Notification in the background.", color = s.muted, fontSize = 13.sp)
+            Text(stringResource(R.string.listening_title), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            Text(stringResource(R.string.listening_body), color = s.muted, fontSize = 13.sp)
         }
         Spacer(Modifier.width(12.dp))
-        PrimaryButton("Fix", onFix)
+        PrimaryButton(stringResource(R.string.fix), onFix)
     }
 }
 
@@ -452,10 +454,10 @@ private fun SetupRow(title: String, detail: String, granted: Boolean, onAllow: (
         Spacer(Modifier.width(12.dp))
         if (granted) {
             Box(Modifier.size(32.dp).clip(CircleShape).background(s.accent), contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.Check, contentDescription = "Granted", tint = s.onAccent, modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Check, contentDescription = stringResource(R.string.granted), tint = s.onAccent, modifier = Modifier.size(18.dp))
             }
         } else {
-            PrimaryButton("Allow", onAllow)
+            PrimaryButton(stringResource(R.string.allow), onAllow)
         }
     }
 }
@@ -499,7 +501,10 @@ private fun AppsTab(vm: MainViewModel, settings: LightSettings, onOpenSetting: (
 
     val priority by vm.priority.collectAsStateWithLifecycle()
     val blinks by vm.blinks.collectAsStateWithLifecycle()
-    val entries = remember(all, colors, query, s.rows, priority) {
+    val glowingTitle = stringResource(R.string.list_glowing)
+    val appsTitle = stringResource(R.string.list_apps)
+    val noLightTitle = stringResource(R.string.list_no_light)
+    val entries = remember(all, colors, query, s.rows, priority, glowingTitle) {
         val match = all.filter {
             query.isBlank() || it.label.contains(query, ignoreCase = true) || it.pkg.contains(query, ignoreCase = true)
         }.sortedBy { it.label.lowercase() }
@@ -509,7 +514,7 @@ private fun AppsTab(vm: MainViewModel, settings: LightSettings, onOpenSetting: (
         buildList {
             if (query.isBlank()) add(StageEntry())
             if (lit.isNotEmpty()) {
-                add(HeadEntry("Glowing · ${lit.size}", "★"))
+                add(HeadEntry(glowingTitle.format(lit.size), "★"))
                 if (s.rows == RowStyle.Tile) lit.chunked(2).forEach { add(TileEntry(it)) }
                 else lit.forEachIndexed { i, app -> add(AppEntry(app, "★", number = i + 1)) }
             }
@@ -517,7 +522,7 @@ private fun AppsTab(vm: MainViewModel, settings: LightSettings, onOpenSetting: (
                 // Apps without a light, clubbed by first letter: A to Z, then "#" for digits and symbols.
                 val groups = rest.groupBy { letterOf(it.label) }
                     .toSortedMap(compareBy<String> { it == "#" }.thenBy { it })
-                add(HeadEntry(if (lit.isEmpty()) "Apps · ${rest.size}" else "No light yet · ${rest.size}", groups.firstKey()))
+                add(HeadEntry((if (lit.isEmpty()) appsTitle else noLightTitle).format(rest.size), groups.firstKey()))
                 groups.forEach { (letter, apps) ->
                     add(LetterEntry(letter, apps.size))
                     apps.forEach { add(AppEntry(it, letter)) }
@@ -527,7 +532,7 @@ private fun AppsTab(vm: MainViewModel, settings: LightSettings, onOpenSetting: (
     }
 
     Column(Modifier.fillMaxSize()) {
-        SearchField(query, onChange = { query = it }, placeholder = "Search ${all.size} apps")
+        SearchField(query, onChange = { query = it }, placeholder = stringResource(R.string.search_apps, all.size))
         val listState = rememberLazyListState()
         Box(Modifier.fillMaxSize()) {
             androidx.compose.runtime.CompositionLocalProvider(LocalPriority provides priority) {
@@ -622,11 +627,11 @@ private fun LetterHeader(letter: String, count: Int) {
         }
         Spacer(Modifier.width(12.dp))
         Text(
-            s.labelText(if (letter == "#") "Numbers and symbols" else "Starting with $letter"),
+            s.labelText(if (letter == "#") stringResource(R.string.list_symbols) else stringResource(R.string.list_starting_with, letter)),
             color = s.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = s.label,
             modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
-        Text(s.labelText(if (count == 1) "1 app" else "$count apps"), style = labelStyle())
+        Text(s.labelText(plural(R.plurals.apps_count, count, count)), style = labelStyle())
     }
 }
 
@@ -661,7 +666,7 @@ private fun SearchField(value: String, onChange: (String) -> Unit, placeholder: 
             )
         }
         if (value.isNotEmpty()) {
-            HIconButton(onClick = { onChange("") }) { Icon(Icons.Default.Clear, contentDescription = "Clear", tint = s.muted) }
+            HIconButton(onClick = { onChange("") }) { Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.clear), tint = s.muted) }
         }
     }
     Spacer(Modifier.height(4.dp))
@@ -685,16 +690,18 @@ private fun LightStage(settings: LightSettings, lights: List<Light>, onOpenSetti
             DotStage(settings, lights, flush = true)
             Row(Modifier.fillMaxWidth().padding(14.dp)) {
                 val shades = lights.map { it.color }.distinct().size
-                Stat("$shades", if (shades == 1) "colour" else "colours", Modifier.weight(1f))
+                Stat("$shades", plural(R.plurals.colours_word, shades), Modifier.weight(1f))
             Stat(
-                if (!settings.rotate) "Off" else when (settings.orbitDp) { 3 -> "Small"; 6 -> "Medium"; else -> "Large" },
-                "rotation",
+                if (!settings.rotate) stringResource(R.string.off) else when (settings.orbitDp) {
+                    3 -> stringResource(R.string.size_small); 6 -> stringResource(R.string.size_medium); else -> stringResource(R.string.size_large)
+                },
+                stringResource(R.string.stat_rotation),
                 Modifier.weight(1f),
                 onClick = { onOpenSetting(JUMP_ROTATE) },
             )
             Stat(
-                if (settings.rotate && settings.autoSwap && settings.offsetXDp != 0) "${settings.swapMinutes} min" else "Off",
-                "side swap",
+                if (settings.rotate && settings.autoSwap && settings.offsetXDp != 0) stringResource(R.string.minutes_short, settings.swapMinutes) else stringResource(R.string.off),
+                stringResource(R.string.stat_side_swap),
                 Modifier.weight(1f),
                 onClick = { onOpenSetting(JUMP_SWAP) },
             )
@@ -709,7 +716,7 @@ private fun LightStage(settings: LightSettings, lights: List<Light>, onOpenSetti
  * through [lights]. Used on the Apps tab and in the colour picker.
  */
 @Composable
-private fun DotStage(settings: LightSettings, lights: List<Light>, label: String = "Live preview", flush: Boolean = false) {
+private fun DotStage(settings: LightSettings, lights: List<Light>, label: String? = null, flush: Boolean = false) {
     val s = LocalSkin.current
     val device = rememberDeviceTop()
     val t = rememberInfiniteTransition(label = "stage")
@@ -791,7 +798,7 @@ private fun DotStage(settings: LightSettings, lights: List<Light>, label: String
                 Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(s.labelText(label), style = labelStyle().copy(color = Color(0xFF9A9AA0)))
+                Text(s.labelText(label ?: stringResource(R.string.live_preview)), style = labelStyle().copy(color = Color(0xFF9A9AA0)))
                 Spacer(Modifier.weight(1f).widthIn(min = 12.dp))
                 // Which phone the preview is drawn for: its camera and screen shape are this phone's.
                 Text(
@@ -900,7 +907,7 @@ private fun Stat(value: String, label: String, modifier: Modifier, onClick: (() 
             if (onClick != null) {
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = "Open $label settings",
+                    contentDescription = stringResource(R.string.open_setting, label),
                     tint = s.muted,
                     modifier = Modifier.size(14.dp),
                 )
@@ -966,11 +973,12 @@ private fun LightDot(color: Int?, size: Dp = 16.dp) {
     }
 }
 
+@Composable
 private fun describe(color: Int?, matchesLogo: Boolean, priority: Boolean = false) = when {
-    color == null -> "Tap to give it a light"
-    matchesLogo -> "App logo colour"
+    color == null -> stringResource(R.string.row_no_light)
+    matchesLogo -> stringResource(R.string.row_logo_colour)
     else -> colorName(color)
-} + if (priority && color != null) " · ★ Priority" else ""
+} + if (priority && color != null) stringResource(R.string.row_priority_suffix) else ""
 
 /** Apps marked as priority, for the rows to label. */
 private val LocalPriority = androidx.compose.runtime.compositionLocalOf { emptySet<String>() }
@@ -1083,15 +1091,15 @@ private fun ColorDialog(
             onDismissRequest = onDismiss,
             containerColor = s.dialog,
             shape = dialogShape,
-            title = { Text(s.headingText("Custom colour"), color = s.text) },
+            title = { Text(s.headingText(stringResource(R.string.custom_colour)), color = s.text) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     DotStage(settings, listOf(Light(custom, blink)))
                     CustomColorPicker(initial = currentCustom ?: current ?: suggested) { custom = it }
                 }
             },
-            confirmButton = { PrimaryButton("Save") { onPick(custom) } },
-            dismissButton = { HTextButton(onClick = { customizing = false }) { Text("Back", color = s.text) } },
+            confirmButton = { PrimaryButton(stringResource(R.string.save)) { onPick(custom) } },
+            dismissButton = { HTextButton(onClick = { customizing = false }) { Text(stringResource(R.string.back), color = s.text) } },
         )
         return
     }
@@ -1110,7 +1118,7 @@ private fun ColorDialog(
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(app.label, color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("Choose how its light glows", color = s.muted, fontSize = 13.sp)
+                    Text(stringResource(R.string.colour_dialog_sub), color = s.muted, fontSize = 13.sp)
                 }
             }
         },
@@ -1125,8 +1133,8 @@ private fun ColorDialog(
                     LightDot(app.logoColor, 14.dp)
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Match app logo colour", color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-                        Text("Picked from the app's icon", color = s.muted, fontSize = 12.sp)
+                        Text(stringResource(R.string.match_logo), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                        Text(stringResource(R.string.match_logo_sub), color = s.muted, fontSize = 12.sp)
                     }
                     HSwitch(checked = useLogo, onCheckedChange = { useLogo = it })
                 }
@@ -1142,20 +1150,20 @@ private fun ColorDialog(
                         }
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Priority", color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-                            Text("Shows first when several apps glow", color = s.muted, fontSize = 12.sp)
+                            Text(stringResource(R.string.priority), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                            Text(stringResource(R.string.priority_sub), color = s.muted, fontSize = 12.sp)
                         }
                         HSwitch(checked = priority, onCheckedChange = onPriority)
                     }
                 }
                 // How it blinks: tell apps apart without even seeing the colour.
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(s.labelText("Blink pattern"), style = labelStyle())
-                    Choices(Blink.entries.map { it to it.label }, blink) { onBlink(it, shown) }
-                    Text(blink.about, color = s.muted, fontSize = 12.sp)
+                    Text(s.labelText(stringResource(R.string.blink_pattern)), style = labelStyle())
+                    Choices(Blink.entries.map { it to stringResource(it.label) }, blink) { onBlink(it, shown) }
+                    Text(stringResource(blink.about), color = s.muted, fontSize = 12.sp)
                 }
                 Text(
-                    s.labelText(if (useLogo) "Turn off the switch to choose yourself" else "Or choose a colour"),
+                    s.labelText(if (useLogo) stringResource(R.string.turn_off_to_choose) else stringResource(R.string.or_choose)),
                     style = labelStyle(),
                 )
                 FlowRow(
@@ -1177,12 +1185,12 @@ private fun ColorDialog(
             }
         },
         confirmButton = {
-            if (useLogo) PrimaryButton("Save", onUseLogo)
+            if (useLogo) PrimaryButton(stringResource(R.string.save), onUseLogo)
         },
         dismissButton = {
             Row {
-                if (current != null) HTextButton(onClick = { onPick(null) }) { Text("Turn off", color = s.text) }
-                HTextButton(onClick = onDismiss) { Text("Cancel", color = s.muted) }
+                if (current != null) HTextButton(onClick = { onPick(null) }) { Text(stringResource(R.string.turn_off), color = s.text) }
+                HTextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = s.muted) }
             }
         },
     )
@@ -1205,9 +1213,9 @@ private fun CustomSwatch(color: Int?, enabled: Boolean, onClick: () -> Unit) {
     ) {
         if (color != null) {
             val tint = if (Color(color).luminance() > 0.5f) Color.Black else Color.White
-            Icon(Icons.Default.Check, contentDescription = "Custom colour selected", tint = tint)
+            Icon(Icons.Default.Check, contentDescription = stringResource(R.string.custom_colour_selected), tint = tint)
         } else {
-            Icon(Icons.Default.Add, contentDescription = "Custom colour", tint = Color.White)
+            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.custom_colour), tint = Color.White)
         }
     }
 }
@@ -1224,19 +1232,33 @@ private fun Swatch(color: Color, selected: Boolean, checked: Boolean, modifier: 
         contentAlignment = Alignment.Center,
     ) {
         if (checked) {
-            Icon(Icons.Default.Check, contentDescription = "Selected", tint = if (color.luminance() > 0.5f) Color.Black else Color.White)
+            Icon(Icons.Default.Check, contentDescription = stringResource(R.string.selected), tint = if (color.luminance() > 0.5f) Color.Black else Color.White)
         }
     }
 }
 
 /** "30 dp right", "30 dp left" or "In the middle", for a distance from the middle of the screen. */
+@Composable
 private fun sideLabel(dp: Int) = when {
-    dp > 0 -> "$dp dp right"
-    dp < 0 -> "${-dp} dp left"
-    else -> "In the middle"
+    dp > 0 -> stringResource(R.string.side_right, dp)
+    dp < 0 -> stringResource(R.string.side_left, -dp)
+    else -> stringResource(R.string.side_middle)
 }
 
-private fun colorName(argb: Int) = LedPalette.colors.firstOrNull { it.argb == argb }?.name ?: "Custom ${toHex(argb)}"
+@Composable
+private fun colorName(argb: Int): String {
+    val named = LedPalette.colors.firstOrNull { it.argb == argb } ?: return stringResource(R.string.colour_custom_hex, toHex(argb))
+    return COLOUR_NAMES[named.name]?.let { stringResource(it) } ?: named.name
+}
+
+/** The palette's colours in the app's language. */
+private val COLOUR_NAMES = mapOf(
+    "Red" to R.string.colour_red, "Orange" to R.string.colour_orange, "Amber" to R.string.colour_amber,
+    "Yellow" to R.string.colour_yellow, "Lime" to R.string.colour_lime, "Green" to R.string.colour_green,
+    "Teal" to R.string.colour_teal, "Cyan" to R.string.colour_cyan, "Blue" to R.string.colour_blue,
+    "Indigo" to R.string.colour_indigo, "Purple" to R.string.colour_purple, "Pink" to R.string.colour_pink,
+    "White" to R.string.colour_white,
+)
 
 // ---------------------------------------------------------------- Buttons and chips
 
@@ -1329,207 +1351,190 @@ private fun LightTab(vm: MainViewModel, s: LightSettings, jumpTo: String?, onChe
         val ctx = LocalContext.current
         val spot = remember(s.ringFit) { CameraRing.spot(ctx) }
         val ring = s.ringMode && spot != null
-        Group("Light style") {
+        Group(stringResource(R.string.light_style)) {
             Field(
-                "How the light looks",
+                stringResource(R.string.light_looks),
                 when {
-                    spot == null -> "Camera ring needs a front camera cut into the screen, and this phone doesn't " +
-                        "report one, so the light is a dot."
-                    ring -> "A thin glowing ring right around your front camera, placed from this phone's own " +
-                        "description of its camera."
-                    else -> "A small glowing dot. You choose its size and where it sits under Size and position."
+                    spot == null -> stringResource(R.string.light_looks_no_camera)
+                    ring -> stringResource(R.string.light_looks_ring)
+                    else -> stringResource(R.string.light_looks_dot)
                 },
             ) {
                 Choices(
-                    if (spot == null) listOf(false to "Dot") else listOf(false to "Dot", true to "Camera ring"),
+                    if (spot == null) listOf(false to stringResource(R.string.style_dot)) else listOf(false to stringResource(R.string.style_dot), true to stringResource(R.string.style_ring)),
                     ring,
                 ) { on -> vm.update(s.copy(ringMode = on), preview = true) }
             }
         }
 
-        if (ring) Group("Ring size") {
+        if (ring) Group(stringResource(R.string.ring_size)) {
             Text(
-                "The ring always sits around your front camera. Drag the slider and it appears for a few seconds.",
+                stringResource(R.string.ring_size_about),
                 color = LocalSkin.current.muted, fontSize = 13.sp,
                 modifier = Modifier.padding(vertical = 4.dp),
             )
             LabeledSlider(
-                "Ring thickness", "%.1f dp".format(CameraRing.thicknessDp(s.dotSizeDp)),
+                stringResource(R.string.ring_thickness), stringResource(R.string.dp_decimal, CameraRing.thicknessDp(s.dotSizeDp)),
                 s.dotSizeDp.coerceIn(6, 16).toFloat(), 6f..16f,
             ) {
                 vm.update(s.copy(dotSizeDp = it.roundToInt()), preview = true)
             }
             Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrimaryButton("Preview light") { vm.preview() }
-                SecondaryButton("Reset") { vm.update(s.copy(dotSizeDp = 10), preview = true) }
+                PrimaryButton(stringResource(R.string.preview_light)) { vm.preview() }
+                SecondaryButton(stringResource(R.string.reset)) { vm.update(s.copy(dotSizeDp = 10), preview = true) }
             }
-        } else Group("Size and position") {
+        } else Group(stringResource(R.string.size_position)) {
             Text(
-                "Drag a slider and the dot appears for a few seconds so you can line it up, " +
-                    "for example right next to the front camera.",
+                stringResource(R.string.size_position_about),
                 color = LocalSkin.current.muted, fontSize = 13.sp,
                 modifier = Modifier.padding(vertical = 4.dp),
             )
-            LabeledSlider("Dot size", "${s.dotSizeDp} dp", s.dotSizeDp.toFloat(), 4f..32f) {
+            LabeledSlider(stringResource(R.string.dot_size), stringResource(R.string.dp_value, s.dotSizeDp), s.dotSizeDp.toFloat(), 4f..32f) {
                 vm.update(s.copy(dotSizeDp = it.roundToInt()), preview = true)
             }
-            LabeledSlider("Left / right", sideLabel(s.offsetXDp), s.offsetXDp.toFloat(), -200f..200f) {
+            LabeledSlider(stringResource(R.string.left_right), sideLabel(s.offsetXDp), s.offsetXDp.toFloat(), -200f..200f) {
                 vm.update(s.copy(offsetXDp = it.roundToInt()), preview = true)
             }
-            LabeledSlider("Distance from top", "${s.offsetYDp} dp", s.offsetYDp.toFloat(), 0f..200f) {
+            LabeledSlider(stringResource(R.string.distance_top), stringResource(R.string.dp_value, s.offsetYDp), s.offsetYDp.toFloat(), 0f..200f) {
                 vm.update(s.copy(offsetYDp = it.roundToInt()), preview = true)
             }
             Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrimaryButton("Preview light") { vm.preview() }
-                SecondaryButton("Reset") { vm.update(s.copy(dotSizeDp = 10, offsetXDp = 30, offsetYDp = 14), preview = true) }
+                PrimaryButton(stringResource(R.string.preview_light)) { vm.preview() }
+                SecondaryButton(stringResource(R.string.reset)) { vm.update(s.copy(dotSizeDp = 10, offsetXDp = 30, offsetYDp = 14), preview = true) }
             }
         }
 
-        Group("When it shows") {
+        Group(stringResource(R.string.when_shows)) {
             SwitchRow(
-                title = "While using the phone",
-                detail = "A small glowing dot near the top of the screen until you unlock again or clear the notification.",
+                title = stringResource(R.string.while_using),
+                detail = stringResource(R.string.while_using_about),
                 checked = s.showWhileUsing,
             ) { vm.update(s.copy(showWhileUsing = it)) }
             Rule()
             SwitchRow(
-                title = "When the screen is off",
-                detail = "Wakes the screen to a black page with only the pulsing dot, like a real LED. " +
-                    "On OLED screens the black pixels stay off, so it uses little power.",
+                title = stringResource(R.string.screen_off),
+                detail = stringResource(R.string.screen_off_about),
                 checked = s.screenOffLight,
             ) { vm.update(s.copy(screenOffLight = it)) }
             if (s.screenOffLight) {
                 Rule()
                 Field(
-                    "How long the light keeps glowing",
+                    stringResource(R.string.timeout_title),
                     when (s.timeoutMinutes) {
-                        0 -> "The light keeps glowing until you check your phone. Uses a little more battery."
-                        else -> "If you don't check your phone within ${minutesText(s.timeoutMinutes)}, the light goes out " +
-                            "and the screen sleeps to save battery. Your notifications are still there."
+                        0 -> stringResource(R.string.timeout_never)
+                        else -> stringResource(R.string.timeout_after, minutesText(s.timeoutMinutes))
                     },
                 ) {
                     Choices(
-                        listOf(5, 15, 30, 60, 0).map { it to if (it == 0) "Until I check" else minutesShort(it) },
+                        listOf(5, 15, 30, 60, 0).map { it to if (it == 0) stringResource(R.string.until_check) else minutesShort(it) },
                         s.timeoutMinutes,
                     ) { vm.update(s.copy(timeoutMinutes = it)) }
                 }
                 Rule()
                 LabeledSlider(
-                    "Screen-off brightness", "${s.screenOffBrightness}%", s.screenOffBrightness.toFloat(), 5f..100f,
-                    detail = "How bright the dot glows while the screen is off. Keep it low for a soft glow " +
-                        "in a dark room and to save battery; raise it if you can't see it in daylight.",
+                    stringResource(R.string.brightness), stringResource(R.string.percent, s.screenOffBrightness), s.screenOffBrightness.toFloat(), 5f..100f,
+                    detail = stringResource(R.string.brightness_about),
                 ) {
                     vm.update(s.copy(screenOffBrightness = it.roundToInt()))
                 }
             }
         }
 
-        Group("Quiet hours") {
+        Group(stringResource(R.string.quiet_hours)) {
             SwitchRow(
-                title = "Quiet hours",
+                title = stringResource(R.string.quiet_hours),
                 detail = if (s.quietEnabled) {
-                    "From ${clockText(s.quietStartMin)} to ${clockText(s.quietEndMin)} the screen stays dark. The dot " +
-                        "still shows while you use the phone, and anything you missed lights up when quiet hours end."
+                    stringResource(R.string.quiet_on_about, clockText(s.quietStartMin), clockText(s.quietEndMin))
                 } else {
-                    "Keep the screen dark at night. The dot still shows while you use the phone, and anything " +
-                        "you missed lights up when quiet hours end."
+                    stringResource(R.string.quiet_off_about)
                 },
                 checked = s.quietEnabled,
             ) { vm.update(s.copy(quietEnabled = it)) }
             if (s.quietEnabled) {
                 Row(Modifier.padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TimeButton("Starts", s.quietStartMin, Modifier.weight(1f)) { vm.update(s.copy(quietStartMin = it)) }
-                    TimeButton("Ends", s.quietEndMin, Modifier.weight(1f)) { vm.update(s.copy(quietEndMin = it)) }
+                    TimeButton(stringResource(R.string.starts), stringResource(R.string.quiet_start_title), s.quietStartMin, Modifier.weight(1f)) { vm.update(s.copy(quietStartMin = it)) }
+                    TimeButton(stringResource(R.string.ends), stringResource(R.string.quiet_end_title), s.quietEndMin, Modifier.weight(1f)) { vm.update(s.copy(quietEndMin = it)) }
                 }
             }
             Rule()
             SwitchRow(
-                title = "Follow Do Not Disturb",
-                detail = "The screen also stays dark whenever Do Not Disturb is on, at any time of day.",
+                title = stringResource(R.string.follow_dnd),
+                detail = stringResource(R.string.follow_dnd_about),
                 checked = s.quietFollowDnd,
             ) { vm.update(s.copy(quietFollowDnd = it)) }
         }
 
-        Group("Bedtime and battery") {
+        Group(stringResource(R.string.bedtime)) {
             SwitchRow(
-                title = "Pocket and face-down",
-                detail = "The screen stays dark while your phone is in a pocket or bag, or face down on a table, " +
-                    "and lights up when you take it out. Uses the proximity sensor, only while the light is waiting.",
+                title = stringResource(R.string.pocket),
+                detail = stringResource(R.string.pocket_about),
                 checked = s.pocketGuard,
             ) { vm.update(s.copy(pocketGuard = it)) }
             SwitchRow(
-                title = "Tap to peek",
-                detail = "Tap the black screen once to see which apps are waiting, and the battery. Tap again to dismiss. " +
-                    "App icons show on the lock screen while peeking.",
+                title = stringResource(R.string.peek),
+                detail = stringResource(R.string.peek_about),
                 checked = s.peek,
             ) { vm.update(s.copy(peek = it)) }
             SwitchRow(
-                title = "Charging light",
-                detail = "While charging with the screen off, a green light breathes, and stays steady when full, " +
-                    "like a classic LED. It keeps the screen on at your screen-off brightness until you tap it or the timer ends.",
+                title = stringResource(R.string.charging_light),
+                detail = stringResource(R.string.charging_light_about),
                 checked = s.chargingLight,
             ) { vm.update(s.copy(chargingLight = it)) }
             SwitchRow(
-                title = "Low battery light",
-                detail = "At ${com.example.dotnotification.led.BatteryState.LOW_PERCENT}% or less, a red double blink " +
-                    "joins the screen-off light. It never wakes the screen by itself.",
+                title = stringResource(R.string.low_battery_light),
+                detail = stringResource(R.string.low_battery_light_about, com.example.dotnotification.led.BatteryState.LOW_PERCENT),
                 checked = s.lowBatteryDot,
             ) { vm.update(s.copy(lowBatteryDot = it)) }
             Field(
-                "When the battery is low",
+                stringResource(R.string.low_battery_mode),
                 when (s.lowBatteryMode) {
-                    LedPrefs.LOW_PAUSE -> "Below ${com.example.dotnotification.led.BatteryState.LOW_PERCENT}%, the screen-off " +
-                        "light pauses to save what's left. The dot still shows while you use the phone."
-                    LedPrefs.LOW_NORMAL -> "The screen-off light works as usual, whatever the battery."
-                    else -> "Below ${com.example.dotnotification.led.BatteryState.LOW_PERCENT}%, the screen-off light dims " +
-                        "to a third of its brightness."
+                    LedPrefs.LOW_PAUSE -> stringResource(R.string.low_pause_about, com.example.dotnotification.led.BatteryState.LOW_PERCENT)
+                    LedPrefs.LOW_NORMAL -> stringResource(R.string.low_normal_about)
+                    else -> stringResource(R.string.low_dim_about, com.example.dotnotification.led.BatteryState.LOW_PERCENT)
                 },
             ) {
                 Choices(
-                    listOf(LedPrefs.LOW_DIM to "Dim", LedPrefs.LOW_PAUSE to "Pause", LedPrefs.LOW_NORMAL to "As usual"),
+                    listOf(LedPrefs.LOW_DIM to stringResource(R.string.low_dim), LedPrefs.LOW_PAUSE to stringResource(R.string.low_pause), LedPrefs.LOW_NORMAL to stringResource(R.string.low_normal)),
                     s.lowBatteryMode,
                 ) { vm.update(s.copy(lowBatteryMode = it)) }
             }
         }
 
-        Group("Burn-in protection") {
+        Group(stringResource(R.string.burn_in)) {
             Box(Modifier.jumpTarget(JUMP_ROTATE, flash, places)) { SwitchRow(
-                title = if (ring) "Breathe the ring" else "Rotate the dot",
+                title = if (ring) stringResource(R.string.breathe_ring) else stringResource(R.string.rotate_dot),
                 detail = if (ring) {
-                    "The ring slowly grows and shrinks by a pixel or two, once a minute, so the same pixels are " +
-                        "never lit for long. Protects OLED screens from a permanent mark."
+                    stringResource(R.string.breathe_ring_about)
                 } else {
-                    "The dot slowly circles its spot, one turn a minute, so the same pixels are never " +
-                        "lit for long. Protects OLED screens from a permanent mark."
+                    stringResource(R.string.rotate_dot_about)
                 },
                 checked = s.rotate,
             ) { vm.update(s.copy(rotate = it)) } }
             if (s.rotate && !ring) {
                 Rule()
                 Field(
-                    "Circle size",
-                    "Larger circles spread the wear over more pixels but move the dot further from where you placed it.",
+                    stringResource(R.string.circle_size),
+                    stringResource(R.string.circle_size_about),
                 ) {
-                    Choices(listOf(3 to "Small", 6 to "Medium", 10 to "Large"), s.orbitDp) {
+                    Choices(listOf(3 to stringResource(R.string.size_small), 6 to stringResource(R.string.size_medium), 10 to stringResource(R.string.size_large)), s.orbitDp) {
                         vm.update(s.copy(orbitDp = it), preview = true)
                     }
                 }
                 Rule()
                 // Swapping sides is part of rotation: the dot keeps circling on whichever side it is.
-                val other = if (s.offsetXDp > 0) "left" else "right"
+                val other = if (s.offsetXDp > 0) stringResource(R.string.side_word_left) else stringResource(R.string.side_word_right)
                 Box(Modifier.jumpTarget(JUMP_SWAP, flash, places)) { SwitchRow(
-                    title = "Swap sides automatically",
+                    title = stringResource(R.string.swap_sides),
                     detail = if (s.offsetXDp == 0) {
-                        "The dot is in the middle, so there is no other side. Move it left or right under Size and position first."
+                        stringResource(R.string.swap_sides_middle)
                     } else {
-                        "Every ${s.swapMinutes} min the dot hops to the same spot on the $other, " +
-                            "${kotlin.math.abs(s.offsetXDp)} dp from the middle, and keeps circling there. Both sides share the wear."
+                        stringResource(R.string.swap_sides_about, s.swapMinutes, other, kotlin.math.abs(s.offsetXDp))
                     },
                     checked = s.autoSwap,
                 ) { vm.update(s.copy(autoSwap = it)) } }
                 if (s.autoSwap && s.offsetXDp != 0) {
-                    Field("Swap every") {
-                        Choices(listOf(1, 5, 15, 30).map { it to "$it min" }, s.swapMinutes) {
+                    Field(stringResource(R.string.swap_every)) {
+                        Choices(listOf(1, 5, 15, 30).map { it to stringResource(R.string.minutes_short, it) }, s.swapMinutes) {
                             vm.update(s.copy(swapMinutes = it))
                         }
                     }
@@ -1537,23 +1542,24 @@ private fun LightTab(vm: MainViewModel, s: LightSettings, jumpTo: String?, onChe
             }
         }
 
-        Group("Quick Settings") { QuickTileRow() }
+        Group(stringResource(R.string.quick_settings)) { QuickTileRow() }
 
-        Group("If the light doesn't show") {
+        Group(stringResource(R.string.not_showing)) {
             Text(
-                "Check every setting the light needs, send a test light, and get the steps your phone's " +
-                    "maker needs to keep the app running.",
+                stringResource(R.string.not_showing_about),
                 color = LocalSkin.current.muted, fontSize = 13.sp, lineHeight = 20.sp,
                 modifier = Modifier.padding(vertical = 4.dp),
             )
-            Row(Modifier.padding(vertical = 8.dp)) { PrimaryButton("Is everything working?", onCheck) }
+            Row(Modifier.padding(vertical = 8.dp)) { PrimaryButton(stringResource(R.string.is_working), onCheck) }
         }
         Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars).height(32.dp))
     }
 }
 
-private fun minutesShort(m: Int) = if (m >= 60) "${m / 60} hour" else "$m min"
-private fun minutesText(m: Int) = if (m >= 60) "${m / 60} hour" else "$m minutes"
+@Composable
+private fun minutesShort(m: Int) = if (m >= 60) plural(R.plurals.hours, m / 60, m / 60) else stringResource(R.string.minutes_short, m)
+@Composable
+private fun minutesText(m: Int) = if (m >= 60) plural(R.plurals.hours, m / 60, m / 60) else plural(R.plurals.minutes, m, m)
 
 /**
  * Offers the Quick Settings tile. Android 13+ can add it in one tap; older versions need the
@@ -1566,27 +1572,29 @@ private fun QuickTileRow() {
     val oneTap = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
     var note by remember { mutableStateOf<String?>(null) }
     Text(
-        "Turn the light on or off from the notification shade with the Dot Notification tile. Long-press it to open the app." +
-            if (oneTap) "" else " To add it: pull down the shade, tap the pencil (Edit), and drag Dot Notification into your tiles.",
+        stringResource(R.string.tile_about) + if (oneTap) "" else " " + stringResource(R.string.tile_how_to_add),
         color = s.muted, fontSize = 13.sp, lineHeight = 20.sp,
         modifier = Modifier.padding(vertical = 4.dp),
     )
     if (oneTap) {
         Row(Modifier.padding(vertical = 8.dp)) {
-            PrimaryButton("Add to Quick Settings") {
+            val appName = stringResource(R.string.app_name)
+            val added = stringResource(R.string.tile_added)
+            val already = stringResource(R.string.tile_already)
+            val refused = stringResource(R.string.tile_refused)
+            PrimaryButton(stringResource(R.string.tile_add)) {
                 val sbm = ctx.getSystemService(android.app.StatusBarManager::class.java)
                 sbm.requestAddTileService(
                     android.content.ComponentName(ctx, com.example.dotnotification.led.LightTileService::class.java),
-                    "Dot Notification",
+                    appName,
                     android.graphics.drawable.Icon.createWithResource(ctx, com.example.dotnotification.R.drawable.ic_stat_dot),
                     ctx.mainExecutor,
                 ) { result ->
                     note = when (result) {
-                        android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> "Added. Find it in the notification shade."
-                        android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> "It's already in your Quick Settings."
+                        android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> added
+                        android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> already
                         android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED -> null
-                        else -> "Your phone didn't allow adding it here. Pull down the shade, tap the pencil (Edit), " +
-                            "and drag Dot Notification into your tiles."
+                        else -> refused
                     }
                 }
             }
@@ -1679,7 +1687,7 @@ private fun clockText(minutes: Int): String {
 
 /** A labelled time that opens the clock picker when tapped. */
 @Composable
-private fun TimeButton(label: String, minutes: Int, modifier: Modifier, onPick: (Int) -> Unit) {
+private fun TimeButton(label: String, dialogTitle: String, minutes: Int, modifier: Modifier, onPick: (Int) -> Unit) {
     val s = LocalSkin.current
     var open by remember { mutableStateOf(false) }
     Column(
@@ -1692,7 +1700,7 @@ private fun TimeButton(label: String, minutes: Int, modifier: Modifier, onPick: 
     }
     if (open) {
         QuietTimeDialog(
-            title = if (label == "Starts") "Quiet hours start" else "Quiet hours end",
+            title = dialogTitle,
             minutes = minutes,
             onDismiss = { open = false },
             onPick = { onPick(it); open = false },
@@ -1745,7 +1753,7 @@ private fun QuietTimeDialog(title: String, minutes: Int, onDismiss: () -> Unit, 
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                s.labelText(if (typing) "Type the time" else "Set the time"),
+                s.labelText(if (typing) stringResource(R.string.type_time_title) else stringResource(R.string.set_time_title)),
                 style = labelStyle(), modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
             )
             Text(
@@ -1765,12 +1773,12 @@ private fun QuietTimeDialog(title: String, minutes: Int, onDismiss: () -> Unit, 
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 // Switch between the dial and typing the time, like the Clock app.
                 HTextButton(onClick = { typing = !typing }) {
-                    Text(if (typing) "Use dial" else "Type time", color = s.muted, fontWeight = FontWeight.SemiBold)
+                    Text(if (typing) stringResource(R.string.use_dial) else stringResource(R.string.type_time), color = s.muted, fontWeight = FontWeight.SemiBold)
                 }
                 Spacer(Modifier.weight(1f))
-                HTextButton(onClick = onDismiss) { Text("Cancel", color = s.muted, fontWeight = FontWeight.SemiBold) }
+                HTextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = s.muted, fontWeight = FontWeight.SemiBold) }
                 HTextButton(onClick = { onPick(state.hour * 60 + state.minute) }) {
-                    Text("Set", color = s.accent, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.set), color = s.accent, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

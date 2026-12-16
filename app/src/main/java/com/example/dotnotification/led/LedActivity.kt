@@ -22,6 +22,11 @@ import com.example.dotnotification.data.LedPrefs
  */
 class LedActivity : Activity() {
 
+    /** The app's own language before Android 13 (see AppLanguage). */
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.example.dotnotification.data.AppLanguage.wrap(newBase))
+    }
+
     private lateinit var dot: DotView
     private lateinit var peekView: android.widget.LinearLayout
     private val handler = Handler(Looper.getMainLooper())

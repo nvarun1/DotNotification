@@ -1,6 +1,7 @@
 package com.example.dotnotification.ui
 
 import android.content.ComponentName
+import com.example.dotnotification.R
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -42,9 +43,8 @@ object BrandHelp {
         fun page(pkg: String, cls: String) = Intent().setComponent(ComponentName(pkg, cls))
         val recents = BrandStep(
             "lock_recents",
-            "Lock it in recent apps",
-            "Open recent apps, then tap the menu above Dot Notification (or long-press it) and choose Lock. " +
-                "Cleaning up recent apps then leaves it running.",
+            ctx.getString(R.string.step_lock_recents_title),
+            ctx.getString(R.string.step_lock_recents_how),
         )
         return when {
             listOf("oneplus", "oppo", "realme").any { it in maker } -> Brand(
@@ -63,14 +63,14 @@ object BrandHelp {
                 steps = listOf(
                     BrandStep(
                         "background",
-                        "Allow background activity",
-                        "On the app's page: Battery usage → turn on Allow background activity and Allow auto launch.",
+                        ctx.getString(R.string.step_background_title),
+                        ctx.getString(R.string.step_background_how),
                         listOf(app),
                     ),
                     BrandStep(
                         "auto_launch",
-                        "Allow auto launch",
-                        "If your phone has an Auto launch list (Settings → Apps → Auto launch), turn Dot Notification on.",
+                        ctx.getString(R.string.step_auto_launch_title),
+                        ctx.getString(R.string.step_auto_launch_how),
                         listOf(
                             page("com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity"),
                             page("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"),
@@ -80,9 +80,8 @@ object BrandHelp {
                     ),
                     BrandStep(
                         "popups",
-                        "Show on lock screen and open from the background",
-                        "On the app's page: Permissions (or Other permissions) → allow Show on lock screen and " +
-                            "Open new windows while running in the background. The screen-off light needs both.",
+                        ctx.getString(R.string.step_popups_title),
+                        ctx.getString(R.string.step_popups_how),
                         listOf(app),
                     ),
                     recents,
@@ -95,8 +94,8 @@ object BrandHelp {
                 steps = listOf(
                     BrandStep(
                         "autostart",
-                        "Turn on Autostart",
-                        "Turn on Autostart for Dot Notification, so it starts again after a restart or a clean-up.",
+                        ctx.getString(R.string.step_autostart_title),
+                        ctx.getString(R.string.step_autostart_how),
                         listOf(
                             page("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"),
                             app,
@@ -104,15 +103,14 @@ object BrandHelp {
                     ),
                     BrandStep(
                         "battery_saver",
-                        "Battery saver: No restrictions",
-                        "On the app's page: Battery saver → No restrictions.",
+                        ctx.getString(R.string.step_battery_saver_title),
+                        ctx.getString(R.string.step_battery_saver_how),
                         listOf(app),
                     ),
                     BrandStep(
                         "popups",
-                        "Show on lock screen and pop-up windows",
-                        "On the app's page: Other permissions → allow Show on lock screen and Display pop-up windows " +
-                            "while running in the background.",
+                        ctx.getString(R.string.step_popups_2_title),
+                        ctx.getString(R.string.step_popups_2_how),
                         listOf(
                             Intent("miui.intent.action.APP_PERM_EDITOR")
                                 .setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.PermissionsEditorActivity")
@@ -130,8 +128,8 @@ object BrandHelp {
                 steps = listOf(
                     BrandStep(
                         "background",
-                        "Allow high background power use",
-                        "Settings → Battery → Background power consumption management → Dot Notification → Allow.",
+                        ctx.getString(R.string.step_background_2_title),
+                        ctx.getString(R.string.step_background_2_how),
                         listOf(
                             page("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"),
                             page("com.vivo.abe", "com.vivo.applicationbehaviorengine.ui.ExcessivePowerManagerActivity"),
@@ -140,8 +138,8 @@ object BrandHelp {
                     ),
                     BrandStep(
                         "autostart",
-                        "Turn on Autostart",
-                        "Turn on Autostart (also called Background startup) for Dot Notification.",
+                        ctx.getString(R.string.step_autostart_2_title),
+                        ctx.getString(R.string.step_autostart_2_how),
                         listOf(
                             page("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"),
                             page("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.BgStartUpManager"),
@@ -150,8 +148,8 @@ object BrandHelp {
                     ),
                     BrandStep(
                         "popups",
-                        "Show on lock screen and open from the background",
-                        "On the app's page: Permissions → allow Display on lock screen and Display pop-up windows in background.",
+                        ctx.getString(R.string.step_popups_3_title),
+                        ctx.getString(R.string.step_popups_3_how),
                         listOf(app),
                     ),
                     recents,
@@ -164,8 +162,8 @@ object BrandHelp {
                 steps = listOf(
                     BrandStep(
                         "never_sleeping",
-                        "Add to Never sleeping apps",
-                        "Settings → Battery → Background usage limits → Never sleeping apps → add Dot Notification.",
+                        ctx.getString(R.string.step_never_sleeping_title),
+                        ctx.getString(R.string.step_never_sleeping_how),
                         listOf(
                             page("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"),
                             page("com.samsung.android.sm", "com.samsung.android.sm.battery.ui.BatteryActivity"),
@@ -174,9 +172,8 @@ object BrandHelp {
                     ),
                     BrandStep(
                         "unused_sleep",
-                        "Turn off Put unused apps to sleep",
-                        "On the same page, turn off Put unused apps to sleep, or Samsung may put the app to sleep " +
-                            "after a few days of not opening it.",
+                        ctx.getString(R.string.step_unused_sleep_title),
+                        ctx.getString(R.string.step_unused_sleep_how),
                         listOf(
                             page("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"),
                             app,
@@ -191,8 +188,8 @@ object BrandHelp {
                 steps = listOf(
                     BrandStep(
                         "app_launch",
-                        "App launch: manage manually",
-                        "Settings → Battery → App launch → Dot Notification → Manage manually, and turn on all three switches.",
+                        ctx.getString(R.string.step_app_launch_title),
+                        ctx.getString(R.string.step_app_launch_how),
                         listOf(
                             page("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"),
                             page("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"),
@@ -210,9 +207,8 @@ object BrandHelp {
                 steps = listOf(
                     BrandStep(
                         "background",
-                        "Allow background use",
-                        "On the app's page: Battery (or App battery usage) → Unrestricted, and allow background activity " +
-                            "if your phone has the option.",
+                        ctx.getString(R.string.step_background_3_title),
+                        ctx.getString(R.string.step_background_3_how),
                         listOf(app),
                     ),
                     recents,

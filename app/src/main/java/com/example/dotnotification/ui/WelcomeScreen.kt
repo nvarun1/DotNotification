@@ -217,7 +217,7 @@ private fun PrivacyPage() {
             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Launch.Card)
                 .padding(horizontal = 16.dp, vertical = 6.dp),
         ) {
-            PrivacyPromises.forEachIndexed { i, (title, detail) ->
+            privacyPromises().forEachIndexed { i, (title, detail) ->
                 if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Launch.Track.copy(alpha = 0.6f)))
                 Row(Modifier.padding(vertical = 12.dp), verticalAlignment = Alignment.Top) {
                     Icon(

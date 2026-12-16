@@ -1,5 +1,7 @@
 package com.example.dotnotification.led
 
+import com.example.dotnotification.R
+import androidx.annotation.StringRes
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -8,11 +10,11 @@ import kotlin.math.cos
  * How an app's light blinks, so apps can be told apart without seeing the colour.
  * Every pattern lasts one [CYCLE_MS] beat; with several apps glowing, each gets one beat in turn.
  */
-enum class Blink(val id: String, val label: String, val about: String) {
-    Pulse("pulse", "Pulse", "Fades softly in and out"),
-    Steady("steady", "Steady", "Stays lit, like a classic LED"),
-    Double("double", "Double blink", "Two quick flashes, then a pause"),
-    Heartbeat("heartbeat", "Heartbeat", "A lub-dub beat, then a rest");
+enum class Blink(val id: String, @StringRes val label: Int, @StringRes val about: Int) {
+    Pulse("pulse", R.string.blink_pulse, R.string.blink_pulse_about),
+    Steady("steady", R.string.blink_steady, R.string.blink_steady_about),
+    Double("double", R.string.blink_double, R.string.blink_double_about),
+    Heartbeat("heartbeat", R.string.blink_heartbeat, R.string.blink_heartbeat_about);
 
     /**
      * Brightness 0..1 at [phase] (0..1) through one beat. Every pattern is dim at the start and

@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.HorizontalDivider
@@ -136,18 +138,18 @@ fun ThemeScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             HIconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = s.text)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = s.text)
             }
             Text(
-                s.headingText("Theme"),
+                s.headingText(stringResource(R.string.theme)),
                 fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 26.sp, color = s.text,
                 modifier = Modifier.weight(1f),
             )
-            PrimaryButton(if (changed) "Apply" else "Done") { if (changed) onApply(choice) else onBack() }
+            PrimaryButton(if (changed) stringResource(R.string.apply) else stringResource(R.string.done)) { if (changed) onApply(choice) else onBack() }
         }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             Text(
-                "Choose how Dot Notification looks. Your light colours stay the same in every theme.",
+                stringResource(R.string.theme_intro),
                 color = s.muted, fontSize = 14.sp, lineHeight = 20.sp,
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
             )
@@ -168,12 +170,12 @@ fun ThemeScreen(
                 },
                 slot = slot,
                 onSlot = { slot = it },
-                lightName = skinFor(lightId).name,
-                darkName = Skins.resolve(ctx, darkId, true, current.custom).name,
+                lightName = skinName(skinFor(lightId)),
+                darkName = skinName(Skins.resolve(ctx, darkId, true, current.custom)),
             )
 
             Text(
-                s.labelText(if (auto) (if (slot == 0) "Themes for light mode" else "Themes for dark mode") else "Themes"),
+                s.labelText(if (auto) (if (slot == 0) stringResource(R.string.themes_light) else stringResource(R.string.themes_dark)) else stringResource(R.string.themes)),
                 style = labelStyle(),
                 modifier = Modifier.padding(top = 22.dp, bottom = 12.dp, start = 4.dp),
             )
@@ -195,13 +197,12 @@ fun ThemeScreen(
 
             // Theme maker
             Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(s.headingText("Make your own"), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
+                Text(s.headingText(stringResource(R.string.make_own)), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
                 Text(
-                    "Choose dark or light, an accent colour, a background tint, corners, the app list and the " +
-                        "heading font. It joins the list above as Your theme.",
+                    stringResource(R.string.make_own_about),
                     color = s.muted, fontSize = 13.sp, lineHeight = 18.sp,
                 )
-                PrimaryButton(if (current.custom == null) "Make your theme" else "Edit your theme") { making = true }
+                PrimaryButton(if (current.custom == null) stringResource(R.string.make_theme) else stringResource(R.string.edit_theme)) { making = true }
             }
 
             // Haptics
@@ -211,10 +212,9 @@ fun ThemeScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Haptics", color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                    Text(stringResource(R.string.haptics), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                     Text(
-                        "A light tap when you flip a switch, pick an option or change tabs. Follows your phone's " +
-                            "touch feedback setting too.",
+                        stringResource(R.string.haptics_about),
                         color = s.muted, fontSize = 12.sp, lineHeight = 17.sp,
                     )
                 }
@@ -245,10 +245,9 @@ private fun DarkModePart(
     Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.clickable { onAuto(!auto) }, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(s.headingText("Follow dark mode"), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
+                Text(s.headingText(stringResource(R.string.follow_dark)), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
                 Text(
-                    "Use one theme while your phone is in light mode and another in dark mode. Switches by " +
-                        "itself, including at sunset if your phone's dark mode is scheduled.",
+                    stringResource(R.string.follow_dark_about),
                     color = s.muted, fontSize = 13.sp, lineHeight = 18.sp,
                 )
             }
@@ -257,7 +256,7 @@ private fun DarkModePart(
         }
         if (auto) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf("☀️  Light mode" to lightName, "🌙  Dark mode" to darkName).forEachIndexed { i, (label, name) ->
+                listOf("☀️  " + stringResource(R.string.light_mode) to lightName, "🌙  " + stringResource(R.string.dark_mode) to darkName).forEachIndexed { i, (label, name) ->
                     val on = slot == i
                     val shape = RoundedCornerShape(if (s.radius < 6.dp) s.radius else 14.dp)
                     Column(
@@ -273,7 +272,7 @@ private fun DarkModePart(
                 }
             }
             Text(
-                "Tap Light mode or Dark mode, then pick its theme below.",
+                stringResource(R.string.slots_hint),
                 color = s.muted, fontSize = 12.sp,
             )
         }
@@ -307,9 +306,9 @@ private fun SkySection(
     }
     val shape = if (s.radius < 6.dp) RoundedCornerShape(s.radius) else RoundedCornerShape(50)
     Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(s.headingText("Sky effects"), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
+        Text(s.headingText(stringResource(R.string.sky_effects)), color = s.text, fontFamily = s.heading, fontWeight = s.headingWeight, fontStyle = s.headingStyle, fontSize = 18.sp)
         Text(
-            "Rain, snow, sunshine, auroras and more, drawn softly behind the app in your theme.",
+            stringResource(R.string.sky_effects_about),
             color = s.muted, fontSize = 13.sp, lineHeight = 18.sp,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -330,7 +329,7 @@ private fun SkySection(
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(s.labelText(m.label), color = if (on) s.onAccent else s.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFamily = s.label)
+                    Text(s.labelText(stringResource(m.label)), color = if (on) s.onAccent else s.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFamily = s.label)
                 }
             }
         }
@@ -346,27 +345,25 @@ private fun SkySection(
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text("${SKY_EMOJI[k] ?: ""} ${k.label}", color = s.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text("${SKY_EMOJI[k] ?: ""} ${stringResource(k.label)}", color = s.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
         }
+        val skyName = sky?.let { stringResource(it.label) } ?: "—"
         val status = when {
-            sky?.festival == true -> "Now: ${sky.label}. Festival skies take over on festival days."
-            denied -> "Location wasn't allowed, so the season is shown instead. You can allow it in Android settings any time."
-            mode == SkyMode.Off -> "No weather or season effect. The background stays plain" +
-                (if (festivals) ", apart from festival days." else ".")
-            mode == SkyMode.Pick -> "Showing ${pickSky.label} all the time" + (if (festivals) ", apart from festival days." else ".")
-            mode == SkyMode.Seasons -> "Now: ${sky?.label ?: "—"}. Follows the season and time of day, worked out on your phone: " +
-                "the monsoon in South Asia, auroras on winter nights and shooting stars on meteor shower nights. No internet needed."
-            weatherAt == 0L -> "Now: ${sky?.label ?: "—"} (the season) until the first forecast arrives."
-            else -> "Now: ${sky?.label ?: "—"}, updated ${ago(weatherAt)}. Refreshes about every 45 minutes while the app is open."
+            sky?.festival == true -> stringResource(R.string.sky_now_festival, stringResource(sky.label))
+            denied -> stringResource(R.string.sky_denied)
+            mode == SkyMode.Off -> stringResource(if (festivals) R.string.sky_off_festivals else R.string.sky_off)
+            mode == SkyMode.Pick -> stringResource(if (festivals) R.string.sky_pick_festivals else R.string.sky_pick, stringResource(pickSky.label))
+            mode == SkyMode.Seasons -> stringResource(R.string.sky_seasons_now, skyName)
+            weatherAt == 0L -> stringResource(R.string.sky_weather_waiting, skyName)
+            else -> stringResource(R.string.sky_weather_now, skyName, ago(weatherAt))
         }
         Text(status, color = s.text, fontSize = 13.sp, lineHeight = 18.sp)
         if (mode == SkyMode.Weather) {
             Text(
-                "Uses the internet and your approximate area (rounded to about 10 km), sent only to Open-Meteo " +
-                    "to get the forecast. Nothing about your notifications or apps is ever sent. Weather data by Open-Meteo.com.",
+                stringResource(R.string.weather_privacy),
                 color = s.muted, fontSize = 12.sp, lineHeight = 17.sp,
             )
         }
@@ -393,10 +390,9 @@ private fun FestivalPart(sky: Sky?, on: Boolean, onFestivals: (Boolean) -> Unit,
     HorizontalDivider(color = s.border)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("Festival skies", color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            Text(stringResource(R.string.festival_skies), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             Text(
-                "Diwali, Holi, Navratri, Eid and Christmas light up the sky on their days. Dates are worked " +
-                    "out on your phone, every year.",
+                stringResource(R.string.festival_skies_about),
                 color = s.muted, fontSize = 12.sp, lineHeight = 17.sp,
             )
         }
@@ -408,11 +404,11 @@ private fun FestivalPart(sky: Sky?, on: Boolean, onFestivals: (Boolean) -> Unit,
         val today = sky == fest && trying == null
         val fmt = java.text.SimpleDateFormat("d MMMM", java.util.Locale.getDefault())
         Text(
-            if (today) "Happy ${fest.label}! 🎉" else "Next: ${fest.label}, ${fmt.format(date.time)}",
+            if (today) stringResource(R.string.festival_happy, stringResource(fest.label)) else stringResource(R.string.festival_next, stringResource(fest.label), fmt.format(date.time)),
             color = s.text, fontSize = 13.sp,
         )
     }
-    Text(s.labelText("Try one now"), style = labelStyle())
+    Text(s.labelText(stringResource(R.string.try_one)), style = labelStyle())
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val shape = if (s.radius < 6.dp) RoundedCornerShape(s.radius) else RoundedCornerShape(50)
         Sky.entries.filter { it.festival }.forEach { f ->
@@ -429,14 +425,14 @@ private fun FestivalPart(sky: Sky?, on: Boolean, onFestivals: (Boolean) -> Unit,
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    "${FESTIVAL_EMOJI[f] ?: ""} ${f.label}", color = if (sel) s.onAccent else s.text,
+                    "${FESTIVAL_EMOJI[f] ?: ""} ${stringResource(f.label)}", color = if (sel) s.onAccent else s.text,
                     fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                 )
             }
         }
     }
     if (trying != null) {
-        Text("Showing ${trying!!.label} while this screen is open. Tap it again to stop.", color = s.muted, fontSize = 12.sp)
+        Text(stringResource(R.string.festival_trying, stringResource(trying!!.label)), color = s.muted, fontSize = 12.sp)
     }
 }
 
@@ -444,23 +440,26 @@ private val FESTIVAL_EMOJI = mapOf(
     Sky.Diwali to "🪔", Sky.Holi to "🎨", Sky.Navratri to "🌼", Sky.Eid to "🌙", Sky.Christmas to "🎄",
 )
 
+@Composable
 private fun ago(at: Long): String {
-    val min = ((System.currentTimeMillis() - at) / 60_000L).coerceAtLeast(0)
+    val min = ((System.currentTimeMillis() - at) / 60_000L).coerceAtLeast(0).toInt()
     return when {
-        min < 1 -> "just now"
-        min < 60 -> "$min min ago"
-        else -> "${min / 60} h ago"
+        min < 1 -> stringResource(R.string.just_now)
+        min < 60 -> stringResource(R.string.min_ago, min)
+        else -> stringResource(R.string.hours_ago, min / 60)
     }
 }
 
 @Composable
 private fun ThemeCard(skin: Skin, dots: List<Color>, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val host = LocalSkin.current
+    val name = skinName(skin)
+    val tagline = skinTagline(skin)
     val outer = RoundedCornerShape(18.dp)
     Column(
         modifier
             .semantics {
-                contentDescription = "${skin.name}, ${skin.tagline}"
+                contentDescription = "$name, $tagline"
                 this.selected = selected
             }
             .clickable(role = Role.RadioButton, onClick = onClick),
@@ -484,8 +483,8 @@ private fun ThemeCard(skin: Skin, dots: List<Color>, selected: Boolean, modifier
             }
         }
         Column(Modifier.padding(horizontal = 2.dp)) {
-            Text(skin.name, color = host.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            Text(skin.tagline, color = host.muted, fontSize = 12.sp)
+            Text(name, color = host.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(tagline, color = host.muted, fontSize = 12.sp)
         }
     }
 }
@@ -580,3 +579,39 @@ private fun Modifier.miniSurface(s: Skin): Modifier {
 private fun Bar(color: Color, width: Dp, height: Dp) {
     Box(Modifier.width(width).height(height).clip(RoundedCornerShape(2.dp)).background(color))
 }
+
+/** A theme's name in the app's language. Built-in theme names are names, like app names, so they stay as they are. */
+@Composable
+fun skinName(skin: Skin): String = when (skin.id) {
+    Skins.CUSTOM -> stringResource(R.string.theme_custom_name)
+    else -> skin.name
+}
+
+/** A theme's short description, in the app's language. */
+@Composable
+fun skinTagline(skin: Skin): String = when (skin.id) {
+    Skins.CUSTOM -> stringResource(if (skin.dark) R.string.theme_custom_dark else R.string.theme_custom_light)
+    Skins.YOU -> stringResource(R.string.theme_you_tagline)
+    else -> TAGLINES[skin.id]?.let { stringResource(it) } ?: skin.tagline
+}
+
+private val TAGLINES = mapOf(
+    "matrix" to R.string.tagline_matrix,
+    "graphite" to R.string.tagline_graphite,
+    "frosted" to R.string.tagline_frosted,
+    "paper" to R.string.tagline_paper,
+    "bento" to R.string.tagline_bento,
+    "clay" to R.string.tagline_clay,
+    "tonal" to R.string.tagline_tonal,
+    "brutal" to R.string.tagline_brutal,
+    "gold" to R.string.tagline_gold,
+    "console" to R.string.tagline_console,
+    "lime" to R.string.tagline_lime,
+    "titanium" to R.string.tagline_titanium,
+    "carbon" to R.string.tagline_carbon,
+    "porcelain" to R.string.tagline_porcelain,
+    "plum" to R.string.tagline_plum,
+    "emerald" to R.string.tagline_emerald,
+    "terracotta" to R.string.tagline_terracotta,
+    "arctic" to R.string.tagline_arctic,
+)
