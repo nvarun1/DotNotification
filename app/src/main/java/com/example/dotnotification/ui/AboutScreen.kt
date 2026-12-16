@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectableGroup
@@ -570,6 +572,7 @@ private fun LanguagePart() {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var chosen by remember { mutableStateOf(com.example.dotnotification.data.AppLanguage.current(ctx)) }
     var picking by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     // Read here so the row redraws when the language changes in place.
     androidx.compose.ui.platform.LocalConfiguration.current
     val current = com.example.dotnotification.data.AppLanguage.options.firstOrNull { it.tag == chosen }
@@ -596,8 +599,13 @@ private fun LanguagePart() {
             picking = false
             if (tag == chosen) return@LanguageDialog
             chosen = tag
-            // Android 13+ swaps the text in place (MainActivity handles the change itself); older versions reopen the screen.
-            if (com.example.dotnotification.data.AppLanguage.set(ctx, tag)) (ctx as? android.app.Activity)?.recreate()
+            // Let the list window close fully first: if Android removes it (and its dark shade) while it is
+            // redrawing the screen in the new language, the screen flashes dark.
+            // Android 13+ then swaps the text in place (MainActivity handles the change itself); older versions reopen the screen.
+            scope.launch {
+                kotlinx.coroutines.delay(320)
+                if (com.example.dotnotification.data.AppLanguage.set(ctx, tag)) (ctx as? android.app.Activity)?.recreate()
+            }
         }
     }
 }
