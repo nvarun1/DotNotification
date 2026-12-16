@@ -311,9 +311,6 @@
     <string name="licences_text">Dot Notification इन ओपन-सोर्स लाइब्रेरी से बना है, हर एक Apache License 2.0 के तहत:\n\n• Android Jetpack (AndroidX Core, Activity, Lifecycle, SplashScreen)\n• Jetpack Compose और Material 3\n• Kotlin और Kotlin Coroutines\n\nApache License 2.0: www.apache.org/licenses/LICENSE-2.0\n\nलाइव मौसम का डेटा Open-Meteo.com से, CC BY 4.0 लाइसेंस के तहत (creativecommons.org/licenses/by/4.0)।</string>
     <string name="disclaimer">अस्वीकरण</string>
     <string name="disclaimer_text">Dot Notification जैसा है वैसा ही दिया जाता है, बिना किसी वारंटी के। बर्न-इन से सुरक्षा डॉट को खिसकाती है ताकि घिसाव पूरी स्क्रीन पर बँटे; इससे स्थायी निशान का खतरा कम होता है, लेकिन पूरी तरह खत्म नहीं होता। कुछ फ़ोन कंपनियाँ बैकग्राउंड ऐप्स को सख़्ती से बंद करती हैं, जिससे लाइट देर से जल सकती है या नहीं भी जल सकती।</string>
-    <string name="made_with"></string>
-    <string name="in_india">" से भारत में बना "</string>
-    <string name="made_by">" से बनाया:"</string>
     <string name="replay_confirm_title">स्वागत टूर फिर देखें?</string>
     <string name="replay_confirm_body">आपके रंग और सेटिंग्स जैसे हैं वैसे ही रहेंगे।</string>
     <string name="replay">फिर देखें</string>

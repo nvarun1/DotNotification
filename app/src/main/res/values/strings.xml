@@ -330,9 +330,9 @@
     <string name="licences_text">Dot Notification is built with these open-source libraries, each under the Apache License 2.0:\n\n• Android Jetpack (AndroidX Core, Activity, Lifecycle, SplashScreen)\n• Jetpack Compose and Material 3\n• Kotlin and Kotlin Coroutines\n\nApache License 2.0: www.apache.org/licenses/LICENSE-2.0\n\nLive weather data by Open-Meteo.com, licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0).</string>
     <string name="disclaimer">Disclaimer</string>
     <string name="disclaimer_text">Dot Notification is provided as is, without warranty. Burn-in protection moves the dot to spread wear across the screen; it reduces the risk of a permanent mark but cannot remove it entirely. Some phone makers stop background apps aggressively, which can delay or prevent the light.</string>
-    <string name="made_with">"Made with "</string>
-    <string name="in_india">" in India "</string>
-    <string name="made_by">" by"</string>
+    <string name="made_with" translatable="false">"Made with "</string>
+    <string name="in_india" translatable="false">" in India "</string>
+    <string name="made_by" translatable="false">" by"</string>
     <string name="replay_confirm_title">Replay the welcome tour?</string>
     <string name="replay_confirm_body">Your colours and settings stay as they are.</string>
     <string name="replay">Replay</string>
