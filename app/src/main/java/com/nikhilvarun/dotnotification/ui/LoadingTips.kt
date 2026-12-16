@@ -65,9 +65,13 @@ private val TIPS = listOf(
     R.string.tip12, R.string.tip13, R.string.tip14, R.string.tip15, R.string.tip16, R.string.tip17,
 )
 
-/** Shown on later launches while the app list loads: the pulsing dot and a tip that changes every few seconds. */
+/**
+ * Shown on later launches while the app list loads: the pulsing dot and a tip that changes every
+ * few seconds. Drawn in the user's chosen theme, so the app opens in that theme from the first frame.
+ */
 @Composable
 fun LoadingTips(lights: List<Int> = emptyList()) {
+    val s = LocalSkin.current
     // Start on a random tip so repeat visitors don't always read the same one first.
     var index by rememberSaveable { mutableIntStateOf(Random.nextInt(TIPS.size)) }
     LaunchedEffect(Unit) {
@@ -77,14 +81,14 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Launch.Background).systemBarsPadding()) {
+    Box(Modifier.fillMaxSize().background(s.bg).systemBarsPadding()) {
         Column(
             // In the upper part of the screen, well clear of the tip card at the bottom.
             Modifier.align(Alignment.TopCenter).padding(top = 72.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // The rings spread to the edge of this box, so the text sits below it, never inside.
-            PingDot(colors = lights.map { androidx.compose.ui.graphics.Color(it) }, size = 220.dp)
+            PingDot(colors = lights.map { androidx.compose.ui.graphics.Color(it) }, size = 220.dp, onLight = !s.dark)
             Spacer(Modifier.size(12.dp))
             LoadingLabel()
         }
@@ -95,15 +99,15 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
                 .fillMaxWidth()
                 .padding(start = 24.dp, end = 24.dp, bottom = 48.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(Launch.Card)
-                .border(1.dp, Launch.Track.copy(alpha = 0.6f), RoundedCornerShape(20.dp))
+                .background(s.surface)
+                .border(1.dp, s.border, RoundedCornerShape(20.dp))
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Info, contentDescription = null, tint = Launch.Accent, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Info, contentDescription = null, tint = s.accent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.tip_label), color = Launch.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
+                Text(stringResource(R.string.tip_label), color = s.accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
             }
             AnimatedContent(
                 targetState = index,
@@ -112,7 +116,7 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
             ) { i ->
                 Text(
                     stringResource(TIPS[i]),
-                    color = Launch.Text,
+                    color = s.text,
                     fontSize = 17.sp,
                     lineHeight = 24.sp,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp), // room for 4 lines, so the card keeps its size between tips
@@ -124,7 +128,7 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
                         Modifier
                             .size(width = if (k == index) 20.dp else 6.dp, height = 6.dp)
                             .clip(RoundedCornerShape(3.dp))
-                            .background(if (k == index) Launch.Text else Launch.Track),
+                            .background(if (k == index) s.text else s.border),
                     )
                 }
             }
@@ -135,6 +139,7 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
 /** "Loading your apps" with three dots that light up one after another. */
 @Composable
 private fun LoadingLabel() {
+    val s = LocalSkin.current
     val loadingText = stringResource(R.string.loading_apps)
     val t by androidx.compose.animation.core.rememberInfiniteTransition(label = "dots").animateFloat(
         initialValue = 0f,
@@ -148,7 +153,7 @@ private fun LoadingLabel() {
         Modifier.semantics(mergeDescendants = true) { contentDescription = loadingText },
         verticalAlignment = Alignment.Bottom,
     ) {
-        Text(loadingText, color = Launch.Muted, fontSize = 15.sp)
+        Text(loadingText, color = s.muted, fontSize = 15.sp)
         repeat(3) { i ->
             // Each dot brightens in turn, a third of a beat after the one before, then fades.
             val phase = ((t - i / 3f) % 1f + 1f) % 1f
@@ -156,7 +161,7 @@ private fun LoadingLabel() {
             val g = glow.coerceIn(0f, 1f)
             Text(
                 ".", fontSize = 15.sp, fontWeight = FontWeight.Bold,
-                color = androidx.compose.ui.graphics.lerp(Launch.Muted, Launch.Text, g),
+                color = androidx.compose.ui.graphics.lerp(s.muted, s.text, g),
                 modifier = Modifier.alpha(0.2f + 0.8f * g),
             )
         }

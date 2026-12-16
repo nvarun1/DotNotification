@@ -403,6 +403,8 @@
     <string name="welcome1_body">आपके फ़ोन में सूचना LED नहीं है। जब भी कोई सूचना आती है, Dot Notification आपकी स्क्रीन पर एक छोटा डॉट जलाता है, स्क्रीन बंद होने पर भी।</string>
     <string name="welcome2_title">हर ऐप का अपना रंग</string>
     <string name="welcome2_body">हर ऐप के लिए एक रंग चुनें, उसके लोगो से मिलाएँ, या अपना रंग बनाएँ। फ़ोन उठाने से पहले ही आप जान जाएँगे कि किसका है।</string>
+    <string name="welcome_theme_title">अपना लुक चुनें</string>
+    <string name="welcome_theme_body">Dot Notification के लिए एक थीम चुनें। ऐप हर बार इसी में खुलेगा, और आप इसे बाद में थीम स्क्रीन पर बदल सकते हैं।</string>
     <string name="get_started">शुरू करें</string>
     <string name="next">आगे</string>
     <string name="sample_chat">चैट ऐप</string>

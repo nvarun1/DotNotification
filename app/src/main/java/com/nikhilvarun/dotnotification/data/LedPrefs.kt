@@ -19,7 +19,8 @@ import com.nikhilvarun.dotnotification.led.Blink
 
 /** All user settings, stored in SharedPreferences. Safe to construct anywhere; it's cheap. */
 class LedPrefs(context: Context) {
-    private val sp = context.applicationContext.getSharedPreferences("led_prefs", Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private val sp = appContext.getSharedPreferences("led_prefs", Context.MODE_PRIVATE)
 
     // ---- Bedtime and battery ----
 
@@ -72,18 +73,28 @@ class LedPrefs(context: Context) {
         set(v) = sp.edit { putInt(K_TIMEOUT, v) }
 
     var dotSizeDp: Int
-        get() = sp.getInt(K_SIZE, 10)
+        get() = sp.getInt(K_SIZE, DEFAULT_SIZE_DP)
         set(v) = sp.edit { putInt(K_SIZE, v) }
 
     /** Horizontal offset of the dot centre from the middle of the screen, in dp. */
     var offsetXDp: Int
-        get() = sp.getInt(K_X, 30)
+        get() = sp.getInt(K_X, DEFAULT_X_DP)
         set(v) = sp.edit { putInt(K_X, v) }
 
-    /** Distance of the dot centre from the top edge of the screen, in dp. */
+    /** Distance of the dot centre from the top edge of the screen, in dp. Starts in the middle of the status bar. */
     var offsetYDp: Int
-        get() = sp.getInt(K_Y, 14)
+        get() = sp.getInt(K_Y, defaultYDp)
         set(v) = sp.edit { putInt(K_Y, v) }
+
+    /** Halfway down this phone's status bar, in dp (14 dp if the phone doesn't say how tall it is). */
+    val defaultYDp: Int
+        get() {
+            val res = appContext.resources
+            val id = res.getIdentifier("status_bar_height", "dimen", "android")
+            if (id == 0) return 14
+            val px = res.getDimensionPixelSize(id)
+            return Math.round(px / res.displayMetrics.density / 2f).coerceAtLeast(1)
+        }
 
     /** Screen brightness (percent) while the screen-off light is showing. */
     var screenOffBrightness: Int
@@ -286,6 +297,9 @@ class LedPrefs(context: Context) {
         const val K_WHILE_USING = "while_using"
         const val K_SCREEN_OFF = "screen_off"
         const val K_TIMEOUT = "timeout_min"
+        /** Out of the box: an 8 dp dot, 30 dp right of the middle, halfway down the status bar. */
+        const val DEFAULT_SIZE_DP = 8
+        const val DEFAULT_X_DP = 30
         const val K_SIZE = "dot_size"
         const val K_X = "offset_x"
         const val K_Y = "offset_y"

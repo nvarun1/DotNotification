@@ -403,6 +403,8 @@
     <string name="welcome1_body">В вашем телефоне нет светодиода уведомлений. Dot Notification зажигает маленькую точку на экране при каждом уведомлении, даже когда экран выключен.</string>
     <string name="welcome2_title">Свой цвет для каждого приложения</string>
     <string name="welcome2_body">Выберите цвет для каждого приложения, возьмите цвет логотипа или создайте свой. Вы узнаете, от кого уведомление, ещё не взяв телефон.</string>
+    <string name="welcome_theme_title">Выберите оформление</string>
+    <string name="welcome_theme_body">Выберите тему для Dot Notification. Приложение всегда будет открываться в ней, а сменить её можно на экране «Тема».</string>
     <string name="get_started">Начать</string>
     <string name="next">Далее</string>
     <string name="sample_chat">Мессенджер</string>

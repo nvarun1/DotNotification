@@ -403,6 +403,8 @@
     <string name="welcome1_body">તમારા ફોનમાં સૂચના LED નથી. સૂચના આવે ત્યારે Dot Notification તમારી સ્ક્રીન પર એક નાનું બિંદુ ઝળકાવે છે, સ્ક્રીન બંધ હોય ત્યારે પણ.</string>
     <string name="welcome2_title">દરેક ઍપનો પોતાનો રંગ</string>
     <string name="welcome2_body">દરેક ઍપ માટે રંગ પસંદ કરો, તેના લોગો સાથે મેળવો, કે પોતાનો રંગ બનાવો. ફોન ઉપાડતાં પહેલાં જ ખબર પડશે કે કોનું છે.</string>
+    <string name="welcome_theme_title">તમારો લુક પસંદ કરો</string>
+    <string name="welcome_theme_body">Dot Notification માટે એક થીમ પસંદ કરો. ઍપ દર વખતે આમાં જ ખૂલશે, અને તમે પછી થીમ સ્ક્રીન પર તેને બદલી શકો છો.</string>
     <string name="get_started">શરૂ કરો</string>
     <string name="next">આગળ</string>
     <string name="sample_chat">ચૅટ ઍપ</string>

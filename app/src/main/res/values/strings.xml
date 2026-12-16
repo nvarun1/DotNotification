@@ -441,6 +441,8 @@
     <string name="welcome1_body">Your phone has no notification LED. Dot Notification lights a small dot on your screen whenever a notification arrives, even with the screen off.</string>
     <string name="welcome2_title">A colour for every app</string>
     <string name="welcome2_body">Pick a colour for each app, match its logo, or mix your own. You\'ll know who it\'s from before you pick up the phone.</string>
+    <string name="welcome_theme_title">Pick your look</string>
+    <string name="welcome_theme_body">Choose a theme for Dot Notification. The app opens in it every time, and you can change it later on the Theme screen.</string>
     <string name="get_started">Get started</string>
     <string name="next">Next</string>
     <string name="sample_chat">Chat app</string>

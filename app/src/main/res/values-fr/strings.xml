@@ -403,6 +403,8 @@
     <string name="welcome1_body">Votre téléphone n\'a pas de LED de notification. Dot Notification allume un petit point sur votre écran à chaque notification, même écran éteint.</string>
     <string name="welcome2_title">Une couleur pour chaque appli</string>
     <string name="welcome2_body">Choisissez une couleur par appli, reprenez celle de son logo ou créez la vôtre. Vous saurez de qui il s\'agit avant de prendre le téléphone.</string>
+    <string name="welcome_theme_title">Choisissez votre style</string>
+    <string name="welcome_theme_body">Choisissez un thème pour Dot Notification. L\'appli s\'ouvrira toujours avec, et vous pourrez le changer plus tard dans l\'écran Thème.</string>
     <string name="get_started">Commencer</string>
     <string name="next">Suivant</string>
     <string name="sample_chat">Appli de discussion</string>

@@ -403,6 +403,8 @@
     <string name="welcome1_body">നിങ്ങളുടെ ഫോണിൽ അറിയിപ്പ് LED ഇല്ല. അറിയിപ്പ് വരുമ്പോഴെല്ലാം Dot Notification നിങ്ങളുടെ സ്ക്രീനിൽ ഒരു ചെറിയ കുത്ത് തെളിയിക്കുന്നു, സ്ക്രീൻ ഓഫായിരിക്കുമ്പോഴും.</string>
     <string name="welcome2_title">ഓരോ ആപ്പിനും ഒരു നിറം</string>
     <string name="welcome2_body">ഓരോ ആപ്പിനും ഒരു നിറം തിരഞ്ഞെടുക്കുക, അതിന്റെ ലോഗോയുമായി ചേർക്കുക, അല്ലെങ്കിൽ സ്വന്തം നിറം ഉണ്ടാക്കുക. ഫോൺ എടുക്കും മുമ്പേ ആരുടേതാണെന്ന് അറിയാം.</string>
+    <string name="welcome_theme_title">നിങ്ങളുടെ ലുക്ക് തിരഞ്ഞെടുക്കുക</string>
+    <string name="welcome_theme_body">Dot Notification-ന് ഒരു തീം തിരഞ്ഞെടുക്കുക. ആപ്പ് എപ്പോഴും ഇതിൽ തന്നെ തുറക്കും, പിന്നീട് തീം സ്ക്രീനിൽ മാറ്റാം.</string>
     <string name="get_started">തുടങ്ങാം</string>
     <string name="next">അടുത്തത്</string>
     <string name="sample_chat">ചാറ്റ് ആപ്പ്</string>

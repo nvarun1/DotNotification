@@ -23,6 +23,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalView
@@ -84,8 +85,9 @@ private fun Root(vm: MainViewModel) {
         else -> 2
     }
     val skin = LocalSkin.current
-    // Welcome and loading are always black; the app itself follows its theme.
-    LightStatusIcons(lightIcons = screen < 2 || skin.dark)
+    // The welcome is always black; loading and the app itself follow the chosen theme.
+    LightStatusIcons(lightIcons = screen == 0 || skin.dark)
+    OpenInTheme(skin)
     Crossfade(targetState = screen, label = "root") {
         when (it) {
             0 -> WelcomeScreen(vm)
@@ -101,6 +103,26 @@ private fun Root(vm: MainViewModel) {
             }
             else -> MainScreen(vm)
         }
+    }
+}
+
+/**
+ * Makes the next launch open in the chosen theme from the very first frame: the window behind the
+ * app takes the theme's background, and on Android 13+ the system splash turns light for light themes.
+ */
+@Composable
+private fun OpenInTheme(skin: Skin) {
+    val view = LocalView.current
+    val bg = skin.bg.toArgb()
+    DisposableEffect(bg, skin.dark) {
+        val activity = view.context as Activity
+        activity.window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(bg))
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            activity.splashScreen.setSplashScreenTheme(
+                if (skin.dark) android.content.res.Resources.ID_NULL else com.nikhilvarun.dotnotification.R.style.Theme_App_Splash_Light,
+            )
+        }
+        onDispose { }
     }
 }
 

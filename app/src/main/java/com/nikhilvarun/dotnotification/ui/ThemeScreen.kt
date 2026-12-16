@@ -466,7 +466,7 @@ private fun ago(at: Long): String {
 }
 
 @Composable
-private fun ThemeCard(skin: Skin, dots: List<Color>, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+internal fun ThemeCard(skin: Skin, dots: List<Color>, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val host = LocalSkin.current
     val name = skinName(skin)
     val tagline = skinTagline(skin)

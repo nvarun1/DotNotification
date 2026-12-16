@@ -403,6 +403,8 @@
     <string name="welcome1_body">ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಅಧಿಸೂಚನೆ LED ಇಲ್ಲ. ಅಧಿಸೂಚನೆ ಬಂದಾಗಲೆಲ್ಲಾ Dot Notification ನಿಮ್ಮ ಪರದೆಯಲ್ಲಿ ಒಂದು ಚಿಕ್ಕ ಚುಕ್ಕೆ ಬೆಳಗಿಸುತ್ತದೆ, ಪರದೆ ಆಫ್ ಇದ್ದರೂ.</string>
     <string name="welcome2_title">ಪ್ರತಿ ಆ್ಯಪ್‌ಗೆ ಒಂದು ಬಣ್ಣ</string>
     <string name="welcome2_body">ಪ್ರತಿ ಆ್ಯಪ್‌ಗೆ ಒಂದು ಬಣ್ಣ ಆರಿಸಿ, ಅದರ ಲೋಗೋಗೆ ಹೊಂದಿಸಿ, ಅಥವಾ ನಿಮ್ಮದೇ ಬಣ್ಣ ಮಾಡಿ. ಫೋನ್ ಎತ್ತುವ ಮೊದಲೇ ಯಾರದ್ದು ಎಂದು ತಿಳಿಯುತ್ತದೆ.</string>
+    <string name="welcome_theme_title">ನಿಮ್ಮ ಲುಕ್ ಆರಿಸಿ</string>
+    <string name="welcome_theme_body">Dot Notification ಗಾಗಿ ಒಂದು ಥೀಮ್ ಆರಿಸಿ. ಆ್ಯಪ್ ಪ್ರತಿ ಬಾರಿಯೂ ಇದರಲ್ಲೇ ತೆರೆಯುತ್ತದೆ, ನಂತರ ಥೀಮ್ ಪರದೆಯಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.</string>
     <string name="get_started">ಆರಂಭಿಸಿ</string>
     <string name="next">ಮುಂದೆ</string>
     <string name="sample_chat">ಚಾಟ್ ಆ್ಯಪ್</string>

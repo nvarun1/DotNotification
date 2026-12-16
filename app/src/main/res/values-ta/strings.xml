@@ -403,6 +403,8 @@
     <string name="welcome1_body">உங்கள் போனில் அறிவிப்பு LED இல்லை. அறிவிப்பு வரும்போதெல்லாம் Dot Notification உங்கள் திரையில் ஒரு சிறிய புள்ளியை ஒளிரச்செய்யும், திரை அணைந்திருந்தாலும்.</string>
     <string name="welcome2_title">ஒவ்வொரு ஆப்ஸுக்கும் ஒரு நிறம்</string>
     <string name="welcome2_body">ஒவ்வொரு ஆப்ஸுக்கும் ஒரு நிறத்தைத் தேர்வுசெய்யுங்கள், அதன் லோகோவுடன் பொருத்துங்கள், அல்லது உங்கள் சொந்த நிறத்தை உருவாக்குங்கள். போனை எடுக்கும் முன்பே யாருடையது என்று தெரியும்.</string>
+    <string name="welcome_theme_title">உங்கள் தோற்றத்தைத் தேர்ந்தெடுங்கள்</string>
+    <string name="welcome_theme_body">Dot Notification-க்கு ஒரு தீமைத் தேர்ந்தெடுங்கள். ஆப்ஸ் ஒவ்வொரு முறையும் இதிலேயே திறக்கும், பிறகு தீம் திரையில் மாற்றலாம்.</string>
     <string name="get_started">தொடங்கு</string>
     <string name="next">அடுத்து</string>
     <string name="sample_chat">அரட்டை ஆப்ஸ்</string>

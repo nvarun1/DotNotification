@@ -403,6 +403,8 @@
     <string name="welcome1_body">మీ ఫోన్‌లో నోటిఫికేషన్ LED లేదు. నోటిఫికేషన్ వచ్చినప్పుడల్లా Dot Notification మీ స్క్రీన్‌పై చిన్న చుక్కను వెలిగిస్తుంది, స్క్రీన్ ఆఫ్‌లో ఉన్నా కూడా.</string>
     <string name="welcome2_title">ప్రతి యాప్‌కూ ఒక రంగు</string>
     <string name="welcome2_body">ప్రతి యాప్‌కూ ఒక రంగు ఎంచుకోండి, దాని లోగోకు సరిపోల్చండి, లేదా మీ సొంత రంగు చేయండి. ఫోన్ తీయకముందే ఎవరిదో తెలుస్తుంది.</string>
+    <string name="welcome_theme_title">మీ లుక్ ఎంచుకోండి</string>
+    <string name="welcome_theme_body">Dot Notification కోసం ఒక థీమ్ ఎంచుకోండి. యాప్ ప్రతిసారీ దీనిలోనే తెరుచుకుంటుంది, తర్వాత థీమ్ స్క్రీన్‌లో మార్చవచ్చు.</string>
     <string name="get_started">మొదలుపెట్టండి</string>
     <string name="next">తర్వాత</string>
     <string name="sample_chat">చాట్ యాప్</string>

@@ -69,7 +69,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 
-private const val PAGES = 4
+private const val PAGES = 5
 
 /** First-launch welcome: what the app does, the colour idea, the privacy promise, then the two permissions. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -106,7 +106,8 @@ fun WelcomeScreen(vm: MainViewModel) {
                         title = stringResource(R.string.welcome2_title),
                         body = stringResource(R.string.welcome2_body),
                     ) { SampleApps() }
-                    2 -> PrivacyPage()
+                    2 -> ThemePage(vm)
+                    3 -> PrivacyPage()
                     else -> PermissionsPage(permissions)
                 }
             }
@@ -207,6 +208,53 @@ private fun SampleRow(name: String, detail: String, tile: Color, light: Color) {
 }
 
 /** Before asking for notification access: what the app will and won't do with it. */
+/**
+ * Pick the app's look before first use. The choice is saved at once, and the app keeps opening in
+ * it (loading screen included) until it is changed on the Theme screen.
+ */
+@Composable
+private fun ThemePage(vm: MainViewModel) {
+    val ctx = LocalContext.current
+    val choice by vm.skinChoice.collectAsStateWithLifecycle()
+    val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+    val dots = listOf(Color(0xFF2FFF7D), Color(0xFFFF139F), Color(0xFF6E6BFF))
+    val themes = buildList {
+        if (Skins.hasMaterialYou) add(Skins.resolve(ctx, Skins.YOU, systemDark, null))
+        addAll(Skins.all)
+    }
+    val picked = if (choice.auto) (if (systemDark) choice.darkId else choice.lightId) else choice.id
+    val haptic = rememberHaptic()
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Spacer(Modifier.height(24.dp))
+        Heading(stringResource(R.string.welcome_theme_title))
+        Spacer(Modifier.height(14.dp))
+        Text(stringResource(R.string.welcome_theme_body), color = Launch.Muted, fontSize = 16.sp, lineHeight = 24.sp)
+        Spacer(Modifier.height(22.dp))
+        // The cards label themselves in the host theme's colours: use a dark one to match this black page.
+        androidx.compose.runtime.CompositionLocalProvider(LocalSkin provides Skins.default) {
+            themes.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 18.dp)) {
+                    pair.forEach { skin ->
+                        ThemeCard(skin, dots, selected = skin.id == picked, modifier = Modifier.weight(1f)) {
+                            haptic(Haptic.Tick)
+                            // One theme from now on, also for the dark-mode slot it suits.
+                            vm.setSkinChoice(
+                                choice.copy(
+                                    id = skin.id, auto = false,
+                                    lightId = if (skin.dark) choice.lightId else skin.id,
+                                    darkId = if (skin.dark) skin.id else choice.darkId,
+                                ),
+                            )
+                        }
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
 @Composable
 private fun PrivacyPage() {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {

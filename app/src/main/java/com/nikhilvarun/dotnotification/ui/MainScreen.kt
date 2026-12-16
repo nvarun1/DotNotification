@@ -1411,7 +1411,7 @@ private fun LightTab(vm: MainViewModel, s: LightSettings, jumpTo: String?, onChe
             }
             Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 PrimaryButton(stringResource(R.string.preview_light)) { vm.preview() }
-                SecondaryButton(stringResource(R.string.reset)) { vm.update(s.copy(dotSizeDp = 10), preview = true) }
+                SecondaryButton(stringResource(R.string.reset)) { vm.update(s.copy(dotSizeDp = LedPrefs.DEFAULT_SIZE_DP), preview = true) }
             }
         } else Group(stringResource(R.string.size_position)) {
             Text(
@@ -1428,9 +1428,14 @@ private fun LightTab(vm: MainViewModel, s: LightSettings, jumpTo: String?, onChe
             LabeledSlider(stringResource(R.string.distance_top), stringResource(R.string.dp_value, s.offsetYDp), s.offsetYDp.toFloat(), 0f..200f) {
                 vm.update(s.copy(offsetYDp = it.roundToInt()), preview = true)
             }
+            // Back to the out-of-the-box spot: halfway down this phone's status bar.
+            val ctx = LocalContext.current
+            val defaultY = remember { LedPrefs(ctx).defaultYDp }
             Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 PrimaryButton(stringResource(R.string.preview_light)) { vm.preview() }
-                SecondaryButton(stringResource(R.string.reset)) { vm.update(s.copy(dotSizeDp = 10, offsetXDp = 30, offsetYDp = 14), preview = true) }
+                SecondaryButton(stringResource(R.string.reset)) {
+                    vm.update(s.copy(dotSizeDp = LedPrefs.DEFAULT_SIZE_DP, offsetXDp = LedPrefs.DEFAULT_X_DP, offsetYDp = defaultY), preview = true)
+                }
             }
         }
 
