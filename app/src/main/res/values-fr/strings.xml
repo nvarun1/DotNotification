@@ -324,6 +324,7 @@
     <string name="expand">Développer</string>
     <string name="feedback_subject">Avis sur Dot Notification</string>
     <string name="share_text">Dot Notification fait revenir la lumière de notification : un petit point lumineux à la couleur de chaque appli.</string>
+    <string name="share_install_hint">Pour l\'installer, ouvrez le fichier joint. Votre téléphone peut d\'abord vous demander d\'autoriser l\'installation d\'applis depuis cette source.</string>
     <string name="step_lock_recents_title">Verrouiller dans Récents</string>
     <string name="step_lock_recents_how">Ouvrez Récents, touchez le menu de Dot Notification (ou appui long) et choisissez Verrouiller. L\'appli continue de tourner même si vous videz Récents.</string>
     <string name="step_background_title">Autoriser l\'activité en arrière-plan</string>

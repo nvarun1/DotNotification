@@ -324,6 +324,7 @@
     <string name="expand">Ampliar</string>
     <string name="feedback_subject">Comentarios sobre Dot Notification</string>
     <string name="share_text">Dot Notification recupera la luz de notificaciones: un pequeño punto luminoso con el color de cada app.</string>
+    <string name="share_install_hint">Para instalarla, abre el archivo adjunto. Puede que tu teléfono te pida antes permitir instalar apps de este origen.</string>
     <string name="step_lock_recents_title">Bloquéala en Recientes</string>
     <string name="step_lock_recents_how">Abre Recientes, toca el menú de Dot Notification (o mantenlo pulsado) y elige Bloquear. Así sigue funcionando aunque borres Recientes.</string>
     <string name="step_background_title">Permitir actividad en segundo plano</string>

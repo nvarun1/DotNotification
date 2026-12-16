@@ -346,6 +346,7 @@
     <string name="expand">Expand</string>
     <string name="feedback_subject">Dot Notification feedback</string>
     <string name="share_text">Dot Notification brings back the notification light: a small glowing dot in each app\'s own colour.</string>
+    <string name="share_install_hint">To install, open the attached file. Your phone may ask you to allow installing apps from this source first.</string>
     <string name="step_lock_recents_title">Lock it in recent apps</string>
     <string name="step_lock_recents_how">Open recent apps, then tap the menu above Dot Notification (or long-press it) and choose Lock. Cleaning up recent apps then leaves it running.</string>
     <string name="step_background_title">Allow background activity</string>

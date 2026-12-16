@@ -324,6 +324,7 @@
     <string name="expand">విస్తరించు</string>
     <string name="feedback_subject">Dot Notification గురించి అభిప్రాయం</string>
     <string name="share_text">Dot Notification నోటిఫికేషన్ లైట్‌ను తిరిగి తెస్తుంది: ప్రతి యాప్ సొంత రంగులో ఒక చిన్న వెలిగే చుక్క.</string>
+    <string name="share_install_hint">ఇన్‌స్టాల్ చేయడానికి, జతచేసిన ఫైల్‌ను తెరవండి. మీ ఫోన్ ముందుగా ఈ మూలం నుండి యాప్‌లను ఇన్‌స్టాల్ చేయడానికి అనుమతి అడగవచ్చు.</string>
     <string name="step_lock_recents_title">ఇటీవలి యాప్‌లలో లాక్ చేయండి</string>
     <string name="step_lock_recents_how">ఇటీవలి యాప్‌లు తెరిచి, Dot Notification పై మెనూ నొక్కండి (లేదా నొక్కి పట్టుకోండి), Lock ఎంచుకోండి. ఇటీవలి యాప్‌లు క్లియర్ చేసినా ఇది నడుస్తూనే ఉంటుంది.</string>
     <string name="step_background_title">బ్యాక్‌గ్రౌండ్ కార్యకలాపాన్ని అనుమతించండి</string>

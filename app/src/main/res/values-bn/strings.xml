@@ -324,6 +324,7 @@
     <string name="expand">বড় করুন</string>
     <string name="feedback_subject">Dot Notification নিয়ে মতামত</string>
     <string name="share_text">Dot Notification নোটিফিকেশন আলো ফিরিয়ে আনে: প্রতিটা অ্যাপের নিজের রঙে একটা ছোট জ্বলন্ত ডট।</string>
+    <string name="share_install_hint">ইনস্টল করতে সংযুক্ত ফাইলটি খুলুন। আপনার ফোন হয়তো আগে এই উৎস থেকে অ্যাপ ইনস্টল করার অনুমতি চাইবে।</string>
     <string name="step_lock_recents_title">সাম্প্রতিক অ্যাপে লক করুন</string>
     <string name="step_lock_recents_how">সাম্প্রতিক অ্যাপ খুলুন, তারপর Dot Notification-এর উপরের মেনুতে ট্যাপ করুন (বা চেপে ধরুন) আর Lock বাছুন। সাম্প্রতিক অ্যাপ পরিষ্কার করলেও এটা চলতে থাকবে।</string>
     <string name="step_background_title">ব্যাকগ্রাউন্ড কাজের অনুমতি দিন</string>

@@ -48,7 +48,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Shares backup files (from the app's cache) through the share sheet. -->
+        <!-- Shares backup files and the app's own install file (from the app's cache) through the share sheet. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

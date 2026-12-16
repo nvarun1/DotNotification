@@ -324,6 +324,7 @@
     <string name="expand">Развернуть</string>
     <string name="feedback_subject">Отзыв о Dot Notification</string>
     <string name="share_text">Dot Notification возвращает индикатор уведомлений: маленькую светящуюся точку цвета каждого приложения.</string>
+    <string name="share_install_hint">Чтобы установить, откройте прикреплённый файл. Телефон может сначала попросить разрешить установку приложений из этого источника.</string>
     <string name="step_lock_recents_title">Закрепите в недавних</string>
     <string name="step_lock_recents_how">Откройте недавние приложения, нажмите меню Dot Notification (или удерживайте) и выберите «Закрепить». Так оно продолжит работать, даже если очистить недавние.</string>
     <string name="step_background_title">Разрешите работу в фоне</string>

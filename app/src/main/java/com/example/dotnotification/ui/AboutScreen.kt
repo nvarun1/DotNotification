@@ -551,15 +551,54 @@ private fun openLink(ctx: Context, url: String) {
     try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: ActivityNotFoundException) { }
 }
 
+/**
+ * Shares Dot Notification: a line about it plus the app's own install file (APK), so a friend can
+ * install it straight from WhatsApp, Nearby Share or Bluetooth.
+ *
+ * For now, while the app is not on the Play Store. Once it is, share a Play Store link instead:
+ * a copy installed from Play is usually split into several files, and its base file alone won't install.
+ * If this copy is split already, only the text is shared.
+ */
 private fun share(ctx: Context) {
+    val text = ctx.getString(R.string.share_text)
+    val title = ctx.getString(R.string.share_app)
+    val info = ctx.applicationInfo
+    if (!info.splitSourceDirs.isNullOrEmpty()) {
+        shareText(ctx, text, title)
+        return
+    }
+    val activity = ctx as? android.app.Activity
+    // Copying ~10 MB takes a moment, so do it off the main thread.
+    kotlin.concurrent.thread(name = "share-apk") {
+        val uri = try {
+            val dir = java.io.File(ctx.cacheDir, "share").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+            val apk = java.io.File(dir, "DotNotification-${WhatsNew.versionName(ctx)}.apk")
+            java.io.File(info.sourceDir).copyTo(apk, overwrite = true)
+            androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", apk)
+        } catch (_: Exception) {
+            null
+        }
+        val go = Runnable {
+            if (uri == null) { shareText(ctx, text, title); return@Runnable }
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "application/vnd.android.package-archive"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_TEXT, text + "\n\n" + ctx.getString(R.string.share_install_hint))
+                clipData = android.content.ClipData.newRawUri(null, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            try { ctx.startActivity(Intent.createChooser(send, title)) } catch (_: ActivityNotFoundException) { shareText(ctx, text, title) }
+        }
+        if (activity != null) activity.runOnUiThread(go) else android.os.Handler(android.os.Looper.getMainLooper()).post(go)
+    }
+}
+
+private fun shareText(ctx: Context, text: String, title: String) {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
-        putExtra(
-            Intent.EXTRA_TEXT,
-            ctx.getString(R.string.share_text),
-        )
+        putExtra(Intent.EXTRA_TEXT, text)
     }
-    ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.share_app)))
+    try { ctx.startActivity(Intent.createChooser(send, title)) } catch (_: ActivityNotFoundException) { }
 }
 
 /**

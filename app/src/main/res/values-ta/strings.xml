@@ -324,6 +324,7 @@
     <string name="expand">விரி</string>
     <string name="feedback_subject">Dot Notification பற்றிய கருத்து</string>
     <string name="share_text">Dot Notification அறிவிப்பு விளக்கைத் திரும்பக் கொண்டுவருகிறது: ஒவ்வொரு ஆப்ஸின் சொந்த நிறத்திலும் ஒரு சிறிய ஒளிரும் புள்ளி.</string>
+    <string name="share_install_hint">நிறுவ, இணைக்கப்பட்ட கோப்பைத் திறக்கவும். இந்த மூலத்திலிருந்து ஆப்ஸை நிறுவ உங்கள் போன் முதலில் அனுமதி கேட்கலாம்.</string>
     <string name="step_lock_recents_title">சமீபத்திய ஆப்ஸில் பூட்டு</string>
     <string name="step_lock_recents_how">சமீபத்திய ஆப்ஸைத் திறந்து, Dot Notification மேலே உள்ள மெனுவைத் தட்டவும் (அல்லது அழுத்திப் பிடிக்கவும்), Lock தேர்வுசெய்யவும். சமீபத்திய ஆப்ஸை அழித்தாலும் அது இயங்கிக்கொண்டே இருக்கும்.</string>
     <string name="step_background_title">பின்னணிச் செயல்பாட்டை அனுமதி</string>

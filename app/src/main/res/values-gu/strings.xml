@@ -324,6 +324,7 @@
     <string name="expand">વિસ્તારો</string>
     <string name="feedback_subject">Dot Notification વિશે પ્રતિસાદ</string>
     <string name="share_text">Dot Notification સૂચના પ્રકાશ પાછો લાવે છે: દરેક ઍપના પોતાના રંગમાં એક નાનું ઝળકતું બિંદુ.</string>
+    <string name="share_install_hint">ઇન્સ્ટોલ કરવા માટે, સાથે મોકલેલી ફાઇલ ખોલો. તમારો ફોન પહેલાં આ સ્રોતમાંથી ઍપ ઇન્સ્ટોલ કરવાની પરવાનગી માગી શકે છે.</string>
     <string name="step_lock_recents_title">તાજેતરની ઍપ્સમાં લૉક કરો</string>
     <string name="step_lock_recents_how">તાજેતરની ઍપ્સ ખોલો, પછી Dot Notification ઉપરના મેનૂને ટૅપ કરો (અથવા દબાવી રાખો) અને Lock પસંદ કરો. તાજેતરની ઍપ્સ સાફ કરવા છતાં તે ચાલુ રહેશે.</string>
     <string name="step_background_title">બૅકગ્રાઉન્ડ પ્રવૃત્તિની મંજૂરી આપો</string>

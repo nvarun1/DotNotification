@@ -324,6 +324,7 @@
     <string name="expand">मोठे करा</string>
     <string name="feedback_subject">Dot Notification बद्दल अभिप्राय</string>
     <string name="share_text">Dot Notification सूचना प्रकाश परत आणते: प्रत्येक ॲपच्या स्वतःच्या रंगात एक लहान उजळणारा ठिपका.</string>
+    <string name="share_install_hint">इंस्टॉल करण्यासाठी सोबतची फाइल उघडा. तुमचा फोन आधी या स्रोतातून ॲप्स इंस्टॉल करण्याची परवानगी मागू शकतो.</string>
     <string name="step_lock_recents_title">अलीकडील ॲप्समध्ये लॉक करा</string>
     <string name="step_lock_recents_how">अलीकडील ॲप्स उघडा, मग Dot Notification च्या वरच्या मेनूवर टॅप करा (किंवा दाबून धरा) आणि Lock निवडा. अलीकडील ॲप्स साफ केल्यावरही ते चालू राहील.</string>
     <string name="step_background_title">बॅकग्राउंड क्रियेला परवानगी द्या</string>

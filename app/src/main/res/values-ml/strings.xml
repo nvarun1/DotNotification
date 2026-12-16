@@ -324,6 +324,7 @@
     <string name="expand">വികസിപ്പിക്കുക</string>
     <string name="feedback_subject">Dot Notification-നെക്കുറിച്ചുള്ള അഭിപ്രായം</string>
     <string name="share_text">Dot Notification അറിയിപ്പ് ലൈറ്റ് തിരികെ കൊണ്ടുവരുന്നു: ഓരോ ആപ്പിന്റെയും സ്വന്തം നിറത്തിൽ ഒരു ചെറിയ തെളിയുന്ന കുത്ത്.</string>
+    <string name="share_install_hint">ഇൻസ്റ്റാൾ ചെയ്യാൻ, ചേർത്തിരിക്കുന്ന ഫയൽ തുറക്കുക. ഈ ഉറവിടത്തിൽ നിന്ന് ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ നിങ്ങളുടെ ഫോൺ ആദ്യം അനുമതി ചോദിച്ചേക്കാം.</string>
     <string name="step_lock_recents_title">സമീപകാല ആപ്പുകളിൽ ലോക്ക് ചെയ്യുക</string>
     <string name="step_lock_recents_how">സമീപകാല ആപ്പുകൾ തുറക്കുക, പിന്നെ Dot Notification-ന് മുകളിലുള്ള മെനു ടാപ്പ് ചെയ്യുക (അല്ലെങ്കിൽ അമർത്തിപ്പിടിക്കുക), Lock തിരഞ്ഞെടുക്കുക. സമീപകാല ആപ്പുകൾ മായ്ച്ചാലും അത് പ്രവർത്തിച്ചുകൊണ്ടിരിക്കും.</string>
     <string name="step_background_title">പശ്ചാത്തല പ്രവർത്തനം അനുവദിക്കുക</string>

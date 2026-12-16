@@ -324,6 +324,7 @@
     <string name="expand">ವಿಸ್ತರಿಸಿ</string>
     <string name="feedback_subject">Dot Notification ಕುರಿತು ಪ್ರತಿಕ್ರಿಯೆ</string>
     <string name="share_text">Dot Notification ಅಧಿಸೂಚನೆ ಬೆಳಕನ್ನು ಮರಳಿ ತರುತ್ತದೆ: ಪ್ರತಿ ಆ್ಯಪ್‌ನ ಸ್ವಂತ ಬಣ್ಣದಲ್ಲಿ ಒಂದು ಚಿಕ್ಕ ಬೆಳಗುವ ಚುಕ್ಕೆ.</string>
+    <string name="share_install_hint">ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು, ಲಗತ್ತಿಸಿದ ಫೈಲ್ ತೆರೆಯಿರಿ. ಈ ಮೂಲದಿಂದ ಆ್ಯಪ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ನಿಮ್ಮ ಫೋನ್ ಮೊದಲು ಅನುಮತಿ ಕೇಳಬಹುದು.</string>
     <string name="step_lock_recents_title">ಇತ್ತೀಚಿನ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಲಾಕ್ ಮಾಡಿ</string>
     <string name="step_lock_recents_how">ಇತ್ತೀಚಿನ ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ನಂತರ Dot Notification ಮೇಲಿನ ಮೆನು ಟ್ಯಾಪ್ ಮಾಡಿ (ಅಥವಾ ಒತ್ತಿ ಹಿಡಿಯಿರಿ) ಮತ್ತು Lock ಆರಿಸಿ. ಇತ್ತೀಚಿನ ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿದರೂ ಅದು ಚಾಲನೆಯಲ್ಲಿರುತ್ತದೆ.</string>
     <string name="step_background_title">ಹಿನ್ನೆಲೆ ಚಟುವಟಿಕೆಗೆ ಅನುಮತಿಸಿ</string>

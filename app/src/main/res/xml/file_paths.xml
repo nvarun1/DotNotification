@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only backup files can be shared: nothing else in the app's storage. -->
+<!-- Only backup files and the copy of the app made for Share can be shared: nothing else in the app's storage. -->
 <paths>
     <cache-path name="backups" path="backups/" />
+    <cache-path name="share" path="share/" />
 </paths>
