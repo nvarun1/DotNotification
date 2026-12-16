@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -70,11 +72,11 @@ fun WelcomeScreen(vm: MainViewModel) {
         // Top bar: Back on later pages, Skip before the last one.
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
             if (pager.currentPage > 0) {
-                HTextButton(onClick = { go(pager.currentPage - 1) }) { Text("Back", color = Launch.Muted, fontSize = 15.sp) }
+                HTextButton(onClick = { go(pager.currentPage - 1) }) { Text(stringResource(R.string.back), color = Launch.Muted, fontSize = 15.sp) }
             }
             Spacer(Modifier.weight(1f))
             if (pager.currentPage < PAGES - 1) {
-                HTextButton(onClick = { go(PAGES - 1) }) { Text("Skip", color = Launch.Muted, fontSize = 15.sp) }
+                HTextButton(onClick = { go(PAGES - 1) }) { Text(stringResource(R.string.skip), color = Launch.Muted, fontSize = 15.sp) }
             }
         }
 
@@ -82,14 +84,12 @@ fun WelcomeScreen(vm: MainViewModel) {
             Column(Modifier.fillMaxSize().padding(horizontal = 28.dp)) {
                 when (page) {
                     0 -> Page(
-                        title = "Your notification light is back",
-                        body = "Your phone has no notification LED. Dot Notification lights a small dot on your " +
-                            "screen whenever a notification arrives, even with the screen off.",
+                        title = stringResource(R.string.welcome1_title),
+                        body = stringResource(R.string.welcome1_body),
                     ) { PhoneWithDot() }
                     1 -> Page(
-                        title = "A colour for every app",
-                        body = "Pick a colour for each app, match its logo, or mix your own. You'll know who " +
-                            "it's from before you pick up the phone.",
+                        title = stringResource(R.string.welcome2_title),
+                        body = stringResource(R.string.welcome2_body),
                     ) { SampleApps() }
                     2 -> PrivacyPage()
                     else -> PermissionsPage(permissions)
@@ -120,7 +120,7 @@ fun WelcomeScreen(vm: MainViewModel) {
                 colors = ButtonDefaults.buttonColors(containerColor = Launch.Accent, contentColor = Launch.OnAccent),
                 modifier = Modifier.height(52.dp).heightIn(min = 52.dp),
             ) {
-                Text(if (last) "Get started" else "Next", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (last) stringResource(R.string.get_started) else stringResource(R.string.next), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -164,9 +164,9 @@ private fun PhoneWithDot() {
 @Composable
 private fun SampleApps() {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SampleRow("Chat app", "App logo colour", tile = Color(0xFF2FFF7D), light = Color(0xFF2FFF7D))
-        SampleRow("Photo app", "App logo colour", tile = Color(0xFFFF139F), light = Color(0xFFFF139F))
-        SampleRow("Work email", "Custom #FFC400", tile = Color(0xFF3D9BFF), light = Color(0xFFFFC400))
+        SampleRow(stringResource(R.string.sample_chat), stringResource(R.string.row_logo_colour), tile = Color(0xFF2FFF7D), light = Color(0xFF2FFF7D))
+        SampleRow(stringResource(R.string.sample_photo), stringResource(R.string.row_logo_colour), tile = Color(0xFFFF139F), light = Color(0xFFFF139F))
+        SampleRow(stringResource(R.string.sample_work), stringResource(R.string.colour_custom_hex, "#FFC400"), tile = Color(0xFF3D9BFF), light = Color(0xFFFFC400))
     }
 }
 
@@ -204,10 +204,10 @@ private fun PrivacyPage() {
             Icon(Icons.Default.Lock, contentDescription = null, tint = Launch.Accent, modifier = Modifier.size(30.dp))
         }
         Spacer(Modifier.height(20.dp))
-        Heading("Your notifications stay private")
+        Heading(stringResource(R.string.welcome3_title))
         Spacer(Modifier.height(14.dp))
         Text(
-            "Dot Notification needs to know when a notification arrives. That's all it uses it for.",
+            stringResource(R.string.welcome3_body),
             color = Launch.Muted,
             fontSize = 16.sp,
             lineHeight = 24.sp,
@@ -236,7 +236,7 @@ private fun PrivacyPage() {
         }
         Spacer(Modifier.height(14.dp))
         Text(
-            "You can read the full privacy policy any time under ⓘ About in the app.",
+            stringResource(R.string.welcome3_policy),
             color = Launch.Muted,
             fontSize = 13.sp,
             lineHeight = 18.sp,
@@ -250,10 +250,10 @@ private fun PermissionsPage(p: PermissionState) {
     val ctx = LocalContext.current
     Column(Modifier.fillMaxSize()) {
         Spacer(Modifier.height(24.dp))
-        Heading("Two quick permissions")
+        Heading(stringResource(R.string.welcome4_title))
         Spacer(Modifier.height(14.dp))
         Text(
-            "Android asks for these so the light can work. Your notifications never leave your phone.",
+            stringResource(R.string.welcome4_body),
             color = Launch.Muted,
             fontSize = 16.sp,
             lineHeight = 24.sp,
@@ -264,19 +264,19 @@ private fun PermissionsPage(p: PermissionState) {
         ) {
             PermissionRow(
                 icon = { Icon(Icons.Outlined.Notifications, contentDescription = null, tint = Launch.Accent, modifier = Modifier.size(26.dp)) },
-                title = "Notification access",
-                detail = "To know when a notification arrives.",
+                title = stringResource(R.string.setup_access),
+                detail = stringResource(R.string.welcome_access_why),
                 granted = p.notificationAccess,
             ) { Permissions.openNotificationAccess(ctx) }
             PermissionRow(
                 icon = { PhoneIcon() },
-                title = "Display over other apps",
-                detail = "To draw the dot on your screen.",
+                title = stringResource(R.string.setup_overlay),
+                detail = stringResource(R.string.welcome_overlay_why),
                 granted = p.overlay,
             ) { Permissions.openOverlay(ctx) }
             if (!p.essentialsGranted) {
                 Text(
-                    "You can also do this later from the app.",
+                    stringResource(R.string.welcome_later),
                     color = Launch.Muted,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(top = 4.dp, start = 4.dp),
@@ -306,13 +306,13 @@ private fun PermissionRow(
         }
         Spacer(Modifier.width(8.dp))
         if (granted) {
-            Icon(Icons.Default.CheckCircle, contentDescription = "Allowed", tint = Launch.Accent, modifier = Modifier.size(32.dp))
+            Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.allowed), tint = Launch.Accent, modifier = Modifier.size(32.dp))
         } else {
             val allowHaptic = rememberHaptic()
             Button(
                 onClick = { allowHaptic(Haptic.Tap); onAllow() },
                 colors = ButtonDefaults.buttonColors(containerColor = Launch.Text, contentColor = Color.Black),
-            ) { Text("Allow", fontWeight = FontWeight.SemiBold) }
+            ) { Text(stringResource(R.string.allow), fontWeight = FontWeight.SemiBold) }
         }
     }
 }

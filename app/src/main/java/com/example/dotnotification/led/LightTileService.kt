@@ -35,17 +35,17 @@ class LightTileService : TileService() {
         val prefs = LedPrefs(this)
         val on = prefs.masterEnabled
         tile.state = if (on) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-        tile.label = "Dot Notification"
+        val t = com.example.dotnotification.data.AppLanguage.wrap(this)
+        tile.label = t.getString(R.string.app_name)
         tile.icon = Icon.createWithResource(this, R.drawable.ic_stat_dot)
-        tile.contentDescription = if (on) "Dot Notification, on" else "Dot Notification, off"
+        tile.contentDescription = t.getString(if (on) R.string.tile_on else R.string.tile_off)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val apps = prefs.appColors().size
             tile.subtitle = when {
-                !on -> "Off"
-                QuietHours.isQuiet(this, prefs) -> "Quiet hours"
-                apps == 0 -> "No apps yet"
-                apps == 1 -> "1 app"
-                else -> "$apps apps"
+                !on -> t.getString(R.string.off)
+                QuietHours.isQuiet(this, prefs) -> t.getString(R.string.quiet_hours)
+                apps == 0 -> t.getString(R.string.tile_no_apps)
+                else -> t.resources.getQuantityString(R.plurals.apps_count, apps, apps)
             }
         }
         tile.updateTile()

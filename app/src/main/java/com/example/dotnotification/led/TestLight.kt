@@ -64,18 +64,19 @@ object TestLight {
     @android.annotation.SuppressLint("MissingPermission") // checked in send()
     private fun post(app: Context) {
         val nm = app.getSystemService(NotificationManager::class.java)
+        val t = com.example.dotnotification.data.AppLanguage.wrap(app)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Test light", NotificationManager.IMPORTANCE_LOW).apply {
-                    description = "Only used when you tap Send a test light."
+                NotificationChannel(CHANNEL, t.getString(R.string.test_light), NotificationManager.IMPORTANCE_LOW).apply {
+                    description = t.getString(R.string.test_channel_about)
                     setShowBadge(false)
                 },
             )
         }
         val n = NotificationCompat.Builder(app, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_dot)
-            .setContentTitle("Test light")
-            .setContentText("If the light is glowing, Dot Notification is working.")
+            .setContentTitle(t.getString(R.string.test_light))
+            .setContentText(t.getString(R.string.test_notification_text))
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setAutoCancel(true)
             .setTimeoutAfter(CLEAR_AFTER_MS)

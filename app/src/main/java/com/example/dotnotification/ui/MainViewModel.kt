@@ -1,5 +1,6 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
 import android.app.Application
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.AndroidViewModel
@@ -272,16 +273,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         LedController.preview(listOf(Light(app.logoColor, prefs.blinkOf(app.pkg))))
     }
 
+    /** The app's resources in its chosen language, for messages made here. */
+    private fun text() = com.example.dotnotification.data.AppLanguage.wrap(getApplication())
+
     /** Save every choice to a file the user picked. [done] gets a message to show. */
     fun backup(uri: android.net.Uri, done: (String) -> Unit) {
         viewModelScope.launch {
             val msg = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 try {
                     val apps = com.example.dotnotification.data.Backup.export(getApplication(), uri)
-                    "Saved: your settings and $apps app ${if (apps == 1) "light" else "lights"}. Keep the file somewhere " +
-                        "safe, like Google Drive or your computer."
+                    text().resources.getQuantityString(R.plurals.backup_saved, apps, apps)
                 } catch (_: Exception) {
-                    "Couldn't save the backup there. Try another folder."
+                    text().getString(R.string.backup_save_failed)
                 }
             }
             done(msg)
@@ -302,10 +305,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     android.content.Intent(android.content.Intent.ACTION_SEND)
                         .setType("application/json")
                         .putExtra(android.content.Intent.EXTRA_STREAM, uri)
-                        .putExtra(android.content.Intent.EXTRA_SUBJECT, "Dot Notification backup")
+                        .putExtra(android.content.Intent.EXTRA_SUBJECT, text().getString(R.string.backup_subject))
                         .putExtra(
                             android.content.Intent.EXTRA_TEXT,
-                            "My Dot Notification colours and settings. To restore: About › Restore from a file.",
+                            text().getString(R.string.backup_share_text),
                         )
                         .apply {
                             clipData = android.content.ClipData.newRawUri(file.name, uri)
@@ -315,8 +318,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     null
                 }
             }
-            if (intent == null) done(null, "Couldn't make the backup. Try again.")
-            else done(android.content.Intent.createChooser(intent, "Share your backup"), null)
+            if (intent == null) done(null, text().getString(R.string.backup_make_failed))
+            else done(android.content.Intent.createChooser(intent, text().getString(R.string.backup_share_title)), null)
         }
     }
 
@@ -326,17 +329,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val msg = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 try {
                     val r = com.example.dotnotification.data.Backup.restore(getApplication(), uri)
-                    "Restored: your settings and ${r.apps} app ${if (r.apps == 1) "light" else "lights"}." +
+                    val t = text()
+                    t.resources.getQuantityString(R.plurals.restored, r.apps, r.apps) +
                         when (r.skipped.size) {
                             0 -> ""
-                            1 -> " Skipped ${r.skipped[0]}, which isn't on this phone."
-                            else -> " Skipped ${r.skipped.size} apps that aren't on this phone: " +
-                                r.skipped.joinToString(", ") + "."
+                            1 -> " " + t.getString(R.string.restore_skipped_one, r.skipped[0])
+                            else -> " " + t.getString(R.string.restore_skipped_many, r.skipped.size, r.skipped.joinToString(", "))
                         }
                 } catch (e: com.example.dotnotification.data.Backup.BadFile) {
-                    e.message ?: "This isn't a Dot Notification backup."
+                    e.message ?: text().getString(R.string.backup_not_ours)
                 } catch (_: Exception) {
-                    "Couldn't read that file."
+                    text().getString(R.string.backup_read_failed)
                 }
             }
             reloadAll()

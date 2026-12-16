@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
+import androidx.compose.ui.res.stringResource
 import kotlin.math.abs
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -44,13 +46,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
-private val TIPS = listOf(
-    "Turn on Match app logo colour and each app glows in its own brand colour.",
-    "Drag the right edge of the app list to jump straight to any letter.",
-    "Tap the rainbow + in the colour picker to mix any colour you like.",
-    "Set battery to Unrestricted so Android never stops the light in the background.",
-    "Tap the light on the black screen, or press power, to mark notifications as seen.",
-)
+private val TIPS = listOf(R.string.tip1, R.string.tip2, R.string.tip3, R.string.tip4, R.string.tip5)
 
 /** Shown on later launches while the app list loads: the pulsing dot and a tip that changes every few seconds. */
 @Composable
@@ -90,7 +86,7 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Info, contentDescription = null, tint = Launch.Accent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("TIP", color = Launch.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
+                Text(stringResource(R.string.tip_label), color = Launch.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
             }
             AnimatedContent(
                 targetState = index,
@@ -98,7 +94,7 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
                 label = "tip",
             ) { i ->
                 Text(
-                    TIPS[i],
+                    stringResource(TIPS[i]),
                     color = Launch.Text,
                     fontSize = 17.sp,
                     lineHeight = 24.sp,
@@ -122,6 +118,7 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
 /** "Loading your apps" with three dots that light up one after another. */
 @Composable
 private fun LoadingLabel() {
+    val loadingText = stringResource(R.string.loading_apps)
     val t by androidx.compose.animation.core.rememberInfiniteTransition(label = "dots").animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -131,10 +128,10 @@ private fun LoadingLabel() {
         label = "dots",
     )
     Row(
-        Modifier.semantics(mergeDescendants = true) { contentDescription = "Loading your apps" },
+        Modifier.semantics(mergeDescendants = true) { contentDescription = loadingText },
         verticalAlignment = Alignment.Bottom,
     ) {
-        Text("Loading your apps", color = Launch.Muted, fontSize = 15.sp)
+        Text(loadingText, color = Launch.Muted, fontSize = 15.sp)
         repeat(3) { i ->
             // Each dot brightens in turn, a third of a beat after the one before, then fades.
             val phase = ((t - i / 3f) % 1f + 1f) % 1f

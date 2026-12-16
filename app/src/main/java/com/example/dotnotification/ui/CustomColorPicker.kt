@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import com.example.dotnotification.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -128,7 +130,7 @@ fun CustomColorPicker(initial: Int, onColorChange: (Int) -> Unit) {
                         publish(fromHex = true)
                     }
                 },
-                label = { Text("Hex code") },
+                label = { Text(stringResource(R.string.hex_code)) },
                 singleLine = true,
                 isError = parseHex(hex) == null,
                 keyboardOptions = KeyboardOptions(
@@ -141,7 +143,7 @@ fun CustomColorPicker(initial: Int, onColorChange: (Int) -> Unit) {
         if (value < 0.4f) {
             Spacer(Modifier.height(8.dp))
             Text(
-                "Dark colours are hard to see as a light on a black screen.",
+                stringResource(R.string.dark_colour_warning),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
             )

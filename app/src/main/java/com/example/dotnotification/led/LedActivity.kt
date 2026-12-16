@@ -1,5 +1,6 @@
 package com.example.dotnotification.led
 
+import com.example.dotnotification.R
 import android.app.Activity
 import android.os.Build
 import android.os.Bundle
@@ -205,14 +206,14 @@ class LedActivity : Activity() {
         if (apps.isNotEmpty()) peekView.addView(row)
         val b = BatteryState.read(this)
         val battery = when {
-            b.full -> "Fully charged"
-            b.charging -> "Charging · ${b.percent}%"
-            b.low -> "Battery low · ${b.percent}%"
+            b.full -> getString(R.string.peek_full)
+            b.charging -> getString(R.string.peek_charging, b.percent)
+            b.low -> getString(R.string.peek_low, b.percent)
             else -> null
         }
-        if (apps.isEmpty() && battery == null) peekView.addView(peekText("Nothing waiting", 15f, 0.75f))
+        if (apps.isEmpty() && battery == null) peekView.addView(peekText(getString(R.string.peek_nothing), 15f, 0.75f))
         battery?.let { peekView.addView(peekText(it, 14f, 0.75f).apply { setPadding(0, (16 * d).toInt(), 0, 0) }) }
-        peekView.addView(peekText("Tap again to dismiss", 12f, 0.45f).apply { setPadding(0, (20 * d).toInt(), 0, 0) })
+        peekView.addView(peekText(getString(R.string.peek_dismiss), 12f, 0.45f).apply { setPadding(0, (20 * d).toInt(), 0, 0) })
 
         peeking = true
         peekView.visibility = android.view.View.VISIBLE

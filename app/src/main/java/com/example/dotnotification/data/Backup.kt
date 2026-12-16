@@ -1,5 +1,6 @@
 package com.example.dotnotification.data
 
+import com.example.dotnotification.R
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -97,10 +98,10 @@ object Backup {
     fun restore(ctx: Context, uri: Uri): Restored {
         val text = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
             ?: error("Couldn't open the file")
-        val root = try { JSONObject(text) } catch (_: Exception) { throw BadFile("This isn't a Dot Notification backup.") }
-        if (root.optString("format") != FORMAT) throw BadFile("This isn't a Dot Notification backup.")
-        if (root.optInt("version") > VERSION) throw BadFile("This backup is from a newer version of the app. Update the app first.")
-        val values = root.optJSONObject("settings") ?: throw BadFile("This backup is empty.")
+        val root = try { JSONObject(text) } catch (_: Exception) { throw BadFile(com.example.dotnotification.data.AppLanguage.wrap(ctx).getString(R.string.backup_not_ours)) }
+        if (root.optString("format") != FORMAT) throw BadFile(com.example.dotnotification.data.AppLanguage.wrap(ctx).getString(R.string.backup_not_ours))
+        if (root.optInt("version") > VERSION) throw BadFile(com.example.dotnotification.data.AppLanguage.wrap(ctx).getString(R.string.backup_newer))
+        val values = root.optJSONObject("settings") ?: throw BadFile(com.example.dotnotification.data.AppLanguage.wrap(ctx).getString(R.string.backup_empty))
 
         // Read everything first. App settings only for apps on this phone; the rest are skipped.
         val names = root.optJSONObject("apps")
