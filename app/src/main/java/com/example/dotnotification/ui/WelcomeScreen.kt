@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.example.dotnotification.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material.icons.filled.Lock
@@ -118,7 +120,7 @@ fun WelcomeScreen(vm: MainViewModel) {
             Button(
                 onClick = { nextHaptic(Haptic.Tap); if (last) vm.finishOnboarding() else go(pager.currentPage + 1) },
                 colors = ButtonDefaults.buttonColors(containerColor = Launch.Accent, contentColor = Launch.OnAccent),
-                modifier = Modifier.height(52.dp).heightIn(min = 52.dp),
+                modifier = Modifier.heightIn(min = 52.dp),
             ) {
                 Text(if (last) stringResource(R.string.get_started) else stringResource(R.string.next), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -139,7 +141,7 @@ private fun Page(title: String, body: String, art: @Composable () -> Unit) {
 
 @Composable
 private fun Heading(text: String) =
-    Text(text, color = Launch.Text, fontSize = 30.sp, lineHeight = 35.sp, fontWeight = FontWeight.Bold)
+    Text(text, color = Launch.Text, fontSize = 30.sp, lineHeight = 35.sp, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
 
 /** A phone outline with the notification dot glowing beside the camera. */
 @Composable

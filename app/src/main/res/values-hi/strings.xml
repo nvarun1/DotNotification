@@ -492,4 +492,14 @@
         <item quantity="one">रीस्टोर हो गया: आपकी सेटिंग्स और %1$d ऐप लाइट।</item>
         <item quantity="other">रीस्टोर हो गया: आपकी सेटिंग्स और %1$d ऐप लाइट।</item>
     </plurals>
+    <string name="whats_new">नया क्या है</string>
+    <string name="whats_new_about">इस संस्करण में क्या बदला, देखें</string>
+    <string name="whats_new_version">संस्करण %1$s</string>
+    <string name="got_it">समझ गया</string>
+    <string name="new_hindi">अब हिंदी में</string>
+    <string name="new_hindi_about">अब हर स्क्रीन हिंदी में भी है। Dot Notification आपके फ़ोन की भाषा में चलता है, या ऐप के बारे में › भाषा में से कोई भाषा चुनें।</string>
+    <string name="new_a11y">TalkBack और बड़े अक्षरों के साथ आसान</string>
+    <string name="new_a11y_about">स्विच, टैब और विकल्प अब बताते हैं कि वे क्या हैं और चालू हैं या नहीं, सेक्शन के शीर्षक हेडिंग की तरह काम करते हैं, और बड़े अक्षरों पर बटन कटने की जगह बड़े हो जाते हैं।</string>
+    <string name="new_whats_new">यह स्क्रीन</string>
+    <string name="new_whats_new_about">अपडेट के बाद, एक झलक कि क्या बदला। इसे कभी भी ऐप के बारे में से फिर खोलें।</string>
 </resources>

@@ -119,6 +119,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun finishOnboarding() {
         prefs.onboarded = true
         _onboarded.value = true
+        // A new user has just had the tour, so this version's "What's new" has nothing new for them.
+        markWhatsNewSeen()
+    }
+
+    /** True once after an update, for someone who was already using the app. */
+    val whatsNewDue: Boolean
+        get() = prefs.onboarded && prefs.whatsNewSeen < WhatsNew.versionCode(getApplication())
+
+    fun markWhatsNewSeen() {
+        prefs.whatsNewSeen = WhatsNew.versionCode(getApplication())
     }
 
     private val _skyMode = MutableStateFlow(SkyMode.byId(prefs.skyMode))

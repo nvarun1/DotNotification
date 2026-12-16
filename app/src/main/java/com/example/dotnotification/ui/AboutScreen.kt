@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -90,6 +92,7 @@ fun AboutScreen(
     lights: List<Int>,
     onReplayWelcome: () -> Unit,
     onBack: () -> Unit,
+    onWhatsNew: () -> Unit = {},
     onBackup: (android.net.Uri, (String) -> Unit) -> Unit = { _, _ -> },
     onRestore: (android.net.Uri, (String) -> Unit) -> Unit = { _, _ -> },
     onShareBackup: ((android.content.Intent?, String?) -> Unit) -> Unit = {},
@@ -247,6 +250,8 @@ fun AboutScreen(
                 }
                 ActionRow(stringResource(R.string.share_app), stringResource(R.string.share_app_about)) { share(ctx) }
                 Divider()
+                ActionRow(stringResource(R.string.whats_new), stringResource(R.string.whats_new_about)) { onWhatsNew() }
+                Divider()
                 ActionRow(stringResource(R.string.replay_tour), stringResource(R.string.replay_tour_about)) { confirmReplay = true }
             }
 
@@ -305,7 +310,7 @@ fun AboutScreen(
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
     val s = LocalSkin.current
-    Section(title = { Text(s.labelText(title), style = labelStyle()) }, content = content)
+    Section(title = { Text(s.labelText(title), style = labelStyle(), modifier = Modifier.semantics { heading() }) }, content = content)
 }
 
 @Composable
@@ -475,7 +480,7 @@ private fun SupportRow() {
 private fun ActionRow(title: String, detail: String, onClick: () -> Unit) {
     val s = LocalSkin.current
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 14.dp),
+        Modifier.fillMaxWidth().clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick).padding(vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

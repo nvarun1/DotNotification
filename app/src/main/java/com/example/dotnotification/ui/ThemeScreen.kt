@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
 import com.example.dotnotification.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.FlowRow
@@ -315,10 +317,10 @@ private fun SkySection(
             SkyMode.entries.forEach { m ->
                 val on = m == mode
                 Box(
-                    Modifier.height(38.dp).clip(shape)
+                    Modifier.heightIn(min = 38.dp).clip(shape)
                         .background(if (on) s.accent else Color.Transparent)
                         .border(1.dp, if (on) s.accent else s.border, shape)
-                        .clickable(role = Role.RadioButton) {
+                        .selectable(selected = on, role = Role.RadioButton) {
                             denied = false
                             if (m == SkyMode.Weather && !LiveWeather.hasLocationPermission(ctx)) {
                                 askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
@@ -338,10 +340,10 @@ private fun SkySection(
                 Sky.entries.filter { !it.festival }.forEach { k ->
                     val on = k == pickSky
                     Box(
-                        Modifier.height(36.dp).clip(shape)
+                        Modifier.heightIn(min = 36.dp).clip(shape)
                             .background(if (on) s.accent.copy(alpha = if (s.dark) 0.25f else 0.18f) else Color.Transparent)
                             .border(if (on) 2.dp else 1.dp, if (on) s.accent else s.border, shape)
-                            .clickable(role = Role.RadioButton) { onPickSky(k) }
+                            .selectable(selected = on, role = Role.RadioButton) { onPickSky(k) }
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -414,7 +416,7 @@ private fun FestivalPart(sky: Sky?, on: Boolean, onFestivals: (Boolean) -> Unit,
         Sky.entries.filter { it.festival }.forEach { f ->
             val sel = trying == f
             Box(
-                Modifier.height(36.dp).clip(shape)
+                Modifier.heightIn(min = 36.dp).clip(shape)
                     .background(if (sel) s.accent else Color.Transparent)
                     .border(1.dp, if (sel) s.accent else s.border, shape)
                     .clickable(role = Role.Button) {

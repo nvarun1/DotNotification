@@ -1,5 +1,7 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.heading
 import com.example.dotnotification.R
 import androidx.compose.ui.res.stringResource
 import android.Manifest
@@ -313,7 +315,7 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
 @Composable
 private fun Label(text: String) {
     val s = LocalSkin.current
-    Text(s.labelText(text), style = labelStyle(), modifier = Modifier.padding(top = 14.dp, start = 4.dp))
+    Text(s.labelText(text), style = labelStyle(), modifier = Modifier.padding(top = 14.dp, start = 4.dp).semantics { heading() })
 }
 
 @Composable
@@ -390,8 +392,8 @@ private fun OutlineButton(text: String, onClick: () -> Unit) {
     val s = LocalSkin.current
     val shape = if (s.radius < 6.dp) RoundedCornerShape(s.radius) else RoundedCornerShape(50)
     Box(
-        Modifier.height(40.dp).clip(shape).border(1.dp, s.muted, shape)
-            .clickable(onClick = onClick).padding(horizontal = 18.dp),
+        Modifier.heightIn(min = 40.dp).clip(shape).border(1.dp, s.muted, shape)
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 18.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(s.labelText(text), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, fontFamily = s.label)

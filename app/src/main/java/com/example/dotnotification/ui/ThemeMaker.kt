@@ -1,5 +1,6 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.ui.semantics.selected
 import com.example.dotnotification.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -164,7 +165,10 @@ private fun Swatch(color: Color?, selected: Boolean, label: String? = null, cros
     val s = LocalSkin.current
     Box(
         Modifier.size(40.dp)
-            .semantics { contentDescription = label ?: "#%06X".format((color?.toArgb() ?: 0) and 0xFFFFFF) }
+            .semantics {
+                contentDescription = label ?: "#%06X".format((color?.toArgb() ?: 0) and 0xFFFFFF)
+                this.selected = selected
+            }
             .clip(CircleShape)
             .then(
                 if (color != null) Modifier.background(color)

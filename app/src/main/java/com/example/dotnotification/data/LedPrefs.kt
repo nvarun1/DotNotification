@@ -134,6 +134,11 @@ class LedPrefs(context: Context) {
         get() = sp.getBoolean(K_QUIET_DND, false)
         set(v) = sp.edit { putBoolean(K_QUIET_DND, v) }
 
+    /** The app version whose "What's new" the user has already seen (0 = none yet). */
+    var whatsNewSeen: Long
+        get() = sp.getLong(K_WHATS_NEW_SEEN, 0L)
+        set(v) = sp.edit { putLong(K_WHATS_NEW_SEEN, v) }
+
     /** Set once the first-launch welcome has been finished or skipped. */
     var onboarded: Boolean
         get() = sp.getBoolean(K_ONBOARDED, false)
@@ -273,6 +278,7 @@ class LedPrefs(context: Context) {
         const val K_Y = "offset_y"
         const val K_BRIGHTNESS = "brightness"
         const val K_ONBOARDED = "onboarded"
+        const val K_WHATS_NEW_SEEN = "whats_new_seen"
         const val K_SKIN = "skin"
         const val K_SKIN_AUTO = "skin_auto"
         const val K_SKIN_LIGHT = "skin_light"

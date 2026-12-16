@@ -1,5 +1,12 @@
 package com.example.dotnotification.ui
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
 import com.example.dotnotification.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.widthIn
@@ -128,8 +135,10 @@ fun MainScreen(vm: MainViewModel) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val colors by vm.colors.collectAsStateWithLifecycle()
     val skinChoice by vm.skinChoice.collectAsStateWithLifecycle()
-    // 0 = the app, 1 = theme chooser, 2 = about, 3 = is everything working?
-    var page by rememberSaveable { mutableIntStateOf(0) }
+    // 0 = the app, 1 = theme chooser, 2 = about, 3 = is everything working?, 4 = what's new
+    var page by rememberSaveable { mutableIntStateOf(if (vm.whatsNewDue) 4 else 0) }
+    // Where "What's new" returns to: About when opened from there, otherwise the app.
+    var whatsNewBack by rememberSaveable { mutableIntStateOf(0) }
 
     AnimatedContent(page, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "page") { shown ->
         if (shown == 1) {
@@ -160,6 +169,12 @@ fun MainScreen(vm: MainViewModel) {
             )
             return@AnimatedContent
         }
+        if (shown == 4) {
+            val close = { vm.markWhatsNewSeen(); page = whatsNewBack }
+            BackHandler { close() }
+            WhatsNewScreen(onDone = close)
+            return@AnimatedContent
+        }
         if (shown == 3) {
             BackHandler { page = 0 }
             CheckScreen(vm, onBack = { page = 0 })
@@ -171,6 +186,7 @@ fun MainScreen(vm: MainViewModel) {
                 permissions = permissions,
                 lights = colors.values.distinct(),
                 onReplayWelcome = { page = 0; vm.replayWelcome() },
+                onWhatsNew = { whatsNewBack = 2; page = 4 },
                 onBack = { page = 0 },
                 onBackup = { uri, done -> vm.backup(uri, done) },
                 onRestore = { uri, done -> vm.restore(uri, done) },
@@ -280,7 +296,8 @@ private fun Header(lit: Int, master: Boolean, onMaster: (Boolean) -> Unit, onThe
         HIconButton(onClick = onAbout) {
             Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.about), tint = s.muted)
         }
-        HIconButton(onClick = onTheme) { ThemeIcon() }
+        val themeLabel = stringResource(R.string.theme)
+        HIconButton(onClick = onTheme, modifier = Modifier.semantics { contentDescription = themeLabel }) { ThemeIcon() }
         HSwitch(checked = master, onCheckedChange = onMaster)
         Spacer(Modifier.width(8.dp))
     }
@@ -366,7 +383,7 @@ private fun Tabs(position: () -> Float, onSelect: (Int) -> Unit) {
             Row(Modifier.fillMaxWidth()) {
                 labels.forEachIndexed { i, label ->
                     Box(
-                        Modifier.weight(1f).height(40.dp).clip(pill).clickable { onSelect(i) },
+                        Modifier.weight(1f).height(40.dp).clip(pill).selectable(selected = on(i) > 0.5f, role = Role.Tab) { onSelect(i) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -1267,10 +1284,10 @@ fun PrimaryButton(text: String, onClick: () -> Unit) {
     val s = LocalSkin.current
     val shape = if (s.radius < 6.dp) RoundedCornerShape(s.radius) else RoundedCornerShape(50)
     Box(
-        Modifier.height(44.dp)
+        Modifier.heightIn(min = 44.dp)
             .then(if (s.surfaceStyle == SurfaceStyle.Brutal) Modifier.skinSurface(selected = true) else Modifier.clip(shape).background(s.accent))
             .clip(shape)
-            .clickable(onClick = onClick).padding(horizontal = 20.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(s.labelText(text), color = s.onAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp, fontFamily = s.label)
@@ -1282,8 +1299,8 @@ private fun SecondaryButton(text: String, onClick: () -> Unit) {
     val s = LocalSkin.current
     val shape = if (s.radius < 6.dp) RoundedCornerShape(s.radius) else RoundedCornerShape(50)
     Box(
-        Modifier.height(44.dp).clip(shape).border(if (s.surfaceStyle == SurfaceStyle.Brutal) 2.dp else 1.dp, if (s.surfaceStyle == SurfaceStyle.Brutal) s.border else s.muted, shape)
-            .clickable(onClick = onClick).padding(horizontal = 20.dp),
+        Modifier.heightIn(min = 44.dp).clip(shape).border(if (s.surfaceStyle == SurfaceStyle.Brutal) 2.dp else 1.dp, if (s.surfaceStyle == SurfaceStyle.Brutal) s.border else s.muted, shape)
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(s.labelText(text), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, fontFamily = s.label)
@@ -1299,10 +1316,10 @@ internal fun <T> Choices(options: List<Pair<T, String>>, selected: T, onPick: (T
         options.forEach { (value, label) ->
             val on = value == selected
             Box(
-                Modifier.height(38.dp).clip(shape)
+                Modifier.heightIn(min = 38.dp).clip(shape)
                     .background(if (on) s.accent else Color.Transparent)
                     .border(if (s.surfaceStyle == SurfaceStyle.Brutal) 2.dp else 1.dp, if (on && s.surfaceStyle != SurfaceStyle.Brutal) s.accent else s.border, shape)
-                    .clickable { onPick(value) }.padding(horizontal = 16.dp),
+                    .selectable(selected = on, role = Role.RadioButton) { onPick(value) }.padding(horizontal = 16.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(s.labelText(label), color = if (on) s.onAccent else s.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFamily = s.label)
@@ -1607,7 +1624,7 @@ private fun QuickTileRow() {
 @Composable
 private fun Group(title: String, content: @Composable () -> Unit) {
     val s = LocalSkin.current
-    Text(s.labelText(title), style = labelStyle(), modifier = Modifier.padding(top = 18.dp, bottom = 10.dp, start = 4.dp))
+    Text(s.labelText(title), style = labelStyle(), modifier = Modifier.padding(top = 18.dp, bottom = 10.dp, start = 4.dp).semantics { heading() })
     Column(
         Modifier.fillMaxWidth().skyLedge(s.radius).then(
             if (s.rows == RowStyle.Line) Modifier.border(1.dp, s.border, s.shape) else Modifier.skinSurface(),
@@ -1633,9 +1650,11 @@ private fun Field(title: String, detail: String? = null, content: @Composable ()
 @Composable
 internal fun SwitchRow(title: String, detail: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     val s = LocalSkin.current
+    val haptic = rememberHaptic()
 
     Row(
-        Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(vertical = 12.dp),
+        Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Switch, onValueChange = { haptic(Haptic.Toggle); onChange(it) })
+            .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -1644,7 +1663,8 @@ internal fun SwitchRow(title: String, detail: String, checked: Boolean, onChange
             Text(detail, color = s.muted, fontSize = 13.sp, lineHeight = 18.sp)
         }
         Spacer(Modifier.width(12.dp))
-        HSwitch(checked = checked, onCheckedChange = onChange)
+        // The whole row is the switch, so the switch itself isn't a second stop for TalkBack.
+        HSwitch(checked = checked, onCheckedChange = null)
     }
 }
 

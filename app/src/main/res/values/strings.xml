@@ -491,4 +491,14 @@
         <item quantity="one">Restored: your settings and %1$d app light.</item>
         <item quantity="other">Restored: your settings and %1$d app lights.</item>
     </plurals>
+    <string name="whats_new">What\'s new</string>
+    <string name="whats_new_about">See what changed in this version</string>
+    <string name="whats_new_version">Version %1$s</string>
+    <string name="got_it">Got it</string>
+    <string name="new_hindi">Now in Hindi</string>
+    <string name="new_hindi_about">Every screen is now in Hindi too. Dot Notification follows your phone\'s language, or choose one under About › Language.</string>
+    <string name="new_a11y">Easier with TalkBack and large text</string>
+    <string name="new_a11y_about">Switches, tabs and choices now say what they are and whether they are on, section titles work as headings, and buttons grow with large text instead of cutting it off.</string>
+    <string name="new_whats_new">This screen</string>
+    <string name="new_whats_new_about">After an update, a quick look at what changed. Open it again any time from About.</string>
 </resources>
