@@ -59,7 +59,11 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
-private val TIPS = listOf(R.string.tip1, R.string.tip2, R.string.tip3, R.string.tip4, R.string.tip5)
+private val TIPS = listOf(
+    R.string.tip1, R.string.tip2, R.string.tip3, R.string.tip4, R.string.tip5,
+    R.string.tip6, R.string.tip7, R.string.tip8, R.string.tip9, R.string.tip10, R.string.tip11,
+    R.string.tip12, R.string.tip13, R.string.tip14, R.string.tip15, R.string.tip16, R.string.tip17,
+)
 
 /** Shown on later launches while the app list loads: the pulsing dot and a tip that changes every few seconds. */
 @Composable
@@ -111,7 +115,7 @@ fun LoadingTips(lights: List<Int> = emptyList()) {
                     color = Launch.Text,
                     fontSize = 17.sp,
                     lineHeight = 24.sp,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp), // room for 4 lines, so the card keeps its size between tips
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
