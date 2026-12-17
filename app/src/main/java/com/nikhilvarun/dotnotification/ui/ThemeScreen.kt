@@ -222,8 +222,10 @@ fun ThemeScreen(
 
             // Haptics
             Spacer(Modifier.height(16.dp))
+            // One card: the switch, and the strength choice under it while haptics are on.
+            Column(Modifier.fillMaxWidth().skinSurface()) {
             Row(
-                Modifier.fillMaxWidth().skinSurface().clickable { onHaptics(!haptics) }.padding(16.dp),
+                Modifier.fillMaxWidth().clickable { onHaptics(!haptics) }.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
@@ -240,9 +242,7 @@ fun ThemeScreen(
                     if (it) (ctx as? android.app.Activity)?.window?.decorView?.let { v -> Haptics.play(v, Haptic.Confirm) }
                 })
             }
-            if (haptics) {
-                Spacer(Modifier.height(8.dp))
-                HapticStrengthPicker()
+            if (haptics) HapticStrengthPicker()
             }
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars).height(24.dp))
         }
@@ -644,9 +644,11 @@ private fun HapticStrengthPicker() {
     val prefs = androidx.compose.runtime.remember { com.nikhilvarun.dotnotification.data.LedPrefs(ctx) }
     var strength by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(prefs.hapticStrength) }
     val labels = listOf(R.string.haptic_light, R.string.haptic_medium, R.string.haptic_strong)
-    Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp)) {
-        Text(stringResource(R.string.haptic_strength), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-        Spacer(Modifier.height(10.dp))
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(1.dp).background(s.border))
+        Spacer(Modifier.height(12.dp))
+        Text(stringResource(R.string.haptic_strength), color = s.muted, fontSize = 12.sp)
+        Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
             labels.forEachIndexed { i, label ->
                 val on = strength == i
