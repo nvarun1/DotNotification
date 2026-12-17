@@ -162,7 +162,18 @@ fun ThemeScreen(
             )
             PrimaryButton(if (changed) stringResource(R.string.apply) else stringResource(R.string.done)) { if (changed) onApply(choice) else onBack() }
         }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
+        val scroll = rememberScrollState()
+        // Turning haptics on reveals the strength choice at the very bottom: glide down so it's seen.
+        var hapticsWasOn by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(haptics) }
+        androidx.compose.runtime.LaunchedEffect(haptics) {
+            if (haptics && !hapticsWasOn) {
+                // Follow the card as it opens, then settle at the bottom.
+                repeat(12) { scroll.scrollTo(scroll.maxValue); kotlinx.coroutines.delay(25) }
+                scroll.animateScrollTo(scroll.maxValue)
+            }
+            hapticsWasOn = haptics
+        }
+        Column(Modifier.verticalScroll(scroll).padding(horizontal = 20.dp)) {
             Text(
                 stringResource(R.string.theme_intro),
                 color = s.muted, fontSize = 14.sp, lineHeight = 20.sp,
@@ -242,7 +253,11 @@ fun ThemeScreen(
                     if (it) (ctx as? android.app.Activity)?.window?.decorView?.let { v -> Haptics.play(v, Haptic.Confirm) }
                 })
             }
-            if (haptics) HapticStrengthPicker()
+            androidx.compose.animation.AnimatedVisibility(
+                visible = haptics,
+                enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
+                exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut(),
+            ) { HapticStrengthPicker() }
             }
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars).height(24.dp))
         }
