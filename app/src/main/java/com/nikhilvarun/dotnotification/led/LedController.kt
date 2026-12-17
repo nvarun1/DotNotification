@@ -65,7 +65,11 @@ object LedController {
 
     /** The phone was in a pocket or face down when the light wanted to show: show it once uncovered. */
     private var waitingForPocket = false
-    /** The charging light was dismissed (tap, power, timer): not again until the next unlock or plug-in. */
+    /**
+     * The charging light was tapped away to see the lock screen. Only for while the screen stays on:
+     * the next time it goes off, the charging light comes back (it shows whenever the phone is
+     * plugged in and the screen is off, like the LED on older phones).
+     */
     private var chargingDismissed = false
     private var pocket: Pocket? = null
     private val hideInPocket = Runnable {
@@ -151,13 +155,14 @@ object LedController {
     fun onScreenOff() {
         val led = ledActivity
         if (led != null) {
-            // The user pressed power while the light was showing: treat it as acknowledged.
+            // The user pressed power while the light was showing: the notifications count as seen.
             markSeen()
             led.finish()
-            return
         }
-        // Phone was just locked with unseen notifications: start the light.
+        // The screen is off: light up for unseen notifications, or for charging. The charging
+        // light always comes back here, even after being tapped or pressed away.
         main.postDelayed({
+            chargingDismissed = false
             if (ledActivity == null && shouldGlow()) launchLed()
         }, 1000)
     }
@@ -213,6 +218,18 @@ object LedController {
         chargingDismissed = true
         render()
     }
+
+    /**
+     * The screen-off light's time limit ran out: the notifications count as seen, but while the
+     * phone is charging the page stays on with just the charging light.
+     */
+    internal fun timedOut(activity: LedActivity) {
+        seenAt = System.currentTimeMillis()
+        if (chargingShows()) render() else activity.finish()
+    }
+
+    private fun chargingShows(p: LedPrefs = prefs): Boolean =
+        p.chargingLight && !chargingDismissed && BatteryState.read(app).charging
 
     /** Settings changed: redraw with the new values. */
     fun refresh() = render()

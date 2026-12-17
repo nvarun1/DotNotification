@@ -61,10 +61,7 @@ class LedActivity : Activity() {
         finish()
     }
 
-    private val timeout = Runnable {
-        LedController.markSeen()
-        finish()
-    }
+    private val timeout = Runnable { LedController.timedOut(this) }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
