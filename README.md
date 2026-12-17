@@ -268,7 +268,7 @@ docs/screenshots/            the images in this README
 
 ## Project status
 
-- **Version:** 1.1
+- **Version:** 1.2. See [CHANGELOG.md](CHANGELOG.md) for what changed in every version.
 - **Google Play:** not yet. It's being prepared for release. Until then, install it from [Releases](../../releases) or from a shared APK.
 - **Tested on:** OnePlus Nord 5 (Android 16). It's built to work on any Android 8.0+ phone. Brand-specific battery help is included for the most common makers.
 

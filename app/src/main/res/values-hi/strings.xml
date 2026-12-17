@@ -532,4 +532,17 @@
     <string name="haptic_light">हल्की</string>
     <string name="haptic_medium">मध्यम</string>
     <string name="haptic_strong">तेज़</string>
+    <string name="new12_sleep">फ़ोन सोते समय भी लाइट</string>
+    <string name="new12_sleep_about">ठीक किया गया: अब स्क्रीन बंद होने पर भी लाइट जलती है, उन फ़ोन पर भी जो बैकग्राउंड में ऐप्स को रोकते हैं।</string>
+    <string name="new12_tap">एक टैप में लॉक स्क्रीन</string>
+    <string name="new12_tap_about">काली स्क्रीन पर एक बार टैप करें और सीधे लॉक स्क्रीन पर पहुँचें। टैप करके झलक अब लाइट टैब पर एक विकल्प है।</string>
+    <string name="new12_haptics">ज़्यादा दमदार हैप्टिक्स</string>
+    <string name="new12_haptics_about">टैप अब ज़्यादा महसूस होते हैं, और थीम स्क्रीन पर आप हल्की, मध्यम या तेज़ चुन सकते हैं।</string>
+    <string name="new12_check">एक नई जाँच</string>
+    <string name="new12_check_about">“क्या सब ठीक चल रहा है?” अब बताता है कि सूचनाएँ बंद हैं या नहीं, जिनकी स्क्रीन बंद होने पर लाइट को ज़रूरत होती है।</string>
+    <string name="new12_share">ऐप ही शेयर करें</string>
+    <string name="new12_share_about">शेयर अब ऐप की फ़ाइल भी भेजता है, ताकि दोस्त उसे तुरंत इंस्टॉल कर सकें।</string>
+    <string name="whats_new_latest">नया</string>
+    <string name="new10_start">जहाँ से शुरुआत हुई</string>
+    <string name="new10_start_about">हर ऐप के लिए एक रंगीन लाइट, बिंदु या कैमरे के चारों ओर घेरे के रूप में, स्क्रीन चालू हो या बंद। साथ में थीम, शांत समय और जाँच स्क्रीन।</string>
 </resources>

@@ -507,7 +507,7 @@
         <item quantity="other">Restored: your settings and %1$d app lights.</item>
     </plurals>
     <string name="whats_new">What\'s new</string>
-    <string name="whats_new_about">See what changed in this version</string>
+    <string name="whats_new_about">See what changed in each version</string>
     <string name="whats_new_version">Version %1$s</string>
     <string name="got_it">Got it</string>
     <string name="new_hindi">Now in 8 Indian languages</string>
@@ -534,4 +534,17 @@
     <string name="haptic_light">Light</string>
     <string name="haptic_medium">Medium</string>
     <string name="haptic_strong">Strong</string>
+    <string name="new12_sleep">Lights up while the phone sleeps</string>
+    <string name="new12_sleep_about">Fixed: the light now comes on with the screen off, even on phones that block apps in the background.</string>
+    <string name="new12_tap">One tap to the lock screen</string>
+    <string name="new12_tap_about">Tap the black screen once to go straight to the lock screen. Tap to peek is now an option on the Light tab.</string>
+    <string name="new12_haptics">Firmer haptics</string>
+    <string name="new12_haptics_about">Taps are stronger, and you can pick Light, Medium or Strong on the Theme screen.</string>
+    <string name="new12_check">A new check</string>
+    <string name="new12_check_about">“Is everything working?” now warns you if notifications are blocked, which the screen-off light needs.</string>
+    <string name="new12_share">Share the app itself</string>
+    <string name="new12_share_about">Share now sends the app file too, so friends can install it straight away.</string>
+    <string name="whats_new_latest">Latest</string>
+    <string name="new10_start">Where it began</string>
+    <string name="new10_start_about">A coloured light for each app, as a dot or a ring around the camera, on screen and with the screen off. Plus themes, quiet hours and a check screen.</string>
 </resources>

@@ -52,20 +52,41 @@ import androidx.compose.ui.unit.sp
 import com.nikhilvarun.dotnotification.R
 
 /**
- * What changed in this version. Opens by itself once after an update (never on a fresh
- * install: the welcome tour covers that), and any time from About.
+ * Every version's changes, newest first: a running record of how far the app has come. Opens by
+ * itself once after an update (never on a fresh install: the welcome tour covers that), and any
+ * time from About.
  *
- * To announce a new version: raise versionCode in app/build.gradle.kts and replace [ITEMS]
- * and the strings they point to.
+ * To announce a new version: raise versionCode and versionName in app/build.gradle.kts and add a
+ * [Version] at the top of [VERSIONS], with its strings. Never remove the older ones.
  */
 object WhatsNew {
     data class Item(val emoji: String, @StringRes val title: Int, @StringRes val detail: Int)
+    data class Version(val name: String, val items: List<Item>)
 
-    val ITEMS = listOf(
-        Item("🇮🇳", R.string.new_hindi, R.string.new_hindi_about),
-        Item("🌍", R.string.new_world, R.string.new_world_about),
-        Item("♿", R.string.new_a11y, R.string.new_a11y_about),
-        Item("✨", R.string.new_whats_new, R.string.new_whats_new_about),
+    val VERSIONS = listOf(
+        Version(
+            "1.2",
+            listOf(
+                Item("🌙", R.string.new12_sleep, R.string.new12_sleep_about),
+                Item("👆", R.string.new12_tap, R.string.new12_tap_about),
+                Item("📳", R.string.new12_haptics, R.string.new12_haptics_about),
+                Item("✅", R.string.new12_check, R.string.new12_check_about),
+                Item("📦", R.string.new12_share, R.string.new12_share_about),
+            ),
+        ),
+        Version(
+            "1.1",
+            listOf(
+                Item("🇮🇳", R.string.new_hindi, R.string.new_hindi_about),
+                Item("🌍", R.string.new_world, R.string.new_world_about),
+                Item("♿", R.string.new_a11y, R.string.new_a11y_about),
+                Item("✨", R.string.new_whats_new, R.string.new_whats_new_about),
+            ),
+        ),
+        Version(
+            "1.0",
+            listOf(Item("🚀", R.string.new10_start, R.string.new10_start_about)),
+        ),
     )
 
     fun versionCode(ctx: Context): Long = try {
@@ -86,7 +107,6 @@ object WhatsNew {
 @Composable
 fun WhatsNewScreen(onDone: () -> Unit) {
     val s = LocalSkin.current
-    val ctx = LocalContext.current
     Column(Modifier.fillMaxSize().background(s.bg).statusBarsPadding().navigationBarsPadding()) {
         Row(
             Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp, top = 8.dp, bottom = 4.dp),
@@ -105,15 +125,19 @@ fun WhatsNewScreen(onDone: () -> Unit) {
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
         ) {
+            WhatsNew.VERSIONS.forEachIndexed { v, version ->
             Text(
-                s.labelText(stringResource(R.string.whats_new_version, WhatsNew.versionName(ctx))),
+                s.labelText(
+                    stringResource(R.string.whats_new_version, version.name) +
+                        if (v == 0) " · " + stringResource(R.string.whats_new_latest) else "",
+                ),
                 style = labelStyle(),
-                modifier = Modifier.padding(top = 12.dp, bottom = 10.dp, start = 4.dp),
+                modifier = Modifier.padding(top = if (v == 0) 12.dp else 24.dp, bottom = 10.dp, start = 4.dp),
             )
             Column(
                 Modifier.fillMaxWidth().skinSurface().padding(horizontal = 16.dp, vertical = 6.dp),
             ) {
-                WhatsNew.ITEMS.forEachIndexed { i, item ->
+                version.items.forEachIndexed { i, item ->
                     if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(s.border))
                     val title = stringResource(item.title)
                     val detail = stringResource(item.detail)
@@ -135,6 +159,7 @@ fun WhatsNewScreen(onDone: () -> Unit) {
                         }
                     }
                 }
+            }
             }
             Spacer(Modifier.height(16.dp))
         }
