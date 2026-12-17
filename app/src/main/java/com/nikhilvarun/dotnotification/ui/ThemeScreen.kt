@@ -237,7 +237,7 @@ fun ThemeScreen(
                 HSwitch(checked = haptics, onCheckedChange = {
                     onHaptics(it)
                     // Felt straight away when turned on.
-                    if (it) (ctx as? android.app.Activity)?.window?.decorView?.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK)
+                    if (it) (ctx as? android.app.Activity)?.window?.decorView?.let { v -> Haptics.play(v, Haptic.Confirm) }
                 })
             }
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars).height(24.dp))

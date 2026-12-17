@@ -181,29 +181,61 @@ val LocalHaptics = staticCompositionLocalOf { true }
 
 enum class Haptic { Tap, Tick, Toggle, Confirm, Edge }
 
-/** A light tap for switches, choices and buttons. */
+/** A firm tap for switches, choices and buttons. */
 @Composable
 fun rememberHaptic(): (Haptic) -> Unit {
     val view = LocalView.current
     val on = LocalHaptics.current
     return remember(view, on) {
-        { kind ->
-            if (on) {
-                val c = when (kind) {
-                    Haptic.Tap -> HapticFeedbackConstants.VIRTUAL_KEY
-                    Haptic.Edge -> HapticFeedbackConstants.CONTEXT_CLICK
-                    Haptic.Tick -> HapticFeedbackConstants.CLOCK_TICK
-                    Haptic.Toggle -> if (Build.VERSION.SDK_INT >= 34) HapticFeedbackConstants.TOGGLE_ON else HapticFeedbackConstants.CONTEXT_CLICK
-                    Haptic.Confirm -> if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.CONTEXT_CLICK
-                }
-                view.performHapticFeedback(c)
-            }
+        { kind -> if (on) Haptics.play(view, kind) }
+    }
+}
+
+/**
+ * Plays the app's haptics on the vibration motor directly. Android's standard touch feedback
+ * (View.performHapticFeedback) is scaled down to the phone's touch strength, which some phones
+ * (OxygenOS among them) keep very soft; the predefined click effects are crisp and clearly felt.
+ * Still off when the phone's own touch feedback is switched off.
+ */
+object Haptics {
+    fun play(view: android.view.View, kind: Haptic) {
+        val ctx = view.context
+        if (!systemTouchFeedbackOn(ctx)) return
+        val vibrator = vibrator(ctx)
+        if (vibrator == null || !vibrator.hasVibrator() || Build.VERSION.SDK_INT < 29) {
+            view.performHapticFeedback(fallback(kind))
+            return
         }
+        val effect = when (kind) {
+            Haptic.Tap, Haptic.Toggle, Haptic.Confirm -> android.os.VibrationEffect.EFFECT_HEAVY_CLICK
+            // Ticks repeat while a slider moves or a list hits its end: a lighter click.
+            Haptic.Tick, Haptic.Edge -> android.os.VibrationEffect.EFFECT_CLICK
+        }
+        try {
+            vibrator.vibrate(android.os.VibrationEffect.createPredefined(effect))
+        } catch (_: Exception) {
+            view.performHapticFeedback(fallback(kind))
+        }
+    }
+
+    private fun systemTouchFeedbackOn(ctx: android.content.Context) =
+        android.provider.Settings.System.getInt(ctx.contentResolver, android.provider.Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) != 0
+
+    private fun vibrator(ctx: android.content.Context): android.os.Vibrator? =
+        if (Build.VERSION.SDK_INT >= 31) ctx.getSystemService(android.os.VibratorManager::class.java)?.defaultVibrator
+        else @Suppress("DEPRECATION") ctx.getSystemService(android.os.Vibrator::class.java)
+
+    private fun fallback(kind: Haptic) = when (kind) {
+        Haptic.Tap -> HapticFeedbackConstants.VIRTUAL_KEY
+        Haptic.Edge -> HapticFeedbackConstants.CONTEXT_CLICK
+        Haptic.Tick -> HapticFeedbackConstants.CLOCK_TICK
+        Haptic.Toggle -> if (Build.VERSION.SDK_INT >= 34) HapticFeedbackConstants.TOGGLE_ON else HapticFeedbackConstants.CONTEXT_CLICK
+        Haptic.Confirm -> if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.CONTEXT_CLICK
     }
 }
 
 /** The tap feedback the whole app uses for a finished press. */
-private fun View_tap(view: android.view.View) = view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+private fun View_tap(view: android.view.View) = Haptics.play(view, Haptic.Tap)
 
 /**
  * The app's press indication: the usual ripple plus a light tap when a press completes. Every

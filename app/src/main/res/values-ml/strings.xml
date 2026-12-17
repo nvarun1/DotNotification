@@ -479,6 +479,11 @@
     <string name="other_languages">മറ്റ് ഭാഷകൾ</string>
     <string name="screen_off_channel">സ്ക്രീൻ ഓഫായിരിക്കുമ്പോൾ ലൈറ്റ്</string>
     <string name="screen_off_channel_about">ഫോൺ ഉറങ്ങുമ്പോൾ നിശ്ശബ്ദമായി കറുത്ത ലൈറ്റ് പേജ് തുറക്കുന്നു. ഇത് ഓഫാക്കിയാൽ സ്ക്രീൻ ഓഫ് ലൈറ്റ് നിൽക്കും.</string>
+    <string name="check_screen_off_ok">സ്ക്രീൻ ഓഫായിരിക്കുമ്പോഴും ലൈറ്റ് തെളിയാം.</string>
+    <string name="check_screen_off_notifications">Dot Notification-ന്റെ അറിയിപ്പുകൾ അനുവദിക്കുക, അപ്പോൾ സ്ക്രീൻ ഓഫായിരിക്കുമ്പോഴും ലൈറ്റ് തെളിയും.</string>
+    <string name="check_screen_off_channel">“സ്ക്രീൻ ഓഫായിരിക്കുമ്പോൾ ലൈറ്റ്” അറിയിപ്പ് തരം ഓഫാണ്. അത് വീണ്ടും ഓണാക്കുക, അപ്പോൾ സ്ക്രീൻ ഓഫായിരിക്കുമ്പോഴും ലൈറ്റ് കാണാം.</string>
+    <string name="check_screen_off_fullscreen">Dot Notification-ന് ഫുൾ-സ്ക്രീൻ അറിയിപ്പുകൾ അനുവദിക്കുക, അപ്പോൾ സ്ക്രീൻ ഓഫായിരിക്കുമ്പോഴും ലൈറ്റ് തെളിയും.</string>
+    <string name="check_screen_off_disabled">ലൈറ്റ് ടാബിൽ ഓഫാക്കിയിരിക്കുന്നു.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d ലൈറ്റ് തയ്യാർ</item>
         <item quantity="other">%1$d ലൈറ്റുകൾ തയ്യാർ</item>

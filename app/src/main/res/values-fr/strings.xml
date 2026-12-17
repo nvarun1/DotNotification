@@ -479,6 +479,11 @@
     <string name="other_languages">Autres langues</string>
     <string name="screen_off_channel">Lumière écran éteint</string>
     <string name="screen_off_channel_about">Ouvre discrètement la page noire de la lumière quand le téléphone est en veille. La désactiver arrête la lumière écran éteint.</string>
+    <string name="check_screen_off_ok">Peut s\'allumer quand l\'écran est éteint.</string>
+    <string name="check_screen_off_notifications">Autorisez les notifications de Dot Notification pour qu\'il puisse s\'allumer quand l\'écran est éteint.</string>
+    <string name="check_screen_off_channel">Le type de notification « Lumière écran éteint » est désactivé. Réactivez-le pour que la lumière s\'affiche quand l\'écran est éteint.</string>
+    <string name="check_screen_off_fullscreen">Autorisez les notifications plein écran pour Dot Notification afin qu\'il puisse s\'allumer quand l\'écran est éteint.</string>
+    <string name="check_screen_off_disabled">Désactivé dans l\'onglet Lumière.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d lumière prête</item>
         <item quantity="other">%1$d lumières prêtes</item>

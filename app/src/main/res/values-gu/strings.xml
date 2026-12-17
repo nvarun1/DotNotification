@@ -479,6 +479,11 @@
     <string name="other_languages">અન્ય ભાષાઓ</string>
     <string name="screen_off_channel">સ્ક્રીન બંધ હોય ત્યારે પ્રકાશ</string>
     <string name="screen_off_channel_about">ફોન ઊંઘમાં હોય ત્યારે ચૂપચાપ કાળું પ્રકાશ પેજ ખોલે છે. આ બંધ કરવાથી સ્ક્રીન બંધ હોય ત્યારનો પ્રકાશ અટકી જશે.</string>
+    <string name="check_screen_off_ok">સ્ક્રીન બંધ હોય ત્યારે પણ પ્રકાશ ઝળકી શકે છે.</string>
+    <string name="check_screen_off_notifications">Dot Notification ની સૂચનાઓને મંજૂરી આપો, જેથી સ્ક્રીન બંધ હોય ત્યારે પણ પ્રકાશ ઝળકી શકે.</string>
+    <string name="check_screen_off_channel">“સ્ક્રીન બંધ હોય ત્યારે પ્રકાશ” સૂચના બંધ છે. તેને ફરી ચાલુ કરો, જેથી સ્ક્રીન બંધ હોય ત્યારે પણ પ્રકાશ દેખાય.</string>
+    <string name="check_screen_off_fullscreen">Dot Notification ને ફુલ-સ્ક્રીન સૂચનાઓની મંજૂરી આપો, જેથી સ્ક્રીન બંધ હોય ત્યારે પણ પ્રકાશ ઝળકી શકે.</string>
+    <string name="check_screen_off_disabled">પ્રકાશ ટૅબ પર બંધ કરેલ છે.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d પ્રકાશ તૈયાર</item>
         <item quantity="other">%1$d પ્રકાશ તૈયાર</item>

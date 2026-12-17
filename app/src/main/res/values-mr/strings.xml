@@ -479,6 +479,11 @@
     <string name="other_languages">इतर भाषा</string>
     <string name="screen_off_channel">स्क्रीन बंद असताना प्रकाश</string>
     <string name="screen_off_channel_about">फोन झोपलेला असताना शांतपणे काळे प्रकाश पान उघडते. हे बंद केल्यास स्क्रीन बंद असतानाचा प्रकाश थांबेल.</string>
+    <string name="check_screen_off_ok">स्क्रीन बंद असतानाही प्रकाश चमकू शकतो.</string>
+    <string name="check_screen_off_notifications">Dot Notification च्या सूचनांना परवानगी द्या, म्हणजे स्क्रीन बंद असतानाही प्रकाश चमकू शकेल.</string>
+    <string name="check_screen_off_channel">“स्क्रीन बंद असताना प्रकाश” सूचना बंद आहे. ती पुन्हा चालू करा, म्हणजे स्क्रीन बंद असतानाही प्रकाश दिसेल.</string>
+    <string name="check_screen_off_fullscreen">Dot Notification ला फुल-स्क्रीन सूचनांची परवानगी द्या, म्हणजे स्क्रीन बंद असतानाही प्रकाश चमकू शकेल.</string>
+    <string name="check_screen_off_disabled">प्रकाश टॅबवर बंद केले आहे.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d प्रकाश तयार</item>
         <item quantity="other">%1$d प्रकाश तयार</item>

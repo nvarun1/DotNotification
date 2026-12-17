@@ -479,6 +479,11 @@
     <string name="other_languages">Otros idiomas</string>
     <string name="screen_off_channel">Luz con pantalla apagada</string>
     <string name="screen_off_channel_about">Abre en silencio la página negra de la luz mientras el móvil está en reposo. Si la desactivas, no habrá luz con la pantalla apagada.</string>
+    <string name="check_screen_off_ok">Puede encenderse con la pantalla apagada.</string>
+    <string name="check_screen_off_notifications">Permite las notificaciones de Dot Notification para que pueda encenderse con la pantalla apagada.</string>
+    <string name="check_screen_off_channel">El tipo de notificación «Luz con pantalla apagada» está desactivado. Actívalo de nuevo para que la luz se vea con la pantalla apagada.</string>
+    <string name="check_screen_off_fullscreen">Permite las notificaciones a pantalla completa de Dot Notification para que pueda encenderse con la pantalla apagada.</string>
+    <string name="check_screen_off_disabled">Desactivado en la pestaña Luz.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d luz lista</item>
         <item quantity="other">%1$d luces listas</item>

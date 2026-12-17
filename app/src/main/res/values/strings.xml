@@ -525,4 +525,9 @@
     <string name="other_languages">Other languages</string>
     <string name="screen_off_channel">Screen-off light</string>
     <string name="screen_off_channel_about">Silently opens the black light page while your phone is asleep. Turning this off stops the screen-off light.</string>
+    <string name="check_screen_off_ok">Can light up while the screen is off.</string>
+    <string name="check_screen_off_notifications">Allow notifications from Dot Notification, so it can light up while the screen is off.</string>
+    <string name="check_screen_off_channel">The “Screen-off light” notification type is turned off. Turn it back on so the light can show while the screen is off.</string>
+    <string name="check_screen_off_fullscreen">Allow full-screen notifications for Dot Notification, so it can light up while the screen is off.</string>
+    <string name="check_screen_off_disabled">Turned off on the Light tab.</string>
 </resources>

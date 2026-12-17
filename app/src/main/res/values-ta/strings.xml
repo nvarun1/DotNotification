@@ -479,6 +479,11 @@
     <string name="other_languages">பிற மொழிகள்</string>
     <string name="screen_off_channel">திரை அணைந்திருக்கும்போது விளக்கு</string>
     <string name="screen_off_channel_about">போன் உறங்கும்போது அமைதியாக கருப்பு விளக்குப் பக்கத்தைத் திறக்கும். இதை அணைத்தால் திரை அணைந்த நிலை விளக்கு நின்றுவிடும்.</string>
+    <string name="check_screen_off_ok">திரை அணைந்திருந்தாலும் விளக்கு ஒளிரலாம்.</string>
+    <string name="check_screen_off_notifications">Dot Notification அறிவிப்புகளை அனுமதியுங்கள், அப்போது திரை அணைந்திருந்தாலும் விளக்கு ஒளிரும்.</string>
+    <string name="check_screen_off_channel">“திரை அணைந்திருக்கும்போது விளக்கு” அறிவிப்பு வகை அணைக்கப்பட்டுள்ளது. மீண்டும் இயக்குங்கள், அப்போது திரை அணைந்திருந்தாலும் விளக்கு தெரியும்.</string>
+    <string name="check_screen_off_fullscreen">Dot Notification-க்கு முழுத்திரை அறிவிப்புகளை அனுமதியுங்கள், அப்போது திரை அணைந்திருந்தாலும் விளக்கு ஒளிரும்.</string>
+    <string name="check_screen_off_disabled">விளக்கு தாவலில் அணைக்கப்பட்டுள்ளது.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d விளக்கு தயார்</item>
         <item quantity="other">%1$d விளக்குகள் தயார்</item>

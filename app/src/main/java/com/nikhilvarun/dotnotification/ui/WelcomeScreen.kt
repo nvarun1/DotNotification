@@ -131,8 +131,24 @@ fun WelcomeScreen(vm: MainViewModel) {
             Spacer(Modifier.weight(1f))
             val last = pager.currentPage == PAGES - 1
             val nextHaptic = rememberHaptic()
+            // The screen-off light opens through a silent notification, so Android 13+ must allow
+            // notifications: ask once on the way in. The app starts whatever the answer.
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val askNotifications = androidx.activity.compose.rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+            ) { vm.finishOnboarding() }
+            fun finish() {
+                if (android.os.Build.VERSION.SDK_INT >= 33 &&
+                    androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS) !=
+                    android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) {
+                    askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    vm.finishOnboarding()
+                }
+            }
             Button(
-                onClick = { nextHaptic(Haptic.Tap); if (last) vm.finishOnboarding() else go(pager.currentPage + 1) },
+                onClick = { nextHaptic(Haptic.Tap); if (last) finish() else go(pager.currentPage + 1) },
                 colors = ButtonDefaults.buttonColors(containerColor = Launch.Accent, contentColor = Launch.OnAccent),
                 modifier = Modifier.heightIn(min = 52.dp),
             ) {

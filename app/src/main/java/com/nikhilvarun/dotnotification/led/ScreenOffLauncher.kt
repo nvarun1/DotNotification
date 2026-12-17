@@ -48,7 +48,53 @@ object ScreenOffLauncher {
         ) return false
         if (!nm.areNotificationsEnabled()) return false
         if (Build.VERSION.SDK_INT >= 34 && !nm.canUseFullScreenIntent()) return false
+        // The user can switch off just this kind of notification in the app's notification settings.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            nm.getNotificationChannel(CHANNEL)?.importance == NotificationManager.IMPORTANCE_NONE
+        ) return false
         return true
+    }
+
+    /** What's stopping it, if anything, so the check screen can send the user to the right switch. */
+    enum class Block { None, Notifications, Channel, FullScreen }
+
+    fun block(ctx: Context): Block {
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return Block.Notifications
+        if (!nm.areNotificationsEnabled()) return Block.Notifications
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            nm.getNotificationChannel(CHANNEL)?.importance == NotificationManager.IMPORTANCE_NONE
+        ) return Block.Channel
+        if (Build.VERSION.SDK_INT >= 34 && !nm.canUseFullScreenIntent()) return Block.FullScreen
+        return Block.None
+    }
+
+    /** Opens the settings page that fixes [block]. */
+    fun openFix(ctx: Context, block: Block) {
+        val pkg = ctx.packageName
+        val intents = when (block) {
+            Block.FullScreen -> listOf(
+                Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", android.net.Uri.parse("package:$pkg")),
+            )
+            Block.Channel -> listOf(
+                Intent(android.provider.Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, pkg)
+                    .putExtra(android.provider.Settings.EXTRA_CHANNEL_ID, CHANNEL),
+            )
+            else -> emptyList()
+        } + listOf(
+            Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, pkg),
+            Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$pkg")),
+        )
+        for (i in intents) {
+            try {
+                ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return
+            } catch (_: Exception) {
+            }
+        }
     }
 
     /** Asks the system to open the screen-off page. Returns false if it isn't allowed. */
@@ -83,7 +129,6 @@ object ScreenOffLauncher {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_SECRET)
-            .setSilent(false)
             .setOnlyAlertOnce(true)
             .setTimeoutAfter(TIMEOUT_MS)
             .setFullScreenIntent(page, true)

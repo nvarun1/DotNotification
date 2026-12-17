@@ -30,6 +30,8 @@ data class PermissionState(
     val batteryUnrestricted: Boolean = false,
     /** Approximate location: only used by the optional live weather effect. */
     val location: Boolean = false,
+    /** Whether the screen-off light can open over the lock screen (notifications and full-screen allowed). */
+    val screenOffBlock: com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block = com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block.None,
 ) {
     val essentialsGranted get() = notificationAccess && overlay
 }
@@ -40,6 +42,7 @@ object Permissions {
         overlay = Settings.canDrawOverlays(ctx),
         batteryUnrestricted = ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName),
         location = com.nikhilvarun.dotnotification.data.LiveWeather.hasLocationPermission(ctx),
+        screenOffBlock = com.nikhilvarun.dotnotification.led.ScreenOffLauncher.block(ctx),
     )
 
     /** The app's own page in Android settings, where location can be turned off again. */

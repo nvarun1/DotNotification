@@ -138,10 +138,18 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
         }
     }
 
+    // Asking for notifications for the screen-off light: if Android won't ask again, open settings instead.
+    val askForLight = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) com.nikhilvarun.dotnotification.led.ScreenOffLauncher.openFix(ctx, com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block.Notifications)
+        vm.refreshPermissions()
+    }
+
     // The checks, worst first in the summary.
     val accessOk = permissions.notificationAccess && connected
+    val lightBlock = permissions.screenOffBlock
+    val screenOffOk = !settings.screenOffLight || lightBlock == com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block.None
     val checks = listOf(
-        accessOk, permissions.overlay, permissions.batteryUnrestricted, settings.master, colors.isNotEmpty(),
+        accessOk, permissions.overlay, permissions.batteryUnrestricted, screenOffOk, settings.master, colors.isNotEmpty(),
     )
     val problems = checks.count { !it }
     val r = run
@@ -221,6 +229,33 @@ fun CheckScreen(vm: MainViewModel, onBack: () -> Unit) {
                     else stringResource(R.string.check_battery_bad),
                     if (permissions.batteryUnrestricted) Status.Ok else Status.Problem, stringResource(R.string.allow),
                 ) { Permissions.openBattery(ctx) }
+                RowDivider()
+                // The screen-off light opens through a silent notification, so it needs notifications allowed.
+                CheckRow(
+                    stringResource(R.string.screen_off_channel),
+                    when {
+                        !settings.screenOffLight -> stringResource(R.string.check_screen_off_disabled)
+                        lightBlock == com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block.Notifications -> stringResource(R.string.check_screen_off_notifications)
+                        lightBlock == com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block.Channel -> stringResource(R.string.check_screen_off_channel)
+                        lightBlock == com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block.FullScreen -> stringResource(R.string.check_screen_off_fullscreen)
+                        else -> stringResource(R.string.check_screen_off_ok)
+                    },
+                    when {
+                        !settings.screenOffLight -> Status.Info
+                        screenOffOk -> Status.Ok
+                        else -> Status.Problem
+                    },
+                    if (screenOffOk) null else stringResource(R.string.allow),
+                ) {
+                    if (lightBlock == com.nikhilvarun.dotnotification.led.ScreenOffLauncher.Block.Notifications &&
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !TestLight.canPost(ctx) &&
+                        androidx.core.content.ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                    ) {
+                        askForLight.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        com.nikhilvarun.dotnotification.led.ScreenOffLauncher.openFix(ctx, lightBlock)
+                    }
+                }
                 RowDivider()
                 CheckRow(
                     stringResource(R.string.check_master),

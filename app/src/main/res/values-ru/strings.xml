@@ -479,6 +479,11 @@
     <string name="other_languages">Другие языки</string>
     <string name="screen_off_channel">Свет при выключенном экране</string>
     <string name="screen_off_channel_about">Тихо открывает чёрную страницу со светом, пока телефон спит. Если отключить, свет при выключенном экране не будет гореть.</string>
+    <string name="check_screen_off_ok">Может светиться при выключенном экране.</string>
+    <string name="check_screen_off_notifications">Разрешите уведомления Dot Notification, чтобы свет загорался при выключенном экране.</string>
+    <string name="check_screen_off_channel">Тип уведомлений «Свет при выключенном экране» отключён. Включите его снова, чтобы свет появлялся при выключенном экране.</string>
+    <string name="check_screen_off_fullscreen">Разрешите Dot Notification полноэкранные уведомления, чтобы свет загорался при выключенном экране.</string>
+    <string name="check_screen_off_disabled">Выключено на вкладке «Свет».</string>
     <plurals name="lights_ready">
         <item quantity="one">Готов %1$d огонёк</item>
         <item quantity="few">Готово %1$d огонька</item>
