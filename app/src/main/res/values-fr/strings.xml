@@ -477,6 +477,8 @@
     <string name="language_phone_about">Utilise la langue réglée sur votre téléphone</string>
     <string name="indian_languages">Langues indiennes</string>
     <string name="other_languages">Autres langues</string>
+    <string name="screen_off_channel">Lumière écran éteint</string>
+    <string name="screen_off_channel_about">Ouvre discrètement la page noire de la lumière quand le téléphone est en veille. La désactiver arrête la lumière écran éteint.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d lumière prête</item>
         <item quantity="other">%1$d lumières prêtes</item>

@@ -477,6 +477,8 @@
     <string name="language_phone_about">നിങ്ങളുടെ ഫോണിൽ സജ്ജമാക്കിയ ഭാഷ ഉപയോഗിക്കുന്നു</string>
     <string name="indian_languages">ഇന്ത്യൻ ഭാഷകൾ</string>
     <string name="other_languages">മറ്റ് ഭാഷകൾ</string>
+    <string name="screen_off_channel">സ്ക്രീൻ ഓഫായിരിക്കുമ്പോൾ ലൈറ്റ്</string>
+    <string name="screen_off_channel_about">ഫോൺ ഉറങ്ങുമ്പോൾ നിശ്ശബ്ദമായി കറുത്ത ലൈറ്റ് പേജ് തുറക്കുന്നു. ഇത് ഓഫാക്കിയാൽ സ്ക്രീൻ ഓഫ് ലൈറ്റ് നിൽക്കും.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d ലൈറ്റ് തയ്യാർ</item>
         <item quantity="other">%1$d ലൈറ്റുകൾ തയ്യാർ</item>

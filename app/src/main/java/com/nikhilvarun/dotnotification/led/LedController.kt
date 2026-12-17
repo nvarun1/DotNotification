@@ -23,6 +23,7 @@ import android.view.Display
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.os.PowerManager
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
@@ -74,6 +75,10 @@ object LedController {
         }
     }
     private val endForceOverlay = Runnable { forceOverlay = false; render() }
+
+    /** When to try starting the screen-off page: once the overlay is drawn, then retries. */
+    private val START_DELAYS_MS = longArrayOf(350, 700, 1200)
+    private const val TAG = "LedController"
 
     private const val CHARGING_GREEN = 0xFF2FFF7D.toInt()
     private const val LOW_RED = 0xFFFF3B30.toInt()
@@ -158,6 +163,7 @@ object LedController {
     }
 
     fun onUserPresent() {
+        ScreenOffLauncher.done(app)
         markSeen()
         ledActivity?.finish()
         // Unlocked: the charging light may show again next time the screen goes off.
@@ -224,11 +230,14 @@ object LedController {
         if (prefs.pocketGuard) pocket?.start()
         forceOverlay = false
         main.removeCallbacks(endForceOverlay)
+        main.removeCallbacks(tryStartLed)
+        ScreenOffLauncher.done(app)
         render()
     }
 
     internal fun ledStopped(activity: LedActivity) {
         if (ledActivity === activity) ledActivity = null
+        ScreenOffLauncher.done(app)
         render()
     }
 
@@ -330,10 +339,24 @@ object LedController {
             return
         }
         // Android only lets overlay apps start activities from the background while one of
-        // their overlay windows is showing, so make sure the dot overlay is up first.
+        // their overlay windows is already visible, so put the dot overlay up first, then start
+        // the page once it's on screen. Starting straight away loses the race: the overlay is
+        // still being drawn and the start is blocked.
+        // Screen off: let the system open the page, as alarm apps do (background starts are blocked then).
+        if (!isInteractive() && ScreenOffLauncher.launch(app)) Log.d(TAG, "Asked the system to open the screen-off page")
         forceOverlay = true
         render()
-        main.post {
+        main.removeCallbacks(tryStartLed)
+        startAttempts = 0
+        main.postDelayed(tryStartLed, START_DELAYS_MS[0])
+        main.removeCallbacks(endForceOverlay)
+        main.postDelayed(endForceOverlay, START_DELAYS_MS.sum() + 2000)
+    }
+
+    /** Starts the screen-off page; if it hasn't opened a moment later, tries again a few times. */
+    private val tryStartLed: Runnable = object : Runnable {
+        override fun run() {
+            if (ledActivity != null || !forceOverlay || !shouldGlow()) return
             try {
                 app.startActivity(
                     Intent(app, LedActivity::class.java).addFlags(
@@ -342,13 +365,20 @@ object LedController {
                             Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS,
                     ),
                 )
-            } catch (_: Exception) {
-                // Blocked by the system or OEM; the overlay dot is the fallback.
+            } catch (e: Exception) {
+                Log.w(TAG, "Screen-off page couldn't start", e)
+            }
+            startAttempts++
+            if (startAttempts < START_DELAYS_MS.size) {
+                main.postDelayed(this, START_DELAYS_MS[startAttempts])
+            } else {
+                main.postDelayed({
+                    if (ledActivity == null && forceOverlay) Log.w(TAG, "Screen-off page blocked after $startAttempts tries")
+                }, 1000)
             }
         }
-        main.removeCallbacks(endForceOverlay)
-        main.postDelayed(endForceOverlay, 4000)
     }
+    private var startAttempts = 0
 
     private fun render() {
         if (!::app.isInitialized) return

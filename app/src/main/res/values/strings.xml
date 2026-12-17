@@ -523,4 +523,6 @@
     <string name="language_phone_about">Uses the language your phone is set to</string>
     <string name="indian_languages">Indian languages</string>
     <string name="other_languages">Other languages</string>
+    <string name="screen_off_channel">Screen-off light</string>
+    <string name="screen_off_channel_about">Silently opens the black light page while your phone is asleep. Turning this off stops the screen-off light.</string>
 </resources>

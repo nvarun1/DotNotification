@@ -477,6 +477,8 @@
     <string name="language_phone_about">Используется язык, заданный на телефоне</string>
     <string name="indian_languages">Языки Индии</string>
     <string name="other_languages">Другие языки</string>
+    <string name="screen_off_channel">Свет при выключенном экране</string>
+    <string name="screen_off_channel_about">Тихо открывает чёрную страницу со светом, пока телефон спит. Если отключить, свет при выключенном экране не будет гореть.</string>
     <plurals name="lights_ready">
         <item quantity="one">Готов %1$d огонёк</item>
         <item quantity="few">Готово %1$d огонька</item>

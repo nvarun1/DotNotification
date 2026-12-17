@@ -10,6 +10,8 @@
          the approximate position (rounded to about 10 km) is sent to Open-Meteo for the forecast. -->
     <!-- Only to send the test light when the user asks for one, on the check screen. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Opens the black screen-off light page while the phone is asleep, as alarm apps do. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 

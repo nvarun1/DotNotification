@@ -477,6 +477,8 @@
     <string name="language_phone_about">તમારા ફોનમાં સેટ કરેલી ભાષા વાપરે છે</string>
     <string name="indian_languages">ભારતીય ભાષાઓ</string>
     <string name="other_languages">અન્ય ભાષાઓ</string>
+    <string name="screen_off_channel">સ્ક્રીન બંધ હોય ત્યારે પ્રકાશ</string>
+    <string name="screen_off_channel_about">ફોન ઊંઘમાં હોય ત્યારે ચૂપચાપ કાળું પ્રકાશ પેજ ખોલે છે. આ બંધ કરવાથી સ્ક્રીન બંધ હોય ત્યારનો પ્રકાશ અટકી જશે.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d પ્રકાશ તૈયાર</item>
         <item quantity="other">%1$d પ્રકાશ તૈયાર</item>

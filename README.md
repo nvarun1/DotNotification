@@ -137,7 +137,7 @@ The first time you open the app, a short welcome tour walks you through everythi
 1. **What the app does.** Two quick pages.
 2. **Pick your look.** Choose a theme. You can change it any time later from the Theme screen.
 3. **Your privacy.** What the app can and can't see.
-4. **Two quick permissions:**
+4. **Two quick permissions** (and, the first time you test the light, Android also asks to let the app **show notifications**, which the screen-off light needs):
    - **Notification access**, so the app knows when a notification arrives.
    - **Display over other apps**, so it can draw the dot on your screen.
 
@@ -170,6 +170,7 @@ Open **Light › Is everything working?** first. It covers most problems. If you
 | No light at all | Check the main switch at the top of the app is on, and that the app has a colour. |
 | The light works for a while, then stops | Set battery to **Unrestricted** and allow **Auto launch**. Your phone is closing the app in the background. |
 | Notification access is greyed out | See ["Restricted setting"](#restricted-setting-on-android-13-and-newer) above. |
+| No light while the screen is off | Allow Dot Notification to **show notifications** (Settings › Apps › Dot Notification › Notifications), and keep its **Screen-off light** notification category turned on. On Android 14+, also check **Settings › Apps › Special app access › Full screen notifications**. |
 | The test light doesn't appear | Allow Dot Notification to **show notifications** when asked. It needs this to send itself the test. |
 | Nothing at night | Check **Quiet hours** on the Light tab. |
 | Nothing in my pocket | That's **Pocket and face-down** at work. It lights up again once you take the phone out. |
@@ -199,7 +200,8 @@ Open **Light › Is everything working?** first. It covers most problems. If you
 | Notification access | To know *that* a notification arrived and which app sent it. | Yes |
 | Display over other apps | To draw the dot on top of whatever you're using. | Yes |
 | Ignore battery optimisation | So Android doesn't stop the light in the background. | Strongly recommended |
-| Show notifications | Only for the test light on the "Is everything working?" screen. | Optional |
+| Show notifications | To light up while the screen is off: Android opens the black light page through a silent notification, as alarm apps do. Also used for the test light. | Yes, for the screen-off light |
+| Full-screen notifications | Lets that silent notification open the light page over the lock screen. Allowed automatically on most phones. | Yes, for the screen-off light |
 | Approximate location | Only for the **Live weather** sky effect, if you turn it on. | Optional |
 | Internet | Only to fetch the live weather, if you turn it on. | Optional |
 

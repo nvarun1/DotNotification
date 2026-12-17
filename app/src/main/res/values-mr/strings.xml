@@ -477,6 +477,8 @@
     <string name="language_phone_about">तुमच्या फोनमध्ये सेट केलेली भाषा वापरते</string>
     <string name="indian_languages">भारतीय भाषा</string>
     <string name="other_languages">इतर भाषा</string>
+    <string name="screen_off_channel">स्क्रीन बंद असताना प्रकाश</string>
+    <string name="screen_off_channel_about">फोन झोपलेला असताना शांतपणे काळे प्रकाश पान उघडते. हे बंद केल्यास स्क्रीन बंद असतानाचा प्रकाश थांबेल.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d प्रकाश तयार</item>
         <item quantity="other">%1$d प्रकाश तयार</item>

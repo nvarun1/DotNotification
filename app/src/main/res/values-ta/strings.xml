@@ -477,6 +477,8 @@
     <string name="language_phone_about">உங்கள் போனில் அமைக்கப்பட்ட மொழியைப் பயன்படுத்தும்</string>
     <string name="indian_languages">இந்திய மொழிகள்</string>
     <string name="other_languages">பிற மொழிகள்</string>
+    <string name="screen_off_channel">திரை அணைந்திருக்கும்போது விளக்கு</string>
+    <string name="screen_off_channel_about">போன் உறங்கும்போது அமைதியாக கருப்பு விளக்குப் பக்கத்தைத் திறக்கும். இதை அணைத்தால் திரை அணைந்த நிலை விளக்கு நின்றுவிடும்.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d விளக்கு தயார்</item>
         <item quantity="other">%1$d விளக்குகள் தயார்</item>

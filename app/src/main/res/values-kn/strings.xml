@@ -477,6 +477,8 @@
     <string name="language_phone_about">ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಹೊಂದಿಸಿದ ಭಾಷೆಯನ್ನು ಬಳಸುತ್ತದೆ</string>
     <string name="indian_languages">ಭಾರತೀಯ ಭಾಷೆಗಳು</string>
     <string name="other_languages">ಇತರ ಭಾಷೆಗಳು</string>
+    <string name="screen_off_channel">ಪರದೆ ಆಫ್ ಇರುವಾಗ ಬೆಳಕು</string>
+    <string name="screen_off_channel_about">ಫೋನ್ ನಿದ್ರೆಯಲ್ಲಿರುವಾಗ ಸದ್ದಿಲ್ಲದೆ ಕಪ್ಪು ಬೆಳಕಿನ ಪುಟ ತೆರೆಯುತ್ತದೆ. ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ಪರದೆ ಆಫ್ ಬೆಳಕು ನಿಲ್ಲುತ್ತದೆ.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d ಬೆಳಕು ಸಿದ್ಧ</item>
         <item quantity="other">%1$d ಬೆಳಕುಗಳು ಸಿದ್ಧ</item>

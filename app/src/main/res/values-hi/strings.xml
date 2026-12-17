@@ -521,4 +521,6 @@
     <string name="language_phone_about">आपके फ़ोन में सेट भाषा इस्तेमाल करता है</string>
     <string name="indian_languages">भारतीय भाषाएँ</string>
     <string name="other_languages">अन्य भाषाएँ</string>
+    <string name="screen_off_channel">स्क्रीन बंद होने पर लाइट</string>
+    <string name="screen_off_channel_about">फ़ोन सोया हो तो चुपचाप काला लाइट पेज खोलता है। इसे बंद करने से स्क्रीन बंद होने पर लाइट नहीं जलेगी।</string>
 </resources>

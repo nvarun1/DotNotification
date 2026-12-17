@@ -477,6 +477,8 @@
     <string name="language_phone_about">Usa el idioma configurado en tu teléfono</string>
     <string name="indian_languages">Idiomas de la India</string>
     <string name="other_languages">Otros idiomas</string>
+    <string name="screen_off_channel">Luz con pantalla apagada</string>
+    <string name="screen_off_channel_about">Abre en silencio la página negra de la luz mientras el móvil está en reposo. Si la desactivas, no habrá luz con la pantalla apagada.</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d luz lista</item>
         <item quantity="other">%1$d luces listas</item>

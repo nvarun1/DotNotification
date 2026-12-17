@@ -477,6 +477,8 @@
     <string name="language_phone_about">আপনার ফোনে সেট করা ভাষা ব্যবহার করে</string>
     <string name="indian_languages">ভারতীয় ভাষা</string>
     <string name="other_languages">অন্যান্য ভাষা</string>
+    <string name="screen_off_channel">স্ক্রিন বন্ধ থাকাকালীন আলো</string>
+    <string name="screen_off_channel_about">ফোন ঘুমিয়ে থাকলে চুপচাপ কালো আলোর পাতা খোলে। এটি বন্ধ করলে স্ক্রিন বন্ধ অবস্থার আলো আর জ্বলবে না।</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$dটি আলো তৈরি</item>
         <item quantity="other">%1$dটি আলো তৈরি</item>
