@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">El tipo de notificación «Luz con pantalla apagada» está desactivado. Actívalo de nuevo para que la luz se vea con la pantalla apagada.</string>
     <string name="check_screen_off_fullscreen">Permite las notificaciones a pantalla completa de Dot Notification para que pueda encenderse con la pantalla apagada.</string>
     <string name="check_screen_off_disabled">Desactivado en la pestaña Luz.</string>
+    <string name="haptic_strength">Intensidad</string>
+    <string name="haptic_light">Suave</string>
+    <string name="haptic_medium">Media</string>
+    <string name="haptic_strong">Fuerte</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d luz lista</item>
         <item quantity="other">%1$d luces listas</item>

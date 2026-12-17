@@ -240,6 +240,10 @@ fun ThemeScreen(
                     if (it) (ctx as? android.app.Activity)?.window?.decorView?.let { v -> Haptics.play(v, Haptic.Confirm) }
                 })
             }
+            if (haptics) {
+                Spacer(Modifier.height(8.dp))
+                HapticStrengthPicker()
+            }
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars).height(24.dp))
         }
     }
@@ -630,3 +634,44 @@ private val TAGLINES = mapOf(
     "terracotta" to R.string.tagline_terracotta,
     "arctic" to R.string.tagline_arctic,
 )
+
+/** Light · Medium · Strong. Each choice plays its own tap, so you feel it straight away. */
+@Composable
+private fun HapticStrengthPicker() {
+    val s = LocalSkin.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val view = androidx.compose.ui.platform.LocalView.current
+    val prefs = androidx.compose.runtime.remember { com.nikhilvarun.dotnotification.data.LedPrefs(ctx) }
+    var strength by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(prefs.hapticStrength) }
+    val labels = listOf(R.string.haptic_light, R.string.haptic_medium, R.string.haptic_strong)
+    Column(Modifier.fillMaxWidth().skinSurface().padding(16.dp)) {
+        Text(stringResource(R.string.haptic_strength), color = s.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Spacer(Modifier.height(10.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            labels.forEachIndexed { i, label ->
+                val on = strength == i
+                androidx.compose.foundation.layout.Box(
+                    Modifier.weight(1f)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
+                        .background(if (on) s.accent else Color.Transparent)
+                        .border(1.dp, if (on) s.accent else s.border, androidx.compose.foundation.shape.RoundedCornerShape(50))
+                        .clickable(
+                            interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                            indication = null, // no extra tap: the sample below is the feedback
+                        ) {
+                            strength = i
+                            prefs.hapticStrength = i
+                            Haptics.play(view, Haptic.Tap)
+                        }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        stringResource(label), color = if (on) s.onAccent else s.text,
+                        fontSize = 13.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}

@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">“স্ক্রিন বন্ধ থাকাকালীন আলো” নোটিফিকেশন বন্ধ আছে। আবার চালু করুন, যাতে স্ক্রিন বন্ধ থাকলেও আলো দেখা যায়।</string>
     <string name="check_screen_off_fullscreen">Dot Notification-কে ফুল-স্ক্রিন নোটিফিকেশনের অনুমতি দিন, যাতে স্ক্রিন বন্ধ থাকলেও আলো জ্বলতে পারে।</string>
     <string name="check_screen_off_disabled">আলো ট্যাবে বন্ধ করা আছে।</string>
+    <string name="haptic_strength">তীব্রতা</string>
+    <string name="haptic_light">হালকা</string>
+    <string name="haptic_medium">মাঝারি</string>
+    <string name="haptic_strong">জোরালো</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$dটি আলো তৈরি</item>
         <item quantity="other">%1$dটি আলো তৈরি</item>

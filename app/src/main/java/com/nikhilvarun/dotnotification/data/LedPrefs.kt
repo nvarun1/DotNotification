@@ -200,6 +200,11 @@ class LedPrefs(context: Context) {
         get() = sp.getBoolean(K_HAPTICS, true)
         set(v) = sp.edit { putBoolean(K_HAPTICS, v) }
 
+    /** How firm the taps are: 0 light, 1 medium, 2 strong (the default). */
+    var hapticStrength: Int
+        get() = sp.getInt(K_HAPTIC_STRENGTH, 2).coerceIn(0, 2)
+        set(v) = sp.edit { putInt(K_HAPTIC_STRENGTH, v.coerceIn(0, 2)) }
+
     /** The sky chosen with "Pick one", by name. */
     var skyPick: String?
         get() = sp.getString(K_SKY_PICK, null)
@@ -316,6 +321,7 @@ class LedPrefs(context: Context) {
         const val K_SKIN_DARK = "skin_dark"
         const val K_CUSTOM_SKIN = "custom_skin"
         const val K_HAPTICS = "haptics"
+        const val K_HAPTIC_STRENGTH = "haptic_strength"
         const val K_SKY_PICK = "sky_pick"
         const val K_ROTATE = "rotate"
         const val K_AUTO_SWAP = "auto_swap"

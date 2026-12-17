@@ -206,13 +206,19 @@ object Haptics {
             view.performHapticFeedback(fallback(kind))
             return
         }
-        val effect = when (kind) {
-            Haptic.Tap, Haptic.Toggle, Haptic.Confirm -> android.os.VibrationEffect.EFFECT_HEAVY_CLICK
-            // Ticks repeat while a slider moves or a list hits its end: a lighter click.
-            Haptic.Tick, Haptic.Edge -> android.os.VibrationEffect.EFFECT_CLICK
+        val light = kind == Haptic.Tick || kind == Haptic.Edge // repeats while sliding: kept lighter
+        val effect = when (com.nikhilvarun.dotnotification.data.LedPrefs(ctx).hapticStrength) {
+            0 -> android.os.VibrationEffect.createPredefined(
+                if (light) android.os.VibrationEffect.EFFECT_TICK else android.os.VibrationEffect.EFFECT_CLICK,
+            )
+            1 -> android.os.VibrationEffect.createPredefined(
+                if (light) android.os.VibrationEffect.EFFECT_CLICK else android.os.VibrationEffect.EFFECT_HEAVY_CLICK,
+            )
+            // Strong: a short full-power pulse. OxygenOS plays the built-in clicks quite short.
+            else -> android.os.VibrationEffect.createOneShot(if (light) 18L else 40L, 255)
         }
         try {
-            vibrator.vibrate(android.os.VibrationEffect.createPredefined(effect))
+            vibrator.vibrate(effect)
         } catch (_: Exception) {
             view.performHapticFeedback(fallback(kind))
         }

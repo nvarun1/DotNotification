@@ -211,7 +211,7 @@
     <string name="make_theme">Make your theme</string>
     <string name="edit_theme">Edit your theme</string>
     <string name="haptics">Haptics</string>
-    <string name="haptics_about">A light tap when you flip a switch, pick an option or change tabs. Follows your phone\'s touch feedback setting too.</string>
+    <string name="haptics_about">A tap when you flip a switch, pick an option or change tabs. Follows your phone\'s touch feedback setting too.</string>
     <string name="follow_dark">Follow dark mode</string>
     <string name="follow_dark_about">Use one theme while your phone is in light mode and another in dark mode. Switches by itself, including at sunset if your phone\'s dark mode is scheduled.</string>
     <string name="light_mode">Light mode</string>
@@ -530,4 +530,8 @@
     <string name="check_screen_off_channel">The “Screen-off light” notification type is turned off. Turn it back on so the light can show while the screen is off.</string>
     <string name="check_screen_off_fullscreen">Allow full-screen notifications for Dot Notification, so it can light up while the screen is off.</string>
     <string name="check_screen_off_disabled">Turned off on the Light tab.</string>
+    <string name="haptic_strength">Strength</string>
+    <string name="haptic_light">Light</string>
+    <string name="haptic_medium">Medium</string>
+    <string name="haptic_strong">Strong</string>
 </resources>

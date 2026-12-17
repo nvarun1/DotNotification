@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">“స్క్రీన్ ఆఫ్‌లో లైట్” నోటిఫికేషన్ రకం ఆఫ్‌లో ఉంది. దాన్ని మళ్లీ ఆన్ చేయండి, అప్పుడు స్క్రీన్ ఆఫ్‌లో ఉన్నా లైట్ కనిపిస్తుంది.</string>
     <string name="check_screen_off_fullscreen">Dot Notificationకు ఫుల్-స్క్రీన్ నోటిఫికేషన్‌లను అనుమతించండి, అప్పుడు స్క్రీన్ ఆఫ్‌లో ఉన్నా లైట్ వెలుగుతుంది.</string>
     <string name="check_screen_off_disabled">లైట్ ట్యాబ్‌లో ఆఫ్ చేయబడింది.</string>
+    <string name="haptic_strength">తీవ్రత</string>
+    <string name="haptic_light">తేలిక</string>
+    <string name="haptic_medium">మధ్యస్థం</string>
+    <string name="haptic_strong">బలంగా</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d లైట్ సిద్ధం</item>
         <item quantity="other">%1$d లైట్లు సిద్ధం</item>

@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">Тип уведомлений «Свет при выключенном экране» отключён. Включите его снова, чтобы свет появлялся при выключенном экране.</string>
     <string name="check_screen_off_fullscreen">Разрешите Dot Notification полноэкранные уведомления, чтобы свет загорался при выключенном экране.</string>
     <string name="check_screen_off_disabled">Выключено на вкладке «Свет».</string>
+    <string name="haptic_strength">Сила</string>
+    <string name="haptic_light">Слабая</string>
+    <string name="haptic_medium">Средняя</string>
+    <string name="haptic_strong">Сильная</string>
     <plurals name="lights_ready">
         <item quantity="one">Готов %1$d огонёк</item>
         <item quantity="few">Готово %1$d огонька</item>

@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">“ಪರದೆ ಆಫ್ ಇರುವಾಗ ಬೆಳಕು” ಅಧಿಸೂಚನೆ ಪ್ರಕಾರ ಆಫ್ ಆಗಿದೆ. ಅದನ್ನು ಮತ್ತೆ ಆನ್ ಮಾಡಿ, ಆಗ ಪರದೆ ಆಫ್ ಇದ್ದರೂ ಬೆಳಕು ಕಾಣುತ್ತದೆ.</string>
     <string name="check_screen_off_fullscreen">Dot Notification ಗೆ ಪೂರ್ಣ-ಪರದೆ ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಿ, ಆಗ ಪರದೆ ಆಫ್ ಇದ್ದರೂ ಬೆಳಕು ಹೊಳೆಯುತ್ತದೆ.</string>
     <string name="check_screen_off_disabled">ಬೆಳಕು ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆಫ್ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="haptic_strength">ತೀವ್ರತೆ</string>
+    <string name="haptic_light">ಹಗುರ</string>
+    <string name="haptic_medium">ಮಧ್ಯಮ</string>
+    <string name="haptic_strong">ಬಲವಾದ</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d ಬೆಳಕು ಸಿದ್ಧ</item>
         <item quantity="other">%1$d ಬೆಳಕುಗಳು ಸಿದ್ಧ</item>

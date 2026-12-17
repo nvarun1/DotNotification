@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">Le type de notification « Lumière écran éteint » est désactivé. Réactivez-le pour que la lumière s\'affiche quand l\'écran est éteint.</string>
     <string name="check_screen_off_fullscreen">Autorisez les notifications plein écran pour Dot Notification afin qu\'il puisse s\'allumer quand l\'écran est éteint.</string>
     <string name="check_screen_off_disabled">Désactivé dans l\'onglet Lumière.</string>
+    <string name="haptic_strength">Intensité</string>
+    <string name="haptic_light">Légère</string>
+    <string name="haptic_medium">Moyenne</string>
+    <string name="haptic_strong">Forte</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d lumière prête</item>
         <item quantity="other">%1$d lumières prêtes</item>

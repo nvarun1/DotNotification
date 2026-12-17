@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">“સ્ક્રીન બંધ હોય ત્યારે પ્રકાશ” સૂચના બંધ છે. તેને ફરી ચાલુ કરો, જેથી સ્ક્રીન બંધ હોય ત્યારે પણ પ્રકાશ દેખાય.</string>
     <string name="check_screen_off_fullscreen">Dot Notification ને ફુલ-સ્ક્રીન સૂચનાઓની મંજૂરી આપો, જેથી સ્ક્રીન બંધ હોય ત્યારે પણ પ્રકાશ ઝળકી શકે.</string>
     <string name="check_screen_off_disabled">પ્રકાશ ટૅબ પર બંધ કરેલ છે.</string>
+    <string name="haptic_strength">તીવ્રતા</string>
+    <string name="haptic_light">હળવી</string>
+    <string name="haptic_medium">મધ્યમ</string>
+    <string name="haptic_strong">મજબૂત</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d પ્રકાશ તૈયાર</item>
         <item quantity="other">%1$d પ્રકાશ તૈયાર</item>

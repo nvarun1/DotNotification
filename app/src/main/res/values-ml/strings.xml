@@ -484,6 +484,10 @@
     <string name="check_screen_off_channel">“സ്ക്രീൻ ഓഫായിരിക്കുമ്പോൾ ലൈറ്റ്” അറിയിപ്പ് തരം ഓഫാണ്. അത് വീണ്ടും ഓണാക്കുക, അപ്പോൾ സ്ക്രീൻ ഓഫായിരിക്കുമ്പോഴും ലൈറ്റ് കാണാം.</string>
     <string name="check_screen_off_fullscreen">Dot Notification-ന് ഫുൾ-സ്ക്രീൻ അറിയിപ്പുകൾ അനുവദിക്കുക, അപ്പോൾ സ്ക്രീൻ ഓഫായിരിക്കുമ്പോഴും ലൈറ്റ് തെളിയും.</string>
     <string name="check_screen_off_disabled">ലൈറ്റ് ടാബിൽ ഓഫാക്കിയിരിക്കുന്നു.</string>
+    <string name="haptic_strength">ശക്തി</string>
+    <string name="haptic_light">നേരിയ</string>
+    <string name="haptic_medium">ഇടത്തരം</string>
+    <string name="haptic_strong">ശക്തമായ</string>
     <plurals name="lights_ready">
         <item quantity="one">%1$d ലൈറ്റ് തയ്യാർ</item>
         <item quantity="other">%1$d ലൈറ്റുകൾ തയ്യാർ</item>
