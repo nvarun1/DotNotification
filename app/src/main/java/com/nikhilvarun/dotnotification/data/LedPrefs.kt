@@ -29,9 +29,13 @@ class LedPrefs(context: Context) {
         get() = sp.getBoolean(K_POCKET, true)
         set(v) = sp.edit { putBoolean(K_POCKET, v) }
 
-    /** First tap on the black screen shows which apps are waiting; the second dismisses. */
+    /**
+     * First tap on the black screen shows which apps are waiting; the second dismisses. Off unless
+     * chosen: by default one tap goes straight to the lock screen. (Stored under a new key, so the
+     * old on-by-default value doesn't carry over.)
+     */
     var peek: Boolean
-        get() = sp.getBoolean(K_PEEK, true)
+        get() = sp.getBoolean(K_PEEK, false)
         set(v) = sp.edit { putBoolean(K_PEEK, v) }
 
     /** A green light on the screen-off page while charging; steady when full. Off unless turned on. */
@@ -330,7 +334,7 @@ class LedPrefs(context: Context) {
         const val K_FESTIVALS = "festivals"
         const val K_LAST_HEARD = "last_heard"
         const val K_POCKET = "pocket_guard"
-        const val K_PEEK = "peek"
+        const val K_PEEK = "peek_opt_in"
         const val K_CHARGING = "charging_light"
         const val K_LOW_DOT = "low_battery_dot"
         const val K_LOW_MODE = "low_battery_mode"
